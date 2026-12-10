@@ -1,0 +1,21 @@
+{
+  "id": "art-deco",
+  "name": "装饰艺术风格",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "装饰艺术",
+    "奢华",
+    "金色",
+    "几何",
+    "1920年代",
+    "优雅",
+    "高端"
+  ],
+  "icon": "assets/icons/art-deco.svg",
+  "previewLight": "assets/showcase/styles/art-deco/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/art-deco",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

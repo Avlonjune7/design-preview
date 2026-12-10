@@ -1,0 +1,20 @@
+{
+  "id": "outrun",
+  "name": "Outrun 复古未来",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "Outrun",
+    "复古未来",
+    "霓虹",
+    "网格",
+    "赛车",
+    "80年代"
+  ],
+  "icon": "assets/icons/outrun.svg",
+  "previewLight": "assets/showcase/styles/outrun/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/outrun",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "developer-terminal",
+  "name": "终端风",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "终端",
+    "命令行",
+    "CLI",
+    "开发者",
+    "等宽字体",
+    "terminal"
+  ],
+  "icon": "assets/icons/developer-terminal.svg",
+  "previewLight": "assets/showcase/styles/developer-terminal/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/developer-terminal",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "claude",
+  "name": "Claude",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "对话",
+    "人工智能",
+    "暖纸",
+    "衬线"
+  ],
+  "icon": "assets/icons/claude.svg",
+  "previewLight": "assets/showcase/claude/index.html",
+  "previewDark": "assets/showcase/claude/dark.html",
+  "sourceUrl": "https://getdesign.md/claude/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

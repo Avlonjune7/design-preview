@@ -1,0 +1,18 @@
+{
+  "id": "mercury",
+  "name": "Mercury",
+  "group": "金融服务",
+  "featured": false,
+  "keywords": [
+    "金融服务",
+    "账户概览",
+    "交易记录",
+    "操作说明"
+  ],
+  "icon": "assets/icons/mercury.svg",
+  "previewLight": "assets/showcase/mercury/index.html",
+  "previewDark": "assets/showcase/mercury/dark.html",
+  "sourceUrl": "https://getdesign.md/mercury/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

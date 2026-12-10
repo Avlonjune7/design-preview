@@ -1,0 +1,18 @@
+{
+  "id": "clickhouse",
+  "name": "Clickhouse",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档"
+  ],
+  "icon": "assets/icons/clickhouse.svg",
+  "previewLight": "assets/showcase/clickhouse/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/clickhouse/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

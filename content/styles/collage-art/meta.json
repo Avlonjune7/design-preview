@@ -1,0 +1,21 @@
+{
+  "id": "collage-art",
+  "name": "拼贴艺术风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "拼贴",
+    "剪贴",
+    "混合材质",
+    "多层",
+    "杂志",
+    "撕纸",
+    "混搭"
+  ],
+  "icon": "assets/icons/collage-art.svg",
+  "previewLight": "assets/showcase/styles/collage-art/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/collage-art",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

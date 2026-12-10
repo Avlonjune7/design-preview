@@ -1,0 +1,19 @@
+{
+  "id": "mydealz",
+  "name": "Mydealz",
+  "group": "消费与企业服务",
+  "featured": false,
+  "keywords": [
+    "消费与企业服务",
+    "服务分类",
+    "热门内容",
+    "支持入口",
+    "胶囊按钮"
+  ],
+  "icon": "assets/icons/mydealz.svg",
+  "previewLight": "assets/showcase/mydealz/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/mydealz/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

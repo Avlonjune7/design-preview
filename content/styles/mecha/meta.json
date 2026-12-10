@@ -1,0 +1,20 @@
+{
+  "id": "mecha",
+  "name": "机甲风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "机甲",
+    "高达",
+    "军事",
+    "钢铁",
+    "机械",
+    "工业"
+  ],
+  "icon": "assets/icons/mecha.svg",
+  "previewLight": "assets/showcase/styles/mecha/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/mecha",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

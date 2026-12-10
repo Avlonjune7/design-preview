@@ -1,0 +1,20 @@
+{
+  "id": "acid-graphics",
+  "name": "酸性平面设计",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "酸性",
+    "迷幻",
+    "荧光",
+    "扭曲",
+    "液态",
+    "锐舞"
+  ],
+  "icon": "assets/icons/acid-graphics.svg",
+  "previewLight": "assets/showcase/styles/acid-graphics/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/acid-graphics",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

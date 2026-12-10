@@ -1,0 +1,23 @@
+{
+  "id": "zen-garden",
+  "name": "枯山水",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "枯山水",
+    "日式",
+    "禅",
+    "砂纹",
+    "石组",
+    "苔藓",
+    "冥想",
+    "庭园",
+    "karesansui"
+  ],
+  "icon": "assets/icons/zen-garden.svg",
+  "previewLight": "assets/showcase/styles/zen-garden/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/zen-garden",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

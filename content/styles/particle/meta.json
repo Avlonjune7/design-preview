@@ -1,0 +1,21 @@
+{
+  "id": "particle",
+  "name": "粒子系统",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "particles",
+    "network",
+    "connections",
+    "floating",
+    "tech",
+    "nodes",
+    "constellation"
+  ],
+  "icon": "assets/icons/particle.svg",
+  "previewLight": "assets/showcase/styles/particle/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/particle",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

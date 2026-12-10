@@ -1,0 +1,21 @@
+{
+  "id": "parallax-sections",
+  "name": "视差滚动",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "视差",
+    "滚动",
+    "深度",
+    "层次",
+    "沉浸",
+    "固定背景",
+    "全屏"
+  ],
+  "icon": "assets/icons/parallax-sections.svg",
+  "previewLight": "assets/showcase/styles/parallax-sections/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/parallax-sections",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

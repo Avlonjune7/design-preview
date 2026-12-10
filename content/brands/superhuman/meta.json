@@ -1,0 +1,19 @@
+{
+  "id": "superhuman",
+  "name": "Superhuman",
+  "group": "协作与效率",
+  "featured": false,
+  "keywords": [
+    "协作与效率",
+    "工作概览",
+    "最近更新",
+    "操作指南",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/superhuman.svg",
+  "previewLight": "assets/showcase/superhuman/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/superhuman/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

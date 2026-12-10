@@ -1,0 +1,22 @@
+{
+  "id": "latex-paper",
+  "name": "论文排版风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "学术",
+    "论文",
+    "LaTeX",
+    "排版",
+    "定理环境",
+    "编号公式",
+    "booktabs",
+    "参考文献"
+  ],
+  "icon": "assets/icons/latex-paper.svg",
+  "previewLight": "assets/showcase/styles/latex-paper/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/latex-paper",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

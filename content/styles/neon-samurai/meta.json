@@ -1,0 +1,20 @@
+{
+  "id": "neon-samurai",
+  "name": "霓虹武士风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "霓虹武士",
+    "赛博武士",
+    "日本",
+    "霓虹",
+    "传统融合",
+    "动作"
+  ],
+  "icon": "assets/icons/neon-samurai.svg",
+  "previewLight": "assets/showcase/styles/neon-samurai/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neon-samurai",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

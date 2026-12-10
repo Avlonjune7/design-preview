@@ -1,0 +1,20 @@
+{
+  "id": "masonry-flow",
+  "name": "瀑布流布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "瀑布流",
+    "Pinterest",
+    "不等高",
+    "图片墙",
+    "作品集",
+    "gallery"
+  ],
+  "icon": "assets/icons/masonry-flow.svg",
+  "previewLight": "assets/showcase/styles/masonry-flow/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/masonry-flow",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

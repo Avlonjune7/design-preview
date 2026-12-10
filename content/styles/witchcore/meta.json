@@ -1,0 +1,21 @@
+{
+  "id": "witchcore",
+  "name": "巫术核心",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "巫术",
+    "神秘",
+    "塔罗",
+    "月相",
+    "水晶",
+    "符文",
+    "暗黑"
+  ],
+  "icon": "assets/icons/witchcore.svg",
+  "previewLight": "assets/showcase/styles/witchcore/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/witchcore",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

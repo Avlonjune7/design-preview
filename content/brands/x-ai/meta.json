@@ -1,0 +1,21 @@
+{
+  "id": "x-ai",
+  "name": "X",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "渐变",
+    "大写标题",
+    "等宽排版"
+  ],
+  "icon": "assets/icons/x-ai.svg",
+  "previewLight": "assets/showcase/x-ai/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/x.ai/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

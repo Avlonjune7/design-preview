@@ -1,0 +1,21 @@
+{
+  "id": "natural-organic",
+  "name": "自然有机风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "自然",
+    "有机",
+    "大地色",
+    "手工",
+    "健康",
+    "环保",
+    "可持续"
+  ],
+  "icon": "assets/icons/natural-organic.svg",
+  "previewLight": "assets/showcase/styles/natural-organic/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/natural-organic",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

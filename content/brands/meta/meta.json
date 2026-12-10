@@ -1,0 +1,19 @@
+{
+  "id": "meta",
+  "name": "Meta",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "胶囊按钮"
+  ],
+  "icon": "assets/icons/meta.svg",
+  "previewLight": "assets/showcase/meta/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/meta/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

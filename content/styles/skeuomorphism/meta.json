@@ -1,0 +1,21 @@
+{
+  "id": "skeuomorphism",
+  "name": "拟物设计",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "拟物",
+    "写实",
+    "纹理",
+    "质感",
+    "真实",
+    "3D",
+    "阴影"
+  ],
+  "icon": "assets/icons/skeuomorphism.svg",
+  "previewLight": "assets/showcase/styles/skeuomorphism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/skeuomorphism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

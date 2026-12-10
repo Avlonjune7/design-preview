@@ -1,0 +1,18 @@
+{
+  "id": "posthog",
+  "name": "PostHog",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "分析",
+    "漏斗",
+    "数据",
+    "琥珀"
+  ],
+  "icon": "assets/icons/posthog.svg",
+  "previewLight": "assets/showcase/posthog/index.html",
+  "previewDark": "assets/showcase/posthog/dark.html",
+  "sourceUrl": "https://getdesign.md/posthog/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

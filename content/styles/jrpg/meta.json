@@ -1,0 +1,20 @@
+{
+  "id": "jrpg",
+  "name": "日式RPG",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "JRPG",
+    "角色扮演",
+    "游戏UI",
+    "幻想",
+    "魔法",
+    "状态面板"
+  ],
+  "icon": "assets/icons/jrpg.svg",
+  "previewLight": "assets/showcase/styles/jrpg/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/jrpg",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

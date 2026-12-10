@@ -1,0 +1,21 @@
+{
+  "id": "oversized-typography",
+  "name": "超大字体排版",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "超大字体",
+    "巨字排版",
+    "作品集",
+    "fluid",
+    "typography",
+    "clamp",
+    "marquee"
+  ],
+  "icon": "assets/icons/oversized-typography.svg",
+  "previewLight": "assets/showcase/styles/oversized-typography/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/oversized-typography",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

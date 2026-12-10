@@ -1,0 +1,21 @@
+{
+  "id": "spacex",
+  "name": "Spacex",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像",
+    "胶囊按钮",
+    "大写标题"
+  ],
+  "icon": "assets/icons/spacex.svg",
+  "previewLight": "assets/showcase/spacex/index.html",
+  "previewDark": "assets/showcase/spacex/dark.html",
+  "sourceUrl": "https://getdesign.md/spacex/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

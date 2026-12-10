@@ -1,0 +1,19 @@
+{
+  "id": "mid-century-modern",
+  "name": "中世纪现代",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "中世纪",
+    "原子时代",
+    "有机曲线",
+    "星芒",
+    "复古现代"
+  ],
+  "icon": "assets/icons/mid-century-modern.svg",
+  "previewLight": "assets/showcase/styles/mid-century-modern/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/mid-century-modern",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

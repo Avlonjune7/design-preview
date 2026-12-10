@@ -1,0 +1,21 @@
+{
+  "id": "magic-circle",
+  "name": "魔法阵风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "魔法阵",
+    "符文",
+    "神秘",
+    "奇幻",
+    "光效",
+    "几何",
+    "魔法"
+  ],
+  "icon": "assets/icons/magic-circle.svg",
+  "previewLight": "assets/showcase/styles/magic-circle/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/magic-circle",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

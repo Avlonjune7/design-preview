@@ -1,0 +1,19 @@
+{
+  "id": "dji",
+  "name": "Dji",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像"
+  ],
+  "icon": "assets/icons/dji.svg",
+  "previewLight": "assets/showcase/dji/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/dji/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

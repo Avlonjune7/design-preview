@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figma 设计系统预览 · 深色</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="../../icons/figma.svg" alt="" width="24" height="24">Figma 设计预览</a>
+    </div>
+  </header>
+  <main>
+    <header class="wrap hero">
+      <div class="hero-copy">
+        <h1>把想法摆上同一张画布。</h1>
+        <p>用大胆色块承载创意，用克制的黑白界面整理协作。让同行一眼看见稿件的重点和下一步。</p>
+        <a class="button" href="#example">查看海报设计稿</a>
+      </div>
+      <figure class="poster">
+        <div class="poster-art" aria-hidden="true">
+          <div class="poster-orb"></div><div class="poster-disc"></div><div class="poster-tab"></div>
+          <div class="selection"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <figcaption>城市设计周 · 海报提案</figcaption>
+      </figure>
+    </header>
+    <section id="colors" class="wrap section">
+      <h2>色彩系统</h2>
+      <p class="section-lead">黑白用于文字、界面与操作。粉彩色块为段落和作品划分主题。</p>
+      <p class="note">深色版使用 inverse-canvas 和 block-navy 辅助色块，并保留原有粉彩内容色。</p>
+      <ul class="palette">
+        <li><span class="chip swatch-canvas" aria-hidden="true"></span>
+          <span class="swatch-label"><code>canvas</code><code>#ffffff</code></span></li>
+        <li><span class="chip swatch-inverse-canvas" aria-hidden="true"></span>
+          <span class="swatch-label"><code>inverse-canvas</code><code>#000000</code></span></li>
+        <li><span class="chip swatch-block-lime" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-lime</code><code>#dceeb1</code></span></li>
+        <li><span class="chip swatch-block-lilac" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-lilac</code><code>#c5b0f4</code></span></li>
+        <li><span class="chip swatch-block-cream" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-cream</code><code>#f4ecd6</code></span></li>
+        <li><span class="chip swatch-block-mint" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-mint</code><code>#c8e6cd</code></span></li>
+        <li><span class="chip swatch-block-pink" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-pink</code><code>#efd4d4</code></span></li>
+        <li><span class="chip swatch-block-navy" aria-hidden="true"></span>
+          <span class="swatch-label"><code>block-navy</code><code>#1f1d3d</code></span></li>
+      </ul>
+    </section>
+    <section id="type" class="wrap section compact">
+      <h2>排版阶梯</h2>
+      <p class="section-lead">规范以 figmaSans 排版，离线页使用系统字呈现中文。大标题压紧行距，说明文字放宽。</p>
+      <div class="type-row"><span class="sample-display">为城市做一张海报</span><code>display-lg · 64px / 340</code></div>
+      <div class="type-row"><span class="sample-headline">让作品占据画布</span><code>headline · 26px / 540</code></div>
+      <div class="type-row"><span class="sample-body">评审时把建议留在对应图层。</span><code>body · 18px / 320</code></div>
+    </section>
+    <section id="guide-buttons" class="wrap section guide-section">
+      <h2>按钮变体</h2>
+      <p class="section-lead">实心按钮引导主要操作。次要操作使用边线，禁用状态用于尚不可执行的操作。</p>
+      <div class="guide-actions">
+        <a class="guide-button guide-button-primary" href="#example">打开设计稿</a>
+        <a class="guide-button guide-button-secondary" href="#guide-cards">查看卡片</a>
+        <a class="guide-button guide-button-text" href="#guide-forms">编辑表单示例</a>
+        <button class="guide-button guide-button-primary" type="button" disabled>等待评审</button>
+      </div>
+    </section>
+    <section id="guide-cards" class="wrap section guide-section">
+      <h2>卡片示例</h2>
+      <div class="guide-grid">
+        <article class="guide-sample guide-canvas">
+          <p class="guide-kicker">设计稿</p><h3>城市设计周</h3><p>选中具体图层后，版式、颜色和形状属性并列显示。</p>
+        </article>
+        <article class="guide-sample guide-accent">
+          <p class="guide-kicker">协作模板</p><h3>海报提案</h3><p>用淡绿色标题区识别同一系列中的早期提案。</p>
+        </article>
+        <article class="guide-sample guide-surface">
+          <p class="guide-kicker">评审交付</p><h3>竖版海报</h3><p>把最终版本和评审入口留在同一张模板卡片。</p>
+        </article>
+      </div>
+    </section>
+    <section id="guide-forms" class="wrap section guide-section">
+      <h2>表单控件</h2>
+      <p class="section-lead">可编辑名称、切换选项和填写备注。用键盘在控件之间移动，查看焦点状态。</p>
+      <fieldset class="guide-form">
+        <legend>编辑示例</legend>
+        <div><label for="guide-title">稿件名称</label><input id="guide-title" type="text" value="城市设计周 · 海报提案"></div>
+        <div><label for="guide-status">评审范围</label><select id="guide-status"><option>当前画板</option><option>当前页面</option><option>整个文件</option></select></div>
+        <div class="guide-notes"><label for="guide-notes">评审建议</label><textarea id="guide-notes" rows="3" placeholder="例如：把活动日期放到对比度更高的位置。"></textarea></div>
+      </fieldset>
+    </section>
+    <section id="guide-spacing" class="wrap section guide-section">
+      <h2>间距阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>spacing.hair</code></dt><dd><span class="guide-gap" style="--measure: 1px" aria-hidden="true"></span><code>1px</code></dd></div>
+        <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--measure: 4px" aria-hidden="true"></span><code>4px</code></dd></div>
+        <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--measure: 12px" aria-hidden="true"></span><code>12px</code></dd></div>
+        <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--measure: 16px" aria-hidden="true"></span><code>16px</code></dd></div>
+        <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--measure: 32px" aria-hidden="true"></span><code>32px</code></dd></div>
+        <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--measure: 48px" aria-hidden="true"></span><code>48px</code></dd></div>
+        <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--measure: 96px" aria-hidden="true"></span><code>96px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-radius" class="wrap section guide-section">
+      <h2>圆角阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>rounded.xs</code></dt><dd><span class="guide-shape" style="--measure: 2px" aria-hidden="true"></span><code>2px</code></dd></div>
+        <div><dt><code>rounded.sm</code></dt><dd><span class="guide-shape" style="--measure: 6px" aria-hidden="true"></span><code>6px</code></dd></div>
+        <div><dt><code>rounded.md</code></dt><dd><span class="guide-shape" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>rounded.lg</code></dt><dd><span class="guide-shape" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>rounded.xl</code></dt><dd><span class="guide-shape" style="--measure: 32px" aria-hidden="true"></span><code>32px</code></dd></div>
+        <div><dt><code>rounded.pill</code></dt><dd><span class="guide-shape" style="--measure: 50px" aria-hidden="true"></span><code>50px</code></dd></div>
+        <div><dt><code>rounded.full</code></dt><dd><span class="guide-shape" style="--measure: 9999px" aria-hidden="true"></span><code>9999px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-elevation" class="wrap section guide-section">
+      <h2>层级与阴影</h2>
+      <div class="guide-grid guide-depth">
+        <article class="guide-sample guide-depth-0">
+          <h3>平面色块</h3><p>颜色切换用于分隔章节。</p><code>0 · 无阴影</code>
+        </article>
+        <article class="guide-sample guide-depth-1">
+          <h3>细边框</h3><p>输入框和对比表格用细线分隔。</p><code>1 · 1px hairline</code>
+        </article>
+        <article class="guide-sample guide-depth-2">
+          <h3>轻浮层</h3><p>模板卡片和下拉菜单微微抬起。</p><code>2 · 0 4px 16px rgba(0,0,0,.06)</code>
+        </article>
+      </div>
+    </section>
+    <section id="guide-responsive" class="wrap section guide-section">
+      <h2>响应式规则</h2>
+      <dl class="guide-breakpoints" aria-label="原规范断点示例">
+        <div><dt>1280px</dt><dd>价格方案维持四列，正文设最大宽度。</dd></div>
+        <div><dt>960px</dt><dd>价格卡片由四列变为两列。</dd></div>
+        <div><dt>768px</dt><dd>色块铺至视口边缘。</dd></div>
+        <div><dt>560px</dt><dd>超大标题缩至约 48px，主按钮可占满行宽。</dd></div>
+      </dl>
+      <p class="section-lead">本页在 650px 及以下将画布布局改为纵排。下方缩略图展示宽屏并列和窄屏顺排。</p>
+      <figure class="guide-layout">
+        <figcaption>响应式排布示意</figcaption>
+        <div><span>图层</span><span>画布</span><span>属性</span></div>
+      </figure>
+    </section>
+    <section id="example" class="editor-panel">
+      <div class="wrap section">
+        <h2>产品界面示例</h2>
+        <p class="section-lead">把图层、画布与属性并列放置。切换选中对象时，右侧仍有稳定的对齐线。</p>
+        <div class="editor">
+          <div class="layers"><h3>图层</h3><ul><li>版式底板</li><li class="selected">几何插图</li><li>活动标题</li></ul></div>
+          <div class="artboard"><div class="artboard-inner"><span>城市设计周</span><i aria-hidden="true"></i><small>展览 · 对谈 · 工作坊</small></div></div>
+          <div class="properties"><h3>属性</h3><dl><div><dt>宽度</dt><dd>320 px</dd></div><div><dt>圆角</dt><dd>24 px</dd></div><div><dt>填充</dt><dd><code>#c5b0f4</code></dd></div></dl></div>
+        </div>
+      </div>
+      <div id="components" class="wrap guide-product-notes">
+        <h3>按钮与评审备注</h3>
+        <article class="remark">
+          <h3>分享前的检查项</h3>
+          <p>单个主按钮使用黑白实心胶囊，次要操作保持边线。可展开备注承载补充信息。</p>
+          <details><summary>查看评审备注</summary><p>将日期移到对比度更高的位置，并为窄屏补一版竖排海报。</p></details>
+          <div class="actions"><a class="button" href="#example">回到稿件</a><a class="button secondary" href="#colors">查看颜色 Token</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://getdesign.md/figma/design-md" target="_blank" rel="noopener noreferrer">原始设计规范</a>
+      <span>原始规范由 <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> 维护</span>
+      <a href="./LICENSE.txt" target="_blank" rel="noopener">查看许可</a>
+      <a href="#top">返回顶部</a>
+    </div>
+  </footer>
+</body>
+</html>

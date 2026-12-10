@@ -1,0 +1,21 @@
+{
+  "id": "geometric-bold",
+  "name": "几何大胆风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "几何",
+    "大胆",
+    "色块",
+    "艺术",
+    "创意",
+    "设计",
+    "先锋"
+  ],
+  "icon": "assets/icons/geometric-bold.svg",
+  "previewLight": "assets/showcase/styles/geometric-bold/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/geometric-bold",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "lamborghini",
+  "name": "Lamborghini",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像",
+    "大写标题",
+    "等宽排版"
+  ],
+  "icon": "assets/icons/lamborghini.svg",
+  "previewLight": "assets/showcase/lamborghini/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/lamborghini/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

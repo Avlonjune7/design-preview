@@ -1,0 +1,20 @@
+{
+  "id": "expo",
+  "name": "Expo",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "渐变",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/expo.svg",
+  "previewLight": "assets/showcase/expo/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/expo/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

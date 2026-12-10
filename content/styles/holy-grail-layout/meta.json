@@ -1,0 +1,21 @@
+{
+  "id": "holy-grail-layout",
+  "name": "圣杯布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "三栏",
+    "圣杯",
+    "经典",
+    "页头",
+    "页脚",
+    "侧边栏",
+    "导航"
+  ],
+  "icon": "assets/icons/holy-grail-layout.svg",
+  "previewLight": "assets/showcase/styles/holy-grail-layout/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/holy-grail-layout",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "shader-gradient",
+  "name": "着色器渐变",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "shader",
+    "webgl",
+    "gradient",
+    "mesh",
+    "gradient",
+    "fragment",
+    "shader",
+    "living",
+    "background",
+    "iridescent",
+    "着色器",
+    "渐变",
+    "流体渐变",
+    "网格渐变",
+    "首屏背景",
+    "高端",
+    "SaaS"
+  ],
+  "icon": "assets/icons/shader-gradient.svg",
+  "previewLight": "assets/showcase/styles/shader-gradient/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/shader-gradient",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "liquid-glass",
+  "name": "液态玻璃",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "液态玻璃",
+    "流动玻璃",
+    "Apple",
+    "透明材质",
+    "光学折射",
+    "浮动导航",
+    "回弹"
+  ],
+  "icon": "assets/icons/liquid-glass.svg",
+  "previewLight": "assets/showcase/styles/liquid-glass/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/liquid-glass",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

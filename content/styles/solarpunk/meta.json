@@ -1,0 +1,20 @@
+{
+  "id": "solarpunk",
+  "name": "太阳朋克",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "太阳朋克",
+    "生态未来",
+    "可持续",
+    "绿色科技",
+    "乌托邦",
+    "自然"
+  ],
+  "icon": "assets/icons/solarpunk.svg",
+  "previewLight": "assets/showcase/styles/solarpunk/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/solarpunk",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

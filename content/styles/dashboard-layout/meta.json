@@ -1,0 +1,21 @@
+{
+  "id": "dashboard-layout",
+  "name": "仪表盘布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "仪表盘",
+    "数据",
+    "面板",
+    "图表",
+    "监控",
+    "后台",
+    "分析"
+  ],
+  "icon": "assets/icons/dashboard-layout.svg",
+  "previewLight": "assets/showcase/styles/dashboard-layout/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/dashboard-layout",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

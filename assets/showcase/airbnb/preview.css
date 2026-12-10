@@ -1,0 +1,129 @@
+:root {
+  color-scheme: light;
+  --brand: #ff385c;
+  --action: #c11345;
+  --on-action: #fff;
+  --canvas: #fff;
+  --ink: #222222;
+  --muted: #6a6a6a;
+  --line: #ddd;
+  --surface: #f7f7f7;
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --action: #ff5271;
+  --on-action: #210008;
+  --canvas: #171717;
+  --ink: #f5f5f5;
+  --muted: #bbb;
+  --line: #424242;
+  --surface: #242424;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--canvas); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1 { font-size: 28px; line-height: 1.2; }
+h2 { font-size: 22px; font-weight: 500; line-height: 1.3; }
+h3 { font-size: 16px; font-weight: 600; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--action); outline-offset: 4px; }
+.wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--line); }
+.bar { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; gap: 6px; align-items: center; color: var(--action); font-weight: 700; font-size: 20px; text-decoration: none; }
+.hero { text-align: center; padding: 56px 0 48px; }
+.hero p { margin: 12px 0 0; color: var(--muted); }
+.hero .intro { margin: 0 0 8px; color: var(--action); font-size: 13px; font-weight: 600; }
+.search { display: grid; grid-template-columns: 1fr 1.2fr 1fr auto; align-items: center; width: min(100%, 720px); margin: 28px auto 0; padding: 6px; border: 1px solid var(--line); background: var(--canvas); box-shadow: 0 6px 18px #00000012; border-radius: 9999px; text-align: left; }
+.search div { display: grid; padding: 4px 18px; font-size: 13px; }
+.search div + div { border-left: 1px solid var(--line); }
+.search span { color: var(--muted); }
+.action { display: inline-block; padding: 12px 20px; background: var(--action); color: var(--on-action); border-radius: 9999px; white-space: nowrap; font-weight: 600; text-decoration: none; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 18px; }
+.section-heading p, .stay p, .booking p, .design p { color: var(--muted); }
+.stay-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.stay img { display: block; width: 100%; aspect-ratio: 1.3; object-fit: cover; border-radius: 14px; background: var(--surface); }
+.stay:first-child img { object-position: 50% 62%; }
+.stay-heading { margin-top: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.stay-heading span { font-size: 14px; white-space: nowrap; }
+.stay p { font-size: 14px; }
+.stay .price { margin-top: 8px; color: var(--ink); }
+.booking { margin: 56px 0; display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: 24px; padding: 28px; border-radius: 20px; background: var(--surface); }
+.booking h2 { margin-bottom: 10px; }
+details { margin-top: 16px; }
+summary { cursor: pointer; width: fit-content; text-decoration: underline; text-underline-offset: .25em; }
+details p { margin-top: 8px; }
+.receipt { padding-inline: 12px; }
+.receipt dl { margin-top: 10px; }
+.receipt dl div { display: flex; gap: 12px; justify-content: space-between; padding: 6px 0; }
+.receipt dl div:last-child { margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; }
+.receipt dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.design { padding-bottom: 50px; }
+.design p { margin-top: 12px; }
+.swatch-grid { margin: 20px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.swatch-grid > div { display: grid; gap: 4px; }
+.swatch { display: block; height: 68px; border: 1px solid var(--line); border-radius: 14px; }
+.swatch.primary { background: #ff385c; }
+.swatch.canvas { background: #fff; }
+.swatch.ink { background: #222222; }
+.swatch.surface { background: #f7f7f7; }
+small { color: var(--muted); }
+.type-list > div { padding: 14px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid var(--line); }
+.type-list dd { color: var(--muted); font-size: 14px; }
+.display-xl { font-size: 28px; font-weight: 700; }
+.display-lg { font-size: 22px; font-weight: 500; }
+.footer { color: var(--muted); padding: 22px 0 36px; border-top: 1px solid var(--line); font-size: 13px; }
+.footer p + p { margin-top: 6px; }
+
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 32px); }
+  .hero { padding: 38px 0 34px; }
+  .search { grid-template-columns: 1fr 1fr; gap: 10px; border-radius: 24px; padding: 12px; }
+  .search div { padding: 3px 8px; }
+  .search div + div { border-left: 0; }
+  .search .action { text-align: center; padding: 10px; }
+  .stay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 500px) {
+  .brand { font-size: 17px; }
+  .brand img { width: 25px; height: 25px; }
+  .stay-grid, .booking { grid-template-columns: 1fr; }
+  .booking { margin: 36px 0; padding: 20px; }
+  .receipt { padding-inline: 0; }
+}
+
+.guide-topic { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 22px; scroll-margin-block-start: 16px; }
+.guide-topic > h2 { margin: 0; font-size: clamp(20px, 4vw, 26px); line-height: 1.22; }
+.guide-topic :where(.guide-depth) h3 { font-family: inherit; font-size: 16px; letter-spacing: normal; }
+.guide-topic p { margin-top: 8px; }
+.guide-buttons { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.guide-buttons a, .guide-buttons button { display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; border-radius: 9999px; }
+.guide-secondary { border: 1px solid var(--line); color: var(--ink); }
+.guide-secondary:hover { border-color: var(--action); text-decoration: underline; }
+.guide-buttons button:disabled { color: var(--muted); background: var(--surface); border: 1px dashed var(--line); cursor: not-allowed; }
+.guide-fields { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 244px), 1fr)); align-items: start; gap: 16px; max-width: 660px; }
+.guide-fields label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; min-width: 0; }
+.guide-fields :is(input, select, textarea) { min-height: 44px; width: 100%; min-width: 0; padding: 8px 12px; border: 1px solid var(--muted); border-radius: 8px; color: var(--ink); background: var(--canvas); font: inherit; font-weight: 400; }
+.guide-fields textarea { resize: vertical; }
+.guide-fields :is(input, select, textarea):focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.guide-scale { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 136px), 1fr)); gap: 10px 14px; margin-top: 16px; }
+.guide-scale > div { min-width: 0; padding: 10px 12px; background: var(--canvas); border: 1px solid var(--line); border-radius: 8px; }
+.guide-scale dt { overflow-wrap: anywhere; }
+.guide-scale dd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 32px; color: var(--muted); font-size: 13px; }
+.guide-gap { width: var(--sample); max-width: 100%; height: 8px; background: var(--action); }
+.guide-radius { display: block; flex: 0 0 112px; height: 72px; border-radius: var(--sample); background: var(--surface); border: 1px solid var(--action); }
+.guide-depth { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin-top: 16px; }
+.guide-depth article { padding: 16px; background: var(--canvas); border: 1px solid var(--line); border-radius: 14px; }
+.guide-shadow { box-shadow: rgba(0, 0, 0, .02) 0 0 0 1px, rgba(0, 0, 0, .04) 0 2px 6px 0, rgba(0, 0, 0, .1) 0 4px 8px 0; }
+.guide-layout { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr)); gap: 16px; }
+.guide-layout > div { min-width: 0; }
+.guide-layout dd { display: grid; gap: 7px; color: var(--muted); font-size: 14px; }
+.guide-columns { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 4px; padding: 5px; height: 42px; border: 1px solid var(--line); border-radius: 8px; }
+.guide-columns i { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-top: 2px solid var(--action); }
+
+#stays, #booking { scroll-margin-block-start: 20px; }

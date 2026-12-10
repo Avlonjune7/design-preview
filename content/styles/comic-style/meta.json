@@ -1,0 +1,21 @@
+{
+  "id": "comic-style",
+  "name": "漫画风格",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "漫画",
+    "manga",
+    "网点",
+    "对话气泡",
+    "分镜",
+    "动作线",
+    "墨线"
+  ],
+  "icon": "assets/icons/comic-style.svg",
+  "previewLight": "assets/showcase/styles/comic-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/comic-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

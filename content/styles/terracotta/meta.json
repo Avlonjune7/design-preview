@@ -1,0 +1,22 @@
+{
+  "id": "terracotta",
+  "name": "赤陶暖调",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "赤陶",
+    "大地色",
+    "地中海",
+    "暖调",
+    "手工",
+    "陶土",
+    "自然",
+    "温暖"
+  ],
+  "icon": "assets/icons/terracotta.svg",
+  "previewLight": "assets/showcase/styles/terracotta/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/terracotta",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

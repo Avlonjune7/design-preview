@@ -1,0 +1,20 @@
+{
+  "id": "oura",
+  "name": "Oura",
+  "group": "健康与生活",
+  "featured": false,
+  "keywords": [
+    "健康与生活",
+    "产品特色",
+    "使用体验",
+    "详细说明",
+    "大幅图像",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/oura.svg",
+  "previewLight": "assets/showcase/oura/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/oura/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

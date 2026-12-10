@@ -1,0 +1,20 @@
+{
+  "id": "surrealism",
+  "name": "超现实主义风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "超现实",
+    "梦境",
+    "潜意识",
+    "达利",
+    "马格里特",
+    "奇幻"
+  ],
+  "icon": "assets/icons/surrealism.svg",
+  "previewLight": "assets/showcase/styles/surrealism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/surrealism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

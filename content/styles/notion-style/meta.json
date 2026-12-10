@@ -1,0 +1,21 @@
+{
+  "id": "notion-style",
+  "name": "Notion 风格",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "Notion",
+    "文档",
+    "极简",
+    "清爽",
+    "工具",
+    "协作",
+    "笔记"
+  ],
+  "icon": "assets/icons/notion-style.svg",
+  "previewLight": "assets/showcase/styles/notion-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/notion-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

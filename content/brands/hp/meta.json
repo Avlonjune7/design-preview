@@ -1,0 +1,18 @@
+{
+  "id": "hp",
+  "name": "Hp",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知"
+  ],
+  "icon": "assets/icons/hp.svg",
+  "previewLight": "assets/showcase/hp/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/hp/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

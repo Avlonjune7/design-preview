@@ -1,0 +1,21 @@
+{
+  "id": "elevenlabs",
+  "name": "Elevenlabs",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "大幅图像",
+    "渐变",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/elevenlabs.svg",
+  "previewLight": "assets/showcase/elevenlabs/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/elevenlabs/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

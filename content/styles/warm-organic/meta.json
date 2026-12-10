@@ -1,0 +1,22 @@
+{
+  "id": "warm-organic",
+  "name": "暖感有机风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "有机",
+    "温暖",
+    "自然",
+    "大地色",
+    "陶土",
+    "作品集",
+    "手工",
+    "建筑师"
+  ],
+  "icon": "assets/icons/warm-organic.svg",
+  "previewLight": "assets/showcase/styles/warm-organic/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/warm-organic",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

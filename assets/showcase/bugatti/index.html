@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bugatti 设计系统解析</title>
+<style>
+
+:root {
+  --base-canvas: #000000;
+  --canvas: #000000;
+  --surface: #141414;
+  --ink: #ffffff;
+  --muted-ink: color-mix(in srgb, #999999 35%, var(--ink));
+  --surface-ink: #ffffff;
+  --surface-muted: color-mix(in srgb, #999999 35%, var(--surface-ink));
+  --primary: #ffffff;
+  --accent: #ffffff;
+  --on-primary: #000000;
+  --surface-on-primary: #000000;
+  --surface-on-secondary: #ffffff;
+  --edge: 1px solid #262626;
+  --radius: 0px;
+  --button-radius: 9999px;
+  --input-radius: 0px;
+  --shadow: none;
+  --font-display: Bugatti Display, sans-serif, system-ui, "Microsoft YaHei", sans-serif;
+  --font-body: Bugatti Text Regular, serif, system-ui, "Microsoft YaHei", sans-serif;
+  --display-weight: 400;
+  --headline-case: none;
+  --tracking: 4px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; background: var(--base-canvas); }
+body { margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--font-body); line-height: 1.55; overflow-wrap: anywhere; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); line-height: 1.15; }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, textarea, select { font: inherit; }
+button:disabled, input:disabled { opacity: .58; cursor: not-allowed; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+img { max-width: 100%; height: auto; }
+code { font: .875rem/1.45 ui-monospace, Consolas, monospace; }
+
+.nav { position: sticky; top: 0; z-index: 2; background: var(--canvas); border-bottom: var(--edge); }
+.nav-inner { display: flex; align-items: center; gap: 24px; min-height: 64px; max-width: 1440px; padding: 0 48px; margin: auto; }
+.nav-brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-weight: 700; text-decoration: none; }
+.nav-brand img { flex: none; }
+
+
+
+.hero, section { padding: 96px 48px; max-width: 1440px; margin-inline: auto; }
+.hero { background: var(--surface); color: var(--surface-ink); }
+.hero[data-cover] { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 80px); }
+.hero-content { min-width: 0; }
+.hero h1 { font-size: clamp(32px, 8vw, var(--sample)); font-weight: var(--display-weight); letter-spacing: var(--tracking); text-transform: var(--headline-case); text-wrap: balance; }
+.hero p { max-width: 68ch; margin-block: 24px; font-size: 1.1rem; }
+.hero-cover { width: 100%; max-height: 440px; object-fit: contain; border: var(--edge); border-radius: var(--radius); }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+section { border-top: var(--edge); }
+.section-eyebrow { font: 700 .875rem var(--font-body); letter-spacing: .08em; margin-bottom: 10px; }
+.section-heading { margin-bottom: 24px; font-size: clamp(28px, 4.3vw, 50px); text-wrap: balance; }
+.section-sub { margin-bottom: 20px; max-width: 68ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; color: var(--ink); border: 1px solid transparent; border-radius: var(--button-radius); font-weight: 650; text-decoration: none; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.hero .btn-primary, .product-demo .btn-primary { color: var(--surface-on-primary); }
+.hero .btn-secondary { color: var(--surface-on-secondary); }
+.btn-secondary { background: var(--canvas); border: var(--edge); }
+.btn-outline { background: transparent; border-color: var(--primary); }
+.btn:not(:disabled):hover { text-decoration: underline; }
+.palette-grid, .button-grid, .card-grid, .form-grid, .elevation-grid { display: grid; gap: 16px; }
+.palette-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); }
+.button-grid, .card-grid, .form-grid, .elevation-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.swatch { min-width: 0; overflow: hidden; border: var(--edge); border-radius: var(--radius); }
+.chip { height: 84px; border-bottom: var(--edge); }
+.swatch-meta { padding: 14px; }
+.swatch-meta strong, .swatch-meta code, .type-row code { display: block; }
+.font-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin: 0 0 20px; }
+.font-list dt, .product-data dt { font-weight: 650; }
+.font-list dd, .product-data dd { margin: 3px 0 0; }
+.type-row { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 24px; align-items: baseline; padding: 14px 0; border-top: var(--edge); }
+.type-display { font-family: var(--font-display); font-size: 2rem; }
+.card { min-width: 0; padding: clamp(16px, 3vw, 28px); border: var(--edge); border-radius: var(--radius); }
+.card h3 { margin-bottom: 12px; }
+.card p { margin-bottom: 16px; }
+.card-muted, .elevated { background: var(--surface); color: var(--surface-ink); }
+.card-feature { background: var(--primary); color: var(--on-primary); }
+.card-feature h3 { text-decoration: underline var(--accent); text-underline-offset: .2em; }
+.elevated { box-shadow: var(--shadow); }
+.elevated[data-blur] { backdrop-filter: blur(12px); }
+.field label { display: block; font-weight: 650; margin-bottom: 6px; }
+.field input, .field textarea, .field select { display: block; width: 100%; color: var(--surface-ink); background: var(--surface); padding: 9px 12px; border: var(--edge); border-radius: var(--input-radius); min-height: 44px; }
+.field textarea { resize: vertical; }
+.field small { display: block; margin-top: 6px; }
+input::placeholder, textarea::placeholder { color: var(--surface-muted); }
+.field small, .font-list dd, .swatch-meta code, .type-row code, .scale-list code, .footer { color: var(--muted-ink); }
+.scale-list { display: flex; flex-wrap: wrap; gap: 16px 26px; padding: 0; margin: 0; list-style: none; align-items: end; }
+.scale-list li { display: grid; gap: 4px; max-width: 100%; min-width: 70px; }
+.type-sample, .sample-length, .hero h1 { --sample: var(--sample-base); }
+.type-sample { font-size: min(var(--sample), 10vw); }
+.scale-spacing, .scale-radius { display: block; background: var(--primary); border: var(--edge); }
+.scale-spacing { width: min(var(--sample), 140px); height: 18px; }
+.scale-radius { width: 68px; height: 68px; border-radius: var(--sample); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: var(--edge); vertical-align: top; }
+tbody th { width: 29%; }
+.product-demo { border: var(--edge); border-radius: var(--radius); background: var(--surface); color: var(--surface-ink); }
+.product-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: var(--edge); }
+.product-body { padding: clamp(18px, 4vw, 32px); }
+.product-body h3 { margin-bottom: 7px; }
+.layout-mark { margin: 18px 0; }
+.layout-mark svg { display: block; width: min(100%, 150px); height: auto; margin-top: 8px; }
+.product-data { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 18px 0; gap: 12px; }
+.product-data > div { border-top: var(--edge); padding-top: 8px; }
+.product-body summary { cursor: pointer; width: fit-content; }
+.product-body details p { margin-top: 8px; }
+.footer { display: flex; align-items: center; justify-content: center; gap: 12px 20px; flex-wrap: wrap; padding: 30px 20px; border-top: var(--edge); text-align: center; font-size: .875rem; }
+.footer a { color: var(--ink); }
+
+@media (min-width: 768px) {
+  .type-sample, .sample-length, .hero h1 { --sample: var(--sample-md); }
+}
+@media (min-width: 1024px) {
+  .type-sample, .sample-length, .hero h1 { --sample: var(--sample-lg); }
+}
+@media (max-width: 1024px) {
+  .nav-inner { padding-inline: 32px; }
+  .hero, section { padding: 64px 32px; }
+  .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
+@media (max-width: 720px) {
+  .nav-inner { padding: 7px 20px; }
+
+  .hero, section { padding: 48px 20px; }
+  .hero[data-cover], .button-grid, .card-grid, .form-grid, .elevation-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero p { margin-block: 16px; font-size: 1rem; }
+  .section-heading { margin-bottom: 18px; }
+  th, td { padding: 9px 6px; }
+}
+
+</style>
+</head>
+<body id="top">
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top"><img src="../../icons/bugatti.svg" alt="" width="24" height="24">Bugatti</a>
+  </div>
+</header>
+<main>
+  <header class="hero">
+    <div class="hero-content">
+      <h1 style="--sample-base:64px;--sample-md:64px;--sample-lg:64px">Bugatti 设计系统解析</h1>
+      <p>图像在版面中承担主要视觉权重。拉丁标题使用大写排版。以等宽字体呈现代码或技术标记。以 #000000 为画布，主色为 #ffffff。标题字体为 Bugatti Display。</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#palette">查看色彩</a><a class="btn btn-secondary" href="#product">查看产品示例</a></div>
+    </div>
+    
+  </header>
+
+  <section id="palette" aria-labelledby="palette-heading">
+    <p class="section-eyebrow">01</p>
+    <h2 class="section-heading" id="palette-heading">色彩系统</h2>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="chip" style="background:#ffffff" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>primary</strong><code>#ffffff</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffffff" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>ink</strong><code>#ffffff</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#999999" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>muted</strong><code>#999999</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#262626" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>hairline</strong><code>#262626</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#000000" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>canvas</strong><code>#000000</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#141414" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>surface-card</strong><code>#141414</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#000000" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>on-primary</strong><code>#000000</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffffff" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>on-dark</strong><code>#ffffff</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ffffff" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>on-photo</strong><code>#ffffff</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#cccccc" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>body</strong><code>#cccccc</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#e6e6e6" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>body-strong</strong><code>#e6e6e6</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#666666" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>muted-soft</strong><code>#666666</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#3a3a3a" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>hairline-strong</strong><code>#3a3a3a</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#0d0d0d" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>surface-soft</strong><code>#0d0d0d</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#1f1f1f" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>surface-elevated</strong><code>#1f1f1f</code></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#c3d9f3" aria-hidden="true"></div>
+        <div class="swatch-meta"><strong>link</strong><code>#c3d9f3</code></div>
+      </div></div>
+  </section>
+
+  <section id="typography" aria-labelledby="typography-heading">
+    <p class="section-eyebrow">02</p>
+    <h2 class="section-heading" id="typography-heading">排版阶梯</h2>
+    
+    <dl class="font-list"><div><dt>标题字体</dt><dd>Bugatti Display, sans-serif</dd></div><div><dt>正文字体</dt><dd>Bugatti Text Regular, serif</dd></div></dl>
+    <div class="type-row"><div><strong>display-xl</strong><code>64px / 400 / 1.1 / 4px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:64px;--sample-md:64px;--sample-lg:64px;font-weight:400;line-height:1.1;letter-spacing:4px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>display-lg</strong><code>48px / 400 / 1.15 / 3px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:48px;--sample-md:48px;--sample-lg:48px;font-weight:400;line-height:1.15;letter-spacing:3px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>display-md</strong><code>32px / 400 / 1.2 / 2px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:32px;--sample-md:32px;--sample-lg:32px;font-weight:400;line-height:1.2;letter-spacing:2px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>display-sm</strong><code>24px / 400 / 1.3 / 1.5px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:24px;--sample-md:24px;--sample-lg:24px;font-weight:400;line-height:1.3;letter-spacing:1.5px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>wordmark</strong><code>14px / 400 / 1 / 6px</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:14px;--sample-md:14px;--sample-lg:14px;font-weight:400;line-height:1;letter-spacing:6px">清晰呈现界面内容</span></div>
+    <div class="type-row"><div><strong>title-md</strong><code>20px / 400 / 1.3 / 1px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:20px;--sample-md:20px;--sample-lg:20px;font-weight:400;line-height:1.3;letter-spacing:1px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>title-sm</strong><code>16px / 400 / 1.3 / 1.5px</code></div><span class="type-sample" style="font-family:var(--font-display);--sample-base:16px;--sample-md:16px;--sample-lg:16px;font-weight:400;line-height:1.3;letter-spacing:1.5px">让标题先被读到</span></div>
+    <div class="type-row"><div><strong>caption-uppercase</strong><code>11px / 400 / 1.4 / 2px</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:11px;--sample-md:11px;--sample-lg:11px;font-weight:400;line-height:1.4;letter-spacing:2px">清晰呈现界面内容</span></div>
+    <div class="type-row"><div><strong>body-md</strong><code>16px / 400 / 1.5 / 0</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:16px;--sample-md:16px;--sample-lg:16px;font-weight:400;line-height:1.5;letter-spacing:0">清晰呈现界面内容</span></div>
+    <div class="type-row"><div><strong>body-sm</strong><code>14px / 400 / 1.5 / 0</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:14px;--sample-md:14px;--sample-lg:14px;font-weight:400;line-height:1.5;letter-spacing:0">清晰呈现界面内容</span></div>
+    <div class="type-row"><div><strong>button</strong><code>14px / 400 / 1 / 2.5px</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:14px;--sample-md:14px;--sample-lg:14px;font-weight:400;line-height:1;letter-spacing:2.5px">清晰呈现界面内容</span></div>
+    <div class="type-row"><div><strong>nav-link</strong><code>12px / 400 / 1.4 / 2px</code></div><span class="type-sample" style="font-family:var(--font-body);--sample-base:12px;--sample-md:12px;--sample-lg:12px;font-weight:400;line-height:1.4;letter-spacing:2px">清晰呈现界面内容</span></div>
+  </section>
+
+  <section id="buttons" aria-labelledby="buttons-heading">
+    <p class="section-eyebrow">03</p>
+    <h2 class="section-heading" id="buttons-heading">按钮变体</h2>
+    <div class="button-grid">
+      <article class="card"><h3>主要操作</h3><a class="btn btn-primary" href="#product">查看界面</a></article>
+      <article class="card"><h3>次要操作</h3><a class="btn btn-secondary" href="#cards">查看卡片</a></article>
+      <article class="card"><h3>描边操作</h3><a class="btn btn-outline" href="#forms">查看表单</a></article>
+      <article class="card"><h3>不可用</h3><button class="btn btn-primary" type="button" disabled>暂不可用</button></article>
+    </div>
+  </section>
+
+  <section id="cards" aria-labelledby="cards-heading">
+    <p class="section-eyebrow">04</p>
+    <h2 class="section-heading" id="cards-heading">卡片示例</h2>
+    <div class="card-grid">
+      <article class="card"><h3>项目概览</h3><p>在同一表面呈现标题、正文与下一步操作。</p><a href="#product">打开界面示例</a></article>
+      <article class="card card-muted"><h3>展示内容</h3><p>在次级表面容纳背景信息、说明或预览。</p><a href="#typography">查看文字层级</a></article>
+      <article class="card card-feature"><h3>突出内容</h3><p>用强调色聚焦重点卡片。</p><a href="#palette">查看配色</a></article>
+    </div>
+  </section>
+
+  <section id="forms" aria-labelledby="forms-heading">
+    <p class="section-eyebrow">05</p>
+    <h2 class="section-heading" id="forms-heading">表单控件</h2>
+    <div class="form-grid">
+      <div class="field"><label for="project-name">项目名称</label><input id="project-name" value="离线设计示例"><small>在此练习编辑文本。</small></div>
+      <div class="field"><label for="project-state">可见范围</label><select id="project-state"><option>仅自己</option><option>当前团队</option></select></div>
+      <div class="field"><label for="note">备注</label><textarea id="note" rows="3" placeholder="填写简短说明"></textarea></div>
+      <div class="field"><label for="template-version">模板版本</label><input id="template-version" value="预览版" disabled><small>圆角 <code>0px</code></small></div>
+    </div>
+  </section>
+
+  <section id="spacing" aria-labelledby="spacing-heading">
+    <p class="section-eyebrow">06</p>
+    <h2 class="section-heading" id="spacing-heading">间距阶梯</h2>
+    <ul class="scale-list"><li><span class="scale-spacing sample-length" style="--sample-base:4px;--sample-md:4px;--sample-lg:4px" aria-hidden="true"></span><strong>xxs</strong><code>4px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:8px;--sample-md:8px;--sample-lg:8px" aria-hidden="true"></span><strong>xs</strong><code>8px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:12px;--sample-md:12px;--sample-lg:12px" aria-hidden="true"></span><strong>sm</strong><code>12px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:16px;--sample-md:16px;--sample-lg:16px" aria-hidden="true"></span><strong>md</strong><code>16px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:24px;--sample-md:24px;--sample-lg:24px" aria-hidden="true"></span><strong>lg</strong><code>24px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:40px;--sample-md:40px;--sample-lg:40px" aria-hidden="true"></span><strong>xl</strong><code>40px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:64px;--sample-md:64px;--sample-lg:64px" aria-hidden="true"></span><strong>xxl</strong><code>64px</code></li><li><span class="scale-spacing sample-length" style="--sample-base:120px;--sample-md:120px;--sample-lg:120px" aria-hidden="true"></span><strong>section</strong><code>120px</code></li></ul>
+  </section>
+
+  <section id="radius" aria-labelledby="radius-heading">
+    <p class="section-eyebrow">07</p>
+    <h2 class="section-heading" id="radius-heading">圆角阶梯</h2>
+    <ul class="scale-list"><li><span class="scale-radius sample-length" style="--sample-base:0px;--sample-md:0px;--sample-lg:0px" aria-hidden="true"></span><strong>none</strong><code>0px</code></li><li><span class="scale-radius sample-length" style="--sample-base:9999px;--sample-md:9999px;--sample-lg:9999px" aria-hidden="true"></span><strong>pill</strong><code>9999px</code></li><li><span class="scale-radius sample-length" style="--sample-base:9999px;--sample-md:9999px;--sample-lg:9999px" aria-hidden="true"></span><strong>full</strong><code>9999px</code></li></ul>
+  </section>
+
+  <section id="elevation" aria-labelledby="elevation-heading">
+    <p class="section-eyebrow">08</p>
+    <h2 class="section-heading" id="elevation-heading">层级与阴影</h2>
+    <div class="elevation-grid">
+      <article class="card"><h3>描边表面</h3><code>box-shadow: none</code></article>
+      <article class="card elevated"><h3>无阴影表面</h3><code>none</code></article>
+    </div>
+  </section>
+
+  <section id="responsive" aria-labelledby="responsive-heading">
+    <p class="section-eyebrow">09</p>
+    <h2 class="section-heading" id="responsive-heading">响应式规则</h2>
+    <p class="section-sub">以下断点用于本离线模板。可在不同窗口宽度下观察布局变化。</p>
+    <table><thead><tr><th scope="col">视口</th><th scope="col">间距与布局</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">宽屏 · ≥ 1025px</th><td>最大容器 1440px，水平内边距 48px。内容按网格可用宽度分列。</td></tr>
+        <tr><th scope="row">中屏 · 721–1024px</th><td>水平内边距 32px，排版样本改为纵排。</td></tr>
+        <tr><th scope="row">窄屏 · ≤ 720px</th><td>水平内边距 20px，主要卡片与表单单列。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="product" aria-labelledby="product-heading">
+    <p class="section-eyebrow">10</p>
+    <h2 class="section-heading" id="product-heading">产品界面示例</h2>
+    <article class="product-demo" aria-label="产品界面示例">
+      <header class="product-top"><strong>项目工作区</strong><a class="btn btn-primary" href="#project-name">编辑项目</a></header>
+      <div class="product-body">
+        <div><h3>界面概览</h3><p>将导航、卡片、正文和主操作组合到同一界面。</p></div>
+        
+        <dl class="product-data"><div><dt>文件</dt><dd>3 份</dd></div><div><dt>访问范围</dt><dd>当前团队</dd></div></dl>
+        <details><summary>展开示例备注</summary><p>这是由设计 Token 渲染的本地示例。</p></details>
+      </div>
+    </article>
+  </section>
+</main>
+<footer class="footer">
+  <span>来源与署名 VoltAgent</span>
+  <a href="https://getdesign.md/bugatti/design-md" target="_blank" rel="noopener noreferrer">查看原始设计页</a>
+  <a href="./LICENSE.txt" target="_blank" rel="noopener noreferrer">许可证</a>
+  
+  <a href="#top">回到顶部</a>
+</footer>
+</body>
+</html>

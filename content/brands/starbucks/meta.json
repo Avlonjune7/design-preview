@@ -1,0 +1,19 @@
+{
+  "id": "starbucks",
+  "name": "Starbucks",
+  "group": "健康与生活",
+  "featured": false,
+  "keywords": [
+    "健康与生活",
+    "产品特色",
+    "使用体验",
+    "详细说明",
+    "胶囊按钮"
+  ],
+  "icon": "assets/icons/starbucks.svg",
+  "previewLight": "assets/showcase/starbucks/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/starbucks/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

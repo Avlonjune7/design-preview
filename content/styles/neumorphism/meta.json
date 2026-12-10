@@ -1,0 +1,19 @@
+{
+  "id": "neumorphism",
+  "name": "新拟物派",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "立体感",
+    "双重阴影",
+    "柔和",
+    "浅色系",
+    "内凹外凸"
+  ],
+  "icon": "assets/icons/neumorphism.svg",
+  "previewLight": "assets/showcase/styles/neumorphism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neumorphism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

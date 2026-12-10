@@ -1,0 +1,19 @@
+{
+  "id": "hashicorp",
+  "name": "Hashicorp",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "渐变"
+  ],
+  "icon": "assets/icons/hashicorp.svg",
+  "previewLight": "assets/showcase/hashicorp/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/hashicorp/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "claymorphism",
+  "name": "粘土拟态",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "粘土",
+    "3D",
+    "可爱",
+    "柔软",
+    "圆润",
+    "儿童",
+    "趣味"
+  ],
+  "icon": "assets/icons/claymorphism.svg",
+  "previewLight": "assets/showcase/styles/claymorphism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/claymorphism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

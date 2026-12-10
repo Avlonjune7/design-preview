@@ -1,0 +1,21 @@
+{
+  "id": "glitch-art",
+  "name": "故障艺术风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "故障",
+    "像素",
+    "RGB分离",
+    "扫描线",
+    "数字损坏",
+    "错位",
+    "glitch"
+  ],
+  "icon": "assets/icons/glitch-art.svg",
+  "previewLight": "assets/showcase/styles/glitch-art/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/glitch-art",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

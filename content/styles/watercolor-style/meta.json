@@ -1,0 +1,21 @@
+{
+  "id": "watercolor-style",
+  "name": "水彩画风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "水彩",
+    "渐变",
+    "柔和",
+    "纸张",
+    "艺术",
+    "流动",
+    "诗意"
+  ],
+  "icon": "assets/icons/watercolor-style.svg",
+  "previewLight": "assets/showcase/styles/watercolor-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/watercolor-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

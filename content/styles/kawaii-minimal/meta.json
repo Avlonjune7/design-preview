@@ -1,0 +1,21 @@
+{
+  "id": "kawaii-minimal",
+  "name": "可爱极简",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "可爱",
+    "极简",
+    "粉彩",
+    "圆润",
+    "温柔",
+    "日系",
+    "卡哇伊"
+  ],
+  "icon": "assets/icons/kawaii-minimal.svg",
+  "previewLight": "assets/showcase/styles/kawaii-minimal/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/kawaii-minimal",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "corporate-clean",
+  "name": "企业简洁风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "企业",
+    "专业",
+    "简洁",
+    "B2B",
+    "SaaS",
+    "后台",
+    "Dashboard"
+  ],
+  "icon": "assets/icons/corporate-clean.svg",
+  "previewLight": "assets/showcase/styles/corporate-clean/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/corporate-clean",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

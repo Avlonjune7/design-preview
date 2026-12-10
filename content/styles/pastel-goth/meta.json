@@ -1,0 +1,21 @@
+{
+  "id": "pastel-goth",
+  "name": "粉彩哥特",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "粉彩哥特",
+    "柔暗",
+    "糖果色",
+    "骷髅",
+    "十字架",
+    "暗色",
+    "粉紫"
+  ],
+  "icon": "assets/icons/pastel-goth.svg",
+  "previewLight": "assets/showcase/styles/pastel-goth/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/pastel-goth",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

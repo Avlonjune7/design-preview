@@ -1,0 +1,18 @@
+{
+  "id": "nintendo-2001",
+  "name": "Nintendo 2001",
+  "group": "数字娱乐",
+  "featured": false,
+  "keywords": [
+    "数字娱乐",
+    "内容推荐",
+    "分类浏览",
+    "使用说明"
+  ],
+  "icon": "assets/icons/nintendo-2001.svg",
+  "previewLight": "assets/showcase/nintendo-2001/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/nintendo-2001/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

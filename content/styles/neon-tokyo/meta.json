@@ -1,0 +1,21 @@
+{
+  "id": "neon-tokyo",
+  "name": "霓虹东京",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "霓虹",
+    "东京",
+    "夜景",
+    "歌舞伎町",
+    "都市",
+    "招牌",
+    "倒影"
+  ],
+  "icon": "assets/icons/neon-tokyo.svg",
+  "previewLight": "assets/showcase/styles/neon-tokyo/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neon-tokyo",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

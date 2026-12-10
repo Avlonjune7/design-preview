@@ -1,0 +1,21 @@
+{
+  "id": "cubism",
+  "name": "立体主义",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "立体主义",
+    "毕加索",
+    "几何",
+    "碎片",
+    "多视角",
+    "棱角",
+    "大地色"
+  ],
+  "icon": "assets/icons/cubism.svg",
+  "previewLight": "assets/showcase/styles/cubism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/cubism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "african-textile",
+  "name": "非洲纺织",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "非洲",
+    "Kente",
+    "编织",
+    "扎染",
+    "纺织",
+    "大地",
+    "手工"
+  ],
+  "icon": "assets/icons/african-textile.svg",
+  "previewLight": "assets/showcase/styles/african-textile/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/african-textile",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

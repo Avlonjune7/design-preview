@@ -1,0 +1,19 @@
+{
+  "id": "aljazeera",
+  "name": "Aljazeera",
+  "group": "新闻媒体",
+  "featured": false,
+  "keywords": [
+    "新闻媒体",
+    "最新报道",
+    "深度专题",
+    "编辑精选",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/aljazeera.svg",
+  "previewLight": "assets/showcase/aljazeera/index.html",
+  "previewDark": "assets/showcase/aljazeera/dark.html",
+  "sourceUrl": "https://getdesign.md/aljazeera/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

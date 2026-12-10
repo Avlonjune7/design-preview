@@ -1,0 +1,20 @@
+{
+  "id": "scrollytelling",
+  "name": "滚动叙事",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "滚动叙事",
+    "数据故事",
+    "步进",
+    "揭示",
+    "长报道",
+    "sticky"
+  ],
+  "icon": "assets/icons/scrollytelling.svg",
+  "previewLight": "assets/showcase/styles/scrollytelling/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/scrollytelling",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

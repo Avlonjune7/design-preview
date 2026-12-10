@@ -1,0 +1,13 @@
+{
+  "id": "stripe",
+  "name": "Stripe",
+  "group": "精选",
+  "featured": true,
+  "keywords": ["支付", "金融", "靛蓝", "渐变", "stripe"],
+  "icon": "assets/icons/stripe.svg",
+  "previewLight": "assets/showcase/stripe/stripe.html",
+  "previewDark": "assets/showcase/stripe/stripe-dark.html",
+  "sourceUrl": "https://getdesign.md/stripe/design-md",
+  "attribution": "VoltAgent / Inter",
+  "localized": "zh-CN"
+}

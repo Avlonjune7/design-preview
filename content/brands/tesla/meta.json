@@ -1,0 +1,21 @@
+{
+  "id": "tesla",
+  "name": "Tesla",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像",
+    "渐变",
+    "留白"
+  ],
+  "icon": "assets/icons/tesla.svg",
+  "previewLight": "assets/showcase/tesla/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/tesla/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

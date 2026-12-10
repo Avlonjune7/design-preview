@@ -1,0 +1,20 @@
+{
+  "id": "cyberpunk-neon",
+  "name": "赛博朋克霓虹",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "赛博朋克",
+    "霓虹",
+    "未来",
+    "发光",
+    "游戏",
+    "科技"
+  ],
+  "icon": "assets/icons/cyberpunk-neon.svg",
+  "previewLight": "assets/showcase/styles/cyberpunk-neon/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/cyberpunk-neon",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

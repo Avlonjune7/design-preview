@@ -1,0 +1,21 @@
+{
+  "id": "tropical-paradise",
+  "name": "热带天堂",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "热带",
+    "天堂",
+    "棕榈",
+    "花卉",
+    "阳光",
+    "度假",
+    "明快"
+  ],
+  "icon": "assets/icons/tropical-paradise.svg",
+  "previewLight": "assets/showcase/styles/tropical-paradise/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/tropical-paradise",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

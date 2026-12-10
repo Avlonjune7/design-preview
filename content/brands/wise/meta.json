@@ -1,0 +1,18 @@
+{
+  "id": "wise",
+  "name": "Wise",
+  "group": "金融服务",
+  "featured": false,
+  "keywords": [
+    "金融服务",
+    "账户概览",
+    "交易记录",
+    "操作说明"
+  ],
+  "icon": "assets/icons/wise.svg",
+  "previewLight": "assets/showcase/wise/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/wise/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

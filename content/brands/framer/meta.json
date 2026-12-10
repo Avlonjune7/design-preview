@@ -1,0 +1,19 @@
+{
+  "id": "framer",
+  "name": "Framer",
+  "group": "协作与效率",
+  "featured": false,
+  "keywords": [
+    "协作与效率",
+    "工作概览",
+    "最近更新",
+    "操作指南",
+    "渐变"
+  ],
+  "icon": "assets/icons/framer.svg",
+  "previewLight": "assets/showcase/framer/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/framer/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

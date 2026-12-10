@@ -1,0 +1,21 @@
+{
+  "id": "neon-gradient",
+  "name": "霓虹渐变",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "霓虹",
+    "渐变",
+    "深色",
+    "发光",
+    "科技",
+    "SaaS",
+    "年轻化"
+  ],
+  "icon": "assets/icons/neon-gradient.svg",
+  "previewLight": "assets/showcase/styles/neon-gradient/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neon-gradient",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

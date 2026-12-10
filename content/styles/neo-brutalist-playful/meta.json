@@ -1,0 +1,18 @@
+{
+  "id": "neo-brutalist-playful",
+  "name": "俏皮野兽派",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "俏皮野兽派",
+    "多彩",
+    "倾斜元素",
+    "年轻化"
+  ],
+  "icon": "assets/icons/neo-brutalist-playful.svg",
+  "previewLight": "assets/showcase/styles/neo-brutalist-playful/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neo-brutalist-playful",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

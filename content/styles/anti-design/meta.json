@@ -1,0 +1,21 @@
+{
+  "id": "anti-design",
+  "name": "反设计",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "brutalism",
+    "anti-design",
+    "raw",
+    "experimental",
+    "bold",
+    "punk",
+    "rebellious"
+  ],
+  "icon": "assets/icons/anti-design.svg",
+  "previewLight": "assets/showcase/styles/anti-design/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/anti-design",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

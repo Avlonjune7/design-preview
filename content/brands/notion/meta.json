@@ -1,0 +1,18 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "文档",
+    "知识库",
+    "编辑器",
+    "笔记"
+  ],
+  "icon": "assets/icons/notion.svg",
+  "previewLight": "assets/showcase/notion/index.html",
+  "previewDark": "assets/showcase/notion/dark.html",
+  "sourceUrl": "https://getdesign.md/notion/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

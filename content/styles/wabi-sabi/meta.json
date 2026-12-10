@@ -1,0 +1,23 @@
+{
+  "id": "wabi-sabi",
+  "name": "侘寂风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "侘寂",
+    "日式",
+    "禅",
+    "不完美",
+    "留白",
+    "Ma",
+    "纸张",
+    "自然",
+    "东方"
+  ],
+  "icon": "assets/icons/wabi-sabi.svg",
+  "previewLight": "assets/showcase/styles/wabi-sabi/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/wabi-sabi",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "monochrome",
+  "name": "单色极简",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "单色",
+    "黑白",
+    "灰阶",
+    "极简",
+    "无色彩",
+    "高级感",
+    "摄影",
+    "建筑"
+  ],
+  "icon": "assets/icons/monochrome.svg",
+  "previewLight": "assets/showcase/styles/monochrome/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/monochrome",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

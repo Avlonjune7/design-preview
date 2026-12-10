@@ -1,0 +1,21 @@
+{
+  "id": "asymmetric-grid",
+  "name": "非对称网格",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "非对称",
+    "网格",
+    "不规则",
+    "动态",
+    "张力",
+    "重叠",
+    "创意"
+  ],
+  "icon": "assets/icons/asymmetric-grid.svg",
+  "previewLight": "assets/showcase/styles/asymmetric-grid/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/asymmetric-grid",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

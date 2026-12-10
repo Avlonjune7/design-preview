@@ -1,0 +1,20 @@
+{
+  "id": "shopify-clean",
+  "name": "清爽电商",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "电商",
+    "独立站",
+    "产品展示",
+    "购物车",
+    "DTC",
+    "Shopify"
+  ],
+  "icon": "assets/icons/shopify-clean.svg",
+  "previewLight": "assets/showcase/styles/shopify-clean/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/shopify-clean",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "gothic-lolita",
+  "name": "哥特萝莉风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "哥特萝莉",
+    "蕾丝",
+    "玫瑰",
+    "维多利亚",
+    "暗黑",
+    "少女"
+  ],
+  "icon": "assets/icons/gothic-lolita.svg",
+  "previewLight": "assets/showcase/styles/gothic-lolita/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/gothic-lolita",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "luxe-lookbook",
+  "name": "奢华画册",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "奢华",
+    "时装",
+    "画册",
+    "高级定制",
+    "编辑排版",
+    "衬线",
+    "留白",
+    "瓷白",
+    "哑光金",
+    "极简奢侈",
+    "maison",
+    "lookbook"
+  ],
+  "icon": "assets/icons/luxe-lookbook.svg",
+  "previewLight": "assets/showcase/styles/luxe-lookbook/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/luxe-lookbook",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

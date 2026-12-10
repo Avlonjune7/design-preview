@@ -1,0 +1,27 @@
+{
+  "id": "launch-keynote",
+  "name": "发布会主题",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "keynote",
+    "apple",
+    "product",
+    "launch",
+    "scroll",
+    "scrub",
+    "frame",
+    "sequence",
+    "发布会",
+    "产品发布",
+    "滚动逐帧",
+    "揭幕",
+    "纯黑舞台"
+  ],
+  "icon": "assets/icons/launch-keynote.svg",
+  "previewLight": "assets/showcase/styles/launch-keynote/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/launch-keynote",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

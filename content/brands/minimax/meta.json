@@ -1,0 +1,20 @@
+{
+  "id": "minimax",
+  "name": "Minimax",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "渐变",
+    "胶囊按钮"
+  ],
+  "icon": "assets/icons/minimax.svg",
+  "previewLight": "assets/showcase/minimax/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/minimax/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

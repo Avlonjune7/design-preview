@@ -1,0 +1,21 @@
+{
+  "id": "warm-dashboard",
+  "name": "暖色仪表盘",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "暖色",
+    "仪表盘",
+    "珊瑚色",
+    "赤陶",
+    "奶油白",
+    "数据可视化",
+    "舒适"
+  ],
+  "icon": "assets/icons/warm-dashboard.svg",
+  "previewLight": "assets/showcase/styles/warm-dashboard/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/warm-dashboard",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

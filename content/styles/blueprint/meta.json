@@ -1,0 +1,21 @@
+{
+  "id": "blueprint",
+  "name": "工程蓝图",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "蓝图",
+    "工程",
+    "技术",
+    "图纸",
+    "网格",
+    "标注",
+    "坐标"
+  ],
+  "icon": "assets/icons/blueprint.svg",
+  "previewLight": "assets/showcase/styles/blueprint/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/blueprint",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

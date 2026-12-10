@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raycast 设计系统解析</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body id="top">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><img src="../../icons/raycast.svg" alt="" width="24" height="24">Raycast</a>
+    </div>
+  </header>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <h1>让常用操作触手可及</h1>
+        <p>把搜索、窗口管理与扩展集合在命令面板中。紧凑列表让手停在键盘上，也能读清当前操作。</p>
+        <a class="button" href="#example">查看命令结构</a>
+      </div>
+      
+      <figure class="panel palette">
+        <figcaption><span aria-hidden="true">⌕</span><span class="palette-search">搜索命令和扩展</span></figcaption>
+        <ul>
+          <li><span aria-hidden="true">▣</span><span>查找最近项目</span><span class="shortcut"><kbd>↵</kbd></span></li>
+          <li><span aria-hidden="true">▤</span><span>打开剪贴板历史</span><span class="shortcut"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>V</kbd></span></li>
+          <li><span aria-hidden="true">◧</span><span>将窗口移到左侧</span><span class="shortcut"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></span></li>
+          <li><span aria-hidden="true">◇</span><span>搜索扩展商店</span><span class="shortcut"><kbd>⌘</kbd><kbd>K</kbd></span></li>
+        </ul>
+        <small>命令面板示例 · 快捷键按角色分组</small>
+      </figure>
+
+    </div>
+  </header>
+  <main>
+    <section id="tokens">
+      <div class="wrap">
+        <h2>色彩系统</h2>
+        <p class="section-lead">查看当前主题的画布、文字、强调色和分隔线。</p>
+        <ul class="swatches">
+          <li class="panel swatch"><span style="--swatch:#07080a" aria-hidden="true"></span><div><code>画布 · canvas</code><small>#07080a</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#ffffff" aria-hidden="true"></span><div><code>主按钮 · cta</code><small>#ffffff</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#000000" aria-hidden="true"></span><div><code>按钮文字 · on-cta</code><small>#000000</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#cdcdcd" aria-hidden="true"></span><div><code>正文 · body</code><small>#cdcdcd</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#242728" aria-hidden="true"></span><div><code>分隔线 · line</code><small>#242728</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#ff6161" aria-hidden="true"></span><div><code>焦点 · focus</code><small>#ff6161</small></div></li>
+        </ul>
+      </div>
+    </section>
+    <section id="typography">
+      <div class="wrap">
+        <h2>排版阶梯</h2>
+        <p class="section-lead">原规范使用 Inter 并启用 ss03 样式集。示例保留标题、命令标签与快捷键的字号层级。</p>
+        <dl class="samples">
+          <div><dt><code>display-xl</code><span>64px / 600</span></dt><dd class="headline" style="margin:0">让常用操作触手可及</dd></div>
+          <div><dt><code>heading-xl</code><span>24px / 500</span></dt><dd class="subhead" style="margin:0">查找最近项目</dd></div>
+          <div><dt><code>body-lg</code><span>18px / 400</span></dt><dd class="body-sample" style="margin:0">使用命令名称和快捷键识别动作</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="buttons">
+      <div class="wrap">
+        <h2>按钮变体</h2>
+        <p class="section-lead">主操作、次操作和不可用状态。</p>
+        <div class="guide-actions">
+          <a class="button" href="#patterns">打开命令</a>
+          <a class="button secondary" href="#example">浏览扩展</a>
+          <button class="button" type="button" disabled>暂不可用</button>
+        </div>
+      </div>
+    </section>
+    <section id="example">
+      <div class="wrap">
+        <h2>卡片示例</h2>
+        <p class="section-lead">键盘操作的三条路径。 把高频命令集中到一个窄面板，保留命令名称、选中行和快捷键即可完成定位。</p>
+        <div class="grid">
+          <article class="panel"><h3>查找内容</h3><p>用搜索找到最近项目或剪贴板条目，带着当前上下文继续工作。</p></article>
+          <article class="panel"><h3>调整窗口</h3><p>把窗口状态映射为动作命令，使用方向键组合表达摆放方向。</p></article>
+          <article class="panel"><h3>扩展入口</h3><p>在同一命令面板内发现新能力，扩展仍沿用文本和快捷键的行布局。</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <div class="wrap">
+        <h2>表单控件</h2>
+        <p class="section-lead">查找命令示例，可输入、切换选项和勾选条件。</p>
+        <form class="panel guide-form" aria-label="查找命令示例">
+          <div class="guide-grid">
+            <label>命令名称<input type="text" value="查找最近项目"></label>
+            <label>快捷键<input type="text" value="⌘ K"></label>
+            <label>搜索范围<select><option>本地与扩展</option><option>仅本地命令</option></select></label>
+          </div>
+          <label class="guide-check"><input type="checkbox"> 优先显示常用命令</label>
+        </form>
+      </div>
+    </section>
+    <section id="spacing">
+      <div class="wrap">
+        <h2>间距阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-space" style="--measure:2px" aria-hidden="true"></span><code>spacing.xxs</code><span>2px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:4px" aria-hidden="true"></span><code>spacing.xs</code><span>4px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:8px" aria-hidden="true"></span><code>spacing.sm</code><span>8px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:12px" aria-hidden="true"></span><code>spacing.md</code><span>12px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:16px" aria-hidden="true"></span><code>spacing.lg</code><span>16px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:24px" aria-hidden="true"></span><code>spacing.xl</code><span>24px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:32px" aria-hidden="true"></span><code>spacing.xxl</code><span>32px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:96px" aria-hidden="true"></span><code>spacing.section</code><span>96px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="radius">
+      <div class="wrap">
+        <h2>圆角阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-corner" style="--measure:0px" aria-hidden="true"></span><code>rounded.none</code><span>0px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:4px" aria-hidden="true"></span><code>rounded.xs</code><span>4px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:6px" aria-hidden="true"></span><code>rounded.sm</code><span>6px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:8px" aria-hidden="true"></span><code>rounded.md</code><span>8px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:10px" aria-hidden="true"></span><code>rounded.lg</code><span>10px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:16px" aria-hidden="true"></span><code>rounded.xl</code><span>16px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:62px" aria-hidden="true"></span><code>rounded.full</code><span>9999px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="elevation">
+      <div class="wrap">
+        <h2>层级与阴影</h2>
+        <p class="section-lead">用四级表面明度和细描边建立深度。浅色页采用同样的表面顺序。</p>
+        <div class="guide-grid">
+          <div class="guide-layer flat"><strong>基础画布</strong><code>canvas</code></div>
+          <div class="guide-layer panel"><strong>独立区块</strong><code>surface</code></div>
+          <div class="guide-layer divider"><strong>命令面板</strong><code>surface-elevated</code></div>
+          <div class="guide-layer highlight"><strong>扩展卡片</strong><code>surface-card</code></div>
+        </div>
+      </div>
+    </section>
+    <section id="responsive">
+      <div class="wrap">
+        <h2>响应式规则</h2>
+        <p class="section-lead">调整视口，观察下方卡片如何换行。</p>
+        <div class="guide-responsive" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <table class="guide-table">
+          <thead><tr><th scope="col">视口</th><th scope="col">原规范布局</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">宽屏 · 1440px</th><td>价格卡片 3 列，扩展卡片 2 列。</td></tr>
+            <tr><th scope="row">小桌面 · 1024px</th><td>价格卡片按 2+1 排列。</td></tr>
+            <tr><th scope="row">平板 · 768px</th><td>价格与扩展改为单列，命令面板移至文案下方。</td></tr>
+            <tr><th scope="row">手机 · 480px</th><td>内容保持单列，标题字号约 36px。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="patterns">
+      <div class="wrap">
+        <h2>产品界面示例</h2>
+        <p class="section-lead">常用命令面板。</p>
+        <div class="panel">
+          <table class="guide-table">
+            <thead><tr><th scope="col">命令</th><th scope="col">快捷键</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">查找最近项目</th><td>↵</td></tr>
+            <tr><th scope="row">打开剪贴板历史</th><td>⌘ ⇧ V</td></tr>
+            <tr><th scope="row">将窗口移到左侧</th><td>⌃ ⌥ ←</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details><summary>表面阶梯</summary><p>暗色依次使用 <code>canvas</code>、<code>surface</code> 和 <code>surface-elevated</code>。面板边缘采用 1px <code>hairline</code>，选中行再多一层填色。</p></details>
+        <details><summary>快捷键与高亮</summary><p><code>kbd</code> 键帽保持紧凑边距与 4px 圆角。快捷键放在行的末端，点击焦点与选中行保留明确的视觉反馈。</p></details>
+        <details><summary>高亮色使用范围</summary><p><code>accent-red</code> 标示命令类别，主要按钮仍使用单色。窄屏下命令文字与短键帽同排，大标题按视口缩放。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>近黑深色预览</p>
+      <p>设计规范来源 <a href="https://getdesign.md/raycast/design-md" target="_blank" rel="noopener noreferrer">Raycast Design System Analysis</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent / awesome-design-md</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+    </div>
+  </footer>
+</body>
+</html>

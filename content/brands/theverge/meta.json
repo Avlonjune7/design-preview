@@ -1,0 +1,21 @@
+{
+  "id": "theverge",
+  "name": "Theverge",
+  "group": "新闻媒体",
+  "featured": false,
+  "keywords": [
+    "新闻媒体",
+    "最新报道",
+    "深度专题",
+    "编辑精选",
+    "大写标题",
+    "编辑式排版",
+    "细分隔线"
+  ],
+  "icon": "assets/icons/theverge.svg",
+  "previewLight": "assets/showcase/theverge/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/theverge/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

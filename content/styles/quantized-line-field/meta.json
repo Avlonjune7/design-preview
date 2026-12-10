@@ -1,0 +1,22 @@
+{
+  "id": "quantized-line-field",
+  "name": "量化线场",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "竖线",
+    "亮度场",
+    "量化",
+    "竹节线条",
+    "品牌卡片",
+    "扫描框",
+    "Canvas",
+    "2D"
+  ],
+  "icon": "assets/icons/quantized-line-field.svg",
+  "previewLight": "assets/showcase/styles/quantized-line-field/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/quantized-line-field",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

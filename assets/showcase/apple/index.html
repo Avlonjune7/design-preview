@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apple 设计系统预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" aria-label="Apple 预览首页" href="#top"><img src="../../icons/apple.svg" alt="" width="24" height="24"></a>
+    </div>
+  </header>
+  <main id="top">
+    <header class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="headphones.jpg" alt="手持银色头戴式耳机的近景" fetchpriority="high">
+      <div class="hero-copy">
+        <h1 id="hero-title">头戴式耳机</h1>
+        <p>从耳罩到头带，都为长时间聆听而设计。</p>
+        <div class="hero-actions"><a class="button" href="#experience">了解体验</a><a class="more" href="#model">查看规格 <span aria-hidden="true">›</span></a></div>
+      </div>
+    </header>
+    <section id="experience" class="wrap experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">卡片示例</h2><p>两种聆听方式</p>
+      <div class="tile-grid">
+        <article class="tile">
+          <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>专注时，减少环境声</h3>
+          <p>主动降噪减轻持续的环境噪声，让音乐和对话更清楚。</p>
+        </article>
+        <article class="tile contrast-tile">
+          <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>出门时，听见周围</h3>
+          <p>开启通透模式，可以边听音乐，边留意身边的声音。</p>
+        </article>
+      </div>
+    </section>
+    <section id="model" class="wrap specs" aria-labelledby="model-title">
+      <h2 id="model-title">产品界面示例</h2><p>产品规格示例</p>
+      <dl>
+        <div><dt>佩戴方式</dt><dd>包耳式头戴设计</dd></div>
+        <div><dt>耳罩材质</dt><dd>织物软垫与金属外壳</dd></div>
+        <div><dt>环境音控制</dt><dd>主动降噪、通透模式</dd></div>
+      </dl>
+    </section>
+    <div id="design" class="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <h2 id="design-title">Apple 设计规范</h2>
+        <p class="description">单一主视觉配合居中展示。大标题使用紧凑字距，蓝色仅用于可操作元素。</p>
+        <section class="guide-topic" id="palette">
+          <h2>色彩系统</h2>
+          <div class="palette">
+            <div><span class="swatch primary"></span><code>primary</code><small>#0066cc</small></div>
+            <div><span class="swatch dark-primary"></span><code>primary-on-dark</code><small>#2997ff</small></div>
+            <div><span class="swatch parchment"></span><code>canvas-parchment</code><small>#f5f5f7</small></div>
+            <div><span class="swatch ink"></span><code>ink</code><small>#1d1d1f</small></div>
+          </div>
+        </section>
+        <section class="guide-topic" id="typography">
+          <h2>排版阶梯</h2>
+          <dl class="type-list">
+            <div><dt class="display-lg">沉浸式聆听</dt><dd><code>display-lg</code> · 40px / 600</dd></div>
+            <div><dt class="display-md">每一处触感</dt><dd><code>display-md</code> · 34px / 600</dd></div>
+            <div><dt>戴上耳机，继续听喜欢的音乐。</dt><dd><code>body</code> · 17px / 400</dd></div>
+          </dl>
+          <p class="description">原规范使用 SF Pro Display 和 SF Pro Text。当前设备如未安装这些字体，预览使用系统字体。</p>
+        </section>
+        <section class="guide-topic" id="buttons">
+          <h2>按钮变体</h2>
+          <p>蓝色实心胶囊用于主要操作。次级操作采用同色文字，和主按钮保持同一行。</p>
+          <div class="guide-buttons">
+            <a class="button" href="#experience">了解体验</a>
+            <a class="guide-secondary" href="#model">查看规格 ›</a>
+            <button type="button" disabled>暂不可选</button>
+          </div>
+        </section>
+        <section class="guide-topic" id="forms">
+          <h2>表单控件</h2>
+          <div class="guide-fields">
+            <label for="guide-compare">搜索型号<input id="guide-compare" type="search" placeholder="输入耳机型号"></label>
+            <label for="guide-finish">外观<select id="guide-finish"><option>银色</option><option>深空灰色</option></select></label>
+          </div>
+        </section>
+        <section class="guide-topic" id="spacing">
+          <h2>间距阶梯</h2>
+          <dl class="guide-scale">
+            <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--sample: 4px" aria-hidden="true"></span>4px</dd></div>
+            <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+            <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--sample: 12px" aria-hidden="true"></span>12px</dd></div>
+            <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--sample: 17px" aria-hidden="true"></span>17px</dd></div>
+            <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--sample: 24px" aria-hidden="true"></span>24px</dd></div>
+            <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--sample: 32px" aria-hidden="true"></span>32px</dd></div>
+            <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--sample: 48px" aria-hidden="true"></span>48px</dd></div>
+            <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--sample: 80px" aria-hidden="true"></span>80px</dd></div>
+          </dl>
+        </section>
+        <section class="guide-topic" id="radius">
+          <h2>圆角阶梯</h2>
+          <dl class="guide-scale">
+            <div><dt><code>rounded.none</code></dt><dd><span class="guide-radius" style="--sample: 0px" aria-hidden="true"></span>0px</dd></div>
+            <div><dt><code>rounded.xs</code></dt><dd><span class="guide-radius" style="--sample: 5px" aria-hidden="true"></span>5px</dd></div>
+            <div><dt><code>rounded.sm</code></dt><dd><span class="guide-radius" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+            <div><dt><code>rounded.md</code></dt><dd><span class="guide-radius" style="--sample: 11px" aria-hidden="true"></span>11px</dd></div>
+            <div><dt><code>rounded.lg</code></dt><dd><span class="guide-radius" style="--sample: 18px" aria-hidden="true"></span>18px</dd></div>
+            <div><dt><code>rounded.pill</code></dt><dd><span class="guide-radius" style="--sample: 9999px" aria-hidden="true"></span>9999px</dd></div>
+          </dl>
+        </section>
+        <section class="guide-topic" id="elevation">
+          <h2>层级与阴影</h2>
+          <div class="guide-depth"><article><h3>平铺表面</h3><p>靠底色和留白区分信息层级。</p></article><article><h3>产品照片投影</h3><img class="guide-shadow" src="headphones.jpg" alt="带柔和边缘投影的耳机照片" loading="lazy"></article></div>
+        </section>
+        <section class="guide-topic" id="responsive">
+          <h2>响应式规则</h2><p>本页的两张聆听体验卡片在 720px 及以下上下排列，超过 720px 并排展示。下图展示原规范在不同屏宽下的布局。</p>
+          <dl class="guide-layout">
+            <div><dt>手机 <code>≤ 640px</code></dt><dd><span class="guide-columns" style="--columns: 1" aria-hidden="true"><i></i></span>体验卡片单列，标题和图像随屏幕缩小。</dd></div>
+            <div><dt>横向平板 <code>834–1023px</code></dt><dd><span class="guide-columns" style="--columns: 2" aria-hidden="true"><i></i><i></i></span>配件卡片由三列收为两列。</dd></div>
+            <div><dt>桌面 <code>≥ 1024px</code></dt><dd><span class="guide-columns" style="--columns: 3" aria-hidden="true"><i></i><i></i><i></i></span>产品保留大幅主视觉，配件卡片可并排展示。</dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <p>规范来源 <a href="https://getdesign.md/apple/design-md" target="_blank" rel="noopener noreferrer">getdesign.md</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">许可证</a></p>
+    <p>摄影 <a href="https://www.pexels.com/photo/a-person-holding-headphones-8038324/" target="_blank" rel="noopener noreferrer">Pavel Danilyuk</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a></p>
+  </footer>
+</body>
+</html>

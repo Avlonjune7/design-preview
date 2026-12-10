@@ -1,0 +1,20 @@
+{
+  "id": "hero-fullscreen",
+  "name": "全屏英雄区布局",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "全屏",
+    "英雄区",
+    "大图",
+    "视频",
+    "品牌",
+    "震撼"
+  ],
+  "icon": "assets/icons/hero-fullscreen.svg",
+  "previewLight": "assets/showcase/styles/hero-fullscreen/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/hero-fullscreen",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

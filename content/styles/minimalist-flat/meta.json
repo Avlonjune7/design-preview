@@ -1,0 +1,20 @@
+{
+  "id": "minimalist-flat",
+  "name": "极简扁平风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "极简",
+    "扁平",
+    "无阴影",
+    "作品集",
+    "创意",
+    "艺术"
+  ],
+  "icon": "assets/icons/minimalist-flat.svg",
+  "previewLight": "assets/showcase/styles/minimalist-flat/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/minimalist-flat",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

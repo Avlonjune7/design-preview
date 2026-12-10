@@ -1,0 +1,18 @@
+{
+  "id": "figma",
+  "name": "Figma",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "协作",
+    "设计",
+    "画布",
+    "色块"
+  ],
+  "icon": "assets/icons/figma.svg",
+  "previewLight": "assets/showcase/figma/index.html",
+  "previewDark": "assets/showcase/figma/dark.html",
+  "sourceUrl": "https://getdesign.md/figma/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

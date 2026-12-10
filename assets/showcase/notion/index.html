@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notion 设计系统预览 · 浅色</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="../../icons/notion.svg" alt="" width="24" height="24">Notion 设计预览</a>
+    </div>
+  </header>
+  <main>
+    <header id="example" class="hero">
+      <div class="wrap hero-content">
+        <div class="hero-copy">
+          <h1>把项目写在一页里。</h1>
+          <p>用文档记录方向，用数据库追踪进展。把每次评审的结论和下一步留在团队能找到的地方。</p>
+          <a class="button" href="#ways">浏览页面模块</a>
+        </div>
+        <article class="workspace" aria-label="协作空间示例">
+          <div class="breadcrumb">工作空间 / 产品团队 / 研究计划</div>
+          <h2>春季研究计划</h2>
+          <p>目标是整理三类常见使用场景，为下一轮测试准备访谈提纲。</p>
+          <table>
+            <caption>访谈记录</caption>
+            <thead><tr><th scope="col">任务</th><th scope="col">进度</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">制定招募条件</th><td><span class="tag done">已完成</span></td></tr>
+              <tr><th scope="row">整理访谈记录</th><td><span class="tag active">进行中</span></td></tr>
+              <tr><th scope="row">汇总主题</th><td><span class="tag queued">待开始</span></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+    </header>
+    <section id="colors" class="wrap section compact">
+      <h2>色彩系统</h2>
+      <p class="section-lead">深海军蓝承载首屏，紫色用于主操作。文档用中性底色，数据库标签延续浅色属性色。</p>
+      
+      <ul class="palette">
+        <li><span class="chip swatch-brand-navy" aria-hidden="true"></span>
+          <span class="swatch-label"><code>brand-navy</code><code>#0a1530</code></span></li>
+        <li><span class="chip swatch-primary" aria-hidden="true"></span>
+          <span class="swatch-label"><code>primary</code><code>#5645d4</code></span></li>
+        <li><span class="chip swatch-canvas" aria-hidden="true"></span>
+          <span class="swatch-label"><code>canvas</code><code>#ffffff</code></span></li>
+        <li><span class="chip swatch-surface" aria-hidden="true"></span>
+          <span class="swatch-label"><code>surface</code><code>#f6f5f4</code></span></li>
+        <li><span class="chip swatch-card-tint-peach" aria-hidden="true"></span>
+          <span class="swatch-label"><code>card-tint-peach</code><code>#ffe8d4</code></span></li>
+        <li><span class="chip swatch-card-tint-lavender" aria-hidden="true"></span>
+          <span class="swatch-label"><code>card-tint-lavender</code><code>#e6e0f5</code></span></li>
+        <li><span class="chip swatch-card-tint-sky" aria-hidden="true"></span>
+          <span class="swatch-label"><code>card-tint-sky</code><code>#dcecfa</code></span></li>
+        <li><span class="chip swatch-card-tint-mint" aria-hidden="true"></span>
+          <span class="swatch-label"><code>card-tint-mint</code><code>#d9f3e1</code></span></li>
+      </ul>
+    </section>
+    <section id="type" class="wrap section compact">
+      <h2>排版阶梯</h2>
+      <p class="section-lead">原规范使用 Notion Sans。离线页以系统字体保留标题、正文、标签之间的字号层级。</p>
+      <div class="type-row"><span class="sample-display">研究计划</span><code>heading-1 · 48px / 600</code></div>
+      <div class="type-row"><span class="sample-headline">访谈发现</span><code>heading-3 · 28px / 600</code></div>
+      <div class="type-row"><span class="sample-body">用一段话总结同类观察。</span><code>body-md · 16px / 400</code></div>
+    </section>
+    <section id="guide-buttons" class="wrap section guide-section">
+      <h2>按钮变体</h2>
+      <p class="section-lead">实心按钮引导主要操作。次要操作使用边线，禁用状态用于尚不可执行的操作。</p>
+      <div class="guide-actions">
+        <a class="guide-button guide-button-primary" href="#components">查看项目页面</a>
+        <a class="guide-button guide-button-secondary" href="#ways">浏览页面模块</a>
+        <a class="guide-button guide-button-text" href="#guide-forms">编辑表单示例</a>
+        <button class="guide-button guide-button-primary" type="button" disabled>等待提交</button>
+      </div>
+    </section>
+    <section id="ways" class="wrap section">
+      <h2>卡片示例</h2>
+      <p class="section-lead">在首页上用淡色卡片区分页面类型，让读者先看到自己要找的内容。</p>
+      <div class="bento">
+        <article><h3>项目文档</h3><p>记录问题、目标和决策。把评审结论写在能持续更新的页面上。</p></article>
+        <article><h3>任务数据库</h3><p>汇总负责人和进度。按状态查看下一步需要跟进的事项。</p></article>
+        <article><h3>团队知识库</h3><p>收集访谈提纲、评审记录和研究模板。</p></article>
+      </div>
+    </section>
+    <section id="guide-forms" class="wrap section guide-section">
+      <h2>表单控件</h2>
+      <p class="section-lead">可编辑名称、切换选项和填写备注。用键盘在控件之间移动，查看焦点状态。</p>
+      <fieldset class="guide-form">
+        <legend>编辑示例</legend>
+        <div><label for="guide-title">研究项目</label><input id="guide-title" type="text" value="春季研究计划"></div>
+        <div><label for="guide-status">访谈进度</label><select id="guide-status"><option>待开始</option><option>进行中</option><option>已完成</option></select></div>
+        <div class="guide-notes"><label for="guide-notes">访谈提纲</label><textarea id="guide-notes" rows="3" placeholder="例如：参与者通常怎样记录团队决策？"></textarea></div>
+      </fieldset>
+    </section>
+    <section id="guide-spacing" class="wrap section guide-section">
+      <h2>间距阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--measure: 4px" aria-hidden="true"></span><code>4px</code></dd></div>
+        <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--measure: 12px" aria-hidden="true"></span><code>12px</code></dd></div>
+        <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--measure: 16px" aria-hidden="true"></span><code>16px</code></dd></div>
+        <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--measure: 20px" aria-hidden="true"></span><code>20px</code></dd></div>
+        <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--measure: 32px" aria-hidden="true"></span><code>32px</code></dd></div>
+        <div><dt><code>spacing.xxxl</code></dt><dd><span class="guide-gap" style="--measure: 40px" aria-hidden="true"></span><code>40px</code></dd></div>
+        <div><dt><code>spacing.section-sm</code></dt><dd><span class="guide-gap" style="--measure: 48px" aria-hidden="true"></span><code>48px</code></dd></div>
+        <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--measure: 64px" aria-hidden="true"></span><code>64px</code></dd></div>
+        <div><dt><code>spacing.section-lg</code></dt><dd><span class="guide-gap" style="--measure: 96px" aria-hidden="true"></span><code>96px</code></dd></div>
+        <div><dt><code>spacing.hero</code></dt><dd><span class="guide-gap" style="--measure: 120px" aria-hidden="true"></span><code>120px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-radius" class="wrap section guide-section">
+      <h2>圆角阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>rounded.xs</code></dt><dd><span class="guide-shape" style="--measure: 4px" aria-hidden="true"></span><code>4px</code></dd></div>
+        <div><dt><code>rounded.sm</code></dt><dd><span class="guide-shape" style="--measure: 6px" aria-hidden="true"></span><code>6px</code></dd></div>
+        <div><dt><code>rounded.md</code></dt><dd><span class="guide-shape" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>rounded.lg</code></dt><dd><span class="guide-shape" style="--measure: 12px" aria-hidden="true"></span><code>12px</code></dd></div>
+        <div><dt><code>rounded.xl</code></dt><dd><span class="guide-shape" style="--measure: 16px" aria-hidden="true"></span><code>16px</code></dd></div>
+        <div><dt><code>rounded.xxl</code></dt><dd><span class="guide-shape" style="--measure: 20px" aria-hidden="true"></span><code>20px</code></dd></div>
+        <div><dt><code>rounded.xxxl</code></dt><dd><span class="guide-shape" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>rounded.full</code></dt><dd><span class="guide-shape" style="--measure: 9999px" aria-hidden="true"></span><code>9999px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-elevation" class="wrap section guide-section">
+      <h2>层级与阴影</h2>
+      <div class="guide-grid guide-depth">
+        <article class="guide-sample guide-depth-0">
+          <h3>文档平面</h3><p>默认卡片和表格行保持平面。</p><code>0 · hairline，无阴影</code>
+        </article>
+        <article class="guide-sample guide-depth-1">
+          <h3>功能卡片</h3><p>功能入口使用轻阴影。</p><code>2 · 0 4px 12px rgba(15,15,15,.08)</code>
+        </article>
+        <article class="guide-sample guide-depth-2">
+          <h3>工作空间预览</h3><p>深色首屏中的工作空间示例使用长扩散阴影。</p><code>3 · 0 24px 48px -8px rgba(15,15,15,.20)</code>
+        </article>
+      </div>
+    </section>
+    <section id="guide-responsive" class="wrap section guide-section">
+      <h2>响应式规则</h2>
+      <dl class="guide-breakpoints" aria-label="原规范断点示例">
+        <div><dt>≥ 1280px</dt><dd>首屏标题为 80px。</dd></div>
+        <div><dt>1024–1279px</dt><dd>首屏标题为 72px，四档定价并排。</dd></div>
+        <div><dt>480–1023px</dt><dd>功能卡片分两列，小平板与大手机分别用 56px 和 48px 标题。</dd></div>
+        <div><dt>&lt; 480px</dt><dd>页面采用单列，首屏标题为 36px。</dd></div>
+      </dl>
+      <p class="section-lead">本页在 650px 及以下把研究计划移到介绍文字下方，访谈任务和进度保留在同一张表内。</p>
+      <figure class="guide-layout">
+        <figcaption>响应式排布示意</figcaption>
+        <div><span>简介</span><span>项目文档</span><span>访谈记录</span></div>
+      </figure>
+    </section>
+    <section id="components" class="wrap section compact">
+      <h2>产品界面示例</h2>
+      <p class="section-lead">属性颜色补充状态文字。细节可放在折叠块里，使页面主线保持连续。</p>
+      <div class="document">
+        <div class="tags"><span class="tag done">已完成</span><span class="tag active">进行中</span><span class="tag queued">待开始</span></div>
+        <details><summary>展开访谈准备事项</summary><ul><li>确认参与者同意记录访谈。</li><li>准备同一套开场问题，便于比较回答。</li><li>把观察与解释分开记录。</li></ul></details>
+      </div>
+      <p class="guide-product-notes"><a href="#example">查看完整工作空间示例</a></p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://getdesign.md/notion/design-md" target="_blank" rel="noopener noreferrer">原始设计规范</a>
+      <span>原始规范由 <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> 维护</span>
+      <a href="./LICENSE.txt" target="_blank" rel="noopener">查看许可</a>
+      <a href="#top">返回顶部</a>
+    </div>
+  </footer>
+</body>
+</html>

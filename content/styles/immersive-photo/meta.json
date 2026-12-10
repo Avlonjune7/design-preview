@@ -1,0 +1,21 @@
+{
+  "id": "immersive-photo",
+  "name": "沉浸摄影",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "沉浸",
+    "摄影",
+    "全幅",
+    "大图",
+    "遮罩",
+    "Ken",
+    "Burns"
+  ],
+  "icon": "assets/icons/immersive-photo.svg",
+  "previewLight": "assets/showcase/styles/immersive-photo/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/immersive-photo",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

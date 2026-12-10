@@ -1,0 +1,19 @@
+{
+  "id": "wired",
+  "name": "Wired",
+  "group": "新闻媒体",
+  "featured": false,
+  "keywords": [
+    "新闻媒体",
+    "最新报道",
+    "深度专题",
+    "编辑精选",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/wired.svg",
+  "previewLight": "assets/showcase/wired/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/wired/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

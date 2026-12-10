@@ -1,0 +1,21 @@
+{
+  "id": "github-style",
+  "name": "GitHub 风格",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "GitHub",
+    "开发者",
+    "代码",
+    "简洁",
+    "灰度",
+    "蓝色",
+    "设计系统"
+  ],
+  "icon": "assets/icons/github-style.svg",
+  "previewLight": "assets/showcase/styles/github-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/github-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

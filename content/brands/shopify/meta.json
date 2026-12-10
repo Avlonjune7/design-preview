@@ -1,0 +1,18 @@
+{
+  "id": "shopify",
+  "name": "Shopify",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "电商",
+    "商家",
+    "订单",
+    "商品"
+  ],
+  "icon": "assets/icons/shopify.svg",
+  "previewLight": "assets/showcase/shopify/index.html",
+  "previewDark": "assets/showcase/shopify/dark.html",
+  "sourceUrl": "https://getdesign.md/shopify/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

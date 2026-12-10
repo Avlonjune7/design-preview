@@ -1,0 +1,21 @@
+{
+  "id": "fluent-design",
+  "name": "流利设计",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "Fluent",
+    "微软",
+    "亚克力",
+    "Reveal",
+    "光效",
+    "深度",
+    "动效"
+  ],
+  "icon": "assets/icons/fluent-design.svg",
+  "previewLight": "assets/showcase/styles/fluent-design/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/fluent-design",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

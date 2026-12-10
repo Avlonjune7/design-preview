@@ -1,0 +1,21 @@
+{
+  "id": "memphis",
+  "name": "孟菲斯风格",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "孟菲斯",
+    "几何",
+    "撞色",
+    "80年代",
+    "波普",
+    "图案",
+    "大胆"
+  ],
+  "icon": "assets/icons/memphis.svg",
+  "previewLight": "assets/showcase/styles/memphis/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/memphis",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

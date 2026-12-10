@@ -1,0 +1,19 @@
+{
+  "id": "dell-1996",
+  "name": "Dell 1996",
+  "group": "消费与企业服务",
+  "featured": false,
+  "keywords": [
+    "消费与企业服务",
+    "服务分类",
+    "热门内容",
+    "支持入口",
+    "插画"
+  ],
+  "icon": "assets/icons/dell-1996.svg",
+  "previewLight": "assets/showcase/dell-1996/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/dell-1996/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

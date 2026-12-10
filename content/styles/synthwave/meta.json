@@ -1,0 +1,20 @@
+{
+  "id": "synthwave",
+  "name": "合成波",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "合成波",
+    "80年代",
+    "霓虹",
+    "复古未来",
+    "网格",
+    "日落"
+  ],
+  "icon": "assets/icons/synthwave.svg",
+  "previewLight": "assets/showcase/styles/synthwave/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/synthwave",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

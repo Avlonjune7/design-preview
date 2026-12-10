@@ -1,0 +1,18 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "数据库",
+    "开源",
+    "开发",
+    "翠绿"
+  ],
+  "icon": "assets/icons/supabase.svg",
+  "previewLight": "assets/showcase/supabase/index.html",
+  "previewDark": "assets/showcase/supabase/dark.html",
+  "sourceUrl": "https://getdesign.md/supabase/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

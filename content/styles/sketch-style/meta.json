@@ -1,0 +1,21 @@
+{
+  "id": "sketch-style",
+  "name": "铅笔手绘风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "手绘",
+    "铅笔",
+    "素描",
+    "纸张",
+    "手写",
+    "涂鸦",
+    "不规则"
+  ],
+  "icon": "assets/icons/sketch-style.svg",
+  "previewLight": "assets/showcase/styles/sketch-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/sketch-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

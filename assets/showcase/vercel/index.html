@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vercel 设计系统解析</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap ">
+      <a class="brand" href="#top"><img src="../../icons/vercel.svg" width="22" height="22" alt="">Vercel</a>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <header class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">从提交到发布</h1>
+      <p>在部署预览中确认变更，再将通过检查的版本推至生产环境。</p>
+      <div class="actions"><a class="button primary" href="#deployments">查看部署记录</a><a class="button" href="#workflow">浏览发布流程</a></div>
+      <div class="hero-scene">
+        <figure class="release">
+          <div class="release-header"><strong>潮汐站点</strong><span class="mono">coast-observatory</span></div>
+          <div class="release-body">
+            <div><p class="caption">当前版本</p><p class="release-id mono">b86c4a2</p></div>
+            <div><p class="caption">目标环境</p><p>生产环境</p></div>
+            <div><p class="caption">部署状态</p><p class="state ready"><i aria-hidden="true"></i>部署完成</p></div>
+          </div>
+          <figcaption class="release-footer"><code>main</code><time datetime="2026-12-11T09:42:00+08:00">12 月 11 日 09:42</time></figcaption>
+        </figure>
+      </div>
+    </header>
+
+    <section id="palette" class="block" aria-labelledby="palette-title">
+      <h2 id="palette-title">色彩系统</h2>
+      <div class="palette guide-palette">
+        <div><span style="--swatch:#171717"></span><b>primary</b><code>#171717</code></div>
+        <div><span style="--swatch:#ffffff"></span><b>canvas</b><code>#ffffff</code></div>
+        <div><span style="--swatch:#fafafa"></span><b>canvas-soft</b><code>#fafafa</code></div>
+        <div><span style="--swatch:#ebebeb"></span><b>hairline</b><code>#ebebeb</code></div>
+        <div><span style="--swatch:#0070f3"></span><b>success</b><code>#0070f3</code></div>
+        <div><span style="--swatch:#f5a623"></span><b>warning</b><code>#f5a623</code></div>
+        <div><span style="--swatch:#ee0000"></span><b>error</b><code>#ee0000</code></div>
+      </div>
+    </section>
+
+    <section id="typography" class="block" aria-labelledby="typography-title">
+      <h2 id="typography-title">排版阶梯</h2>
+      <p class="intro">正文使用 Geist，代码使用 Geist Mono。</p>
+      <dl class="type-list guide-typography">
+        <div><dt class="type-xl">从提交到发布</dt><dd><code>display-xl</code> · 48px / 600</dd></div>
+        <div><dt class="type-lg">查看项目部署</dt><dd><code>display-lg</code> · 32px / 600</dd></div>
+        <div><dt class="mono">coast-observatory</dt><dd><code>caption-mono</code> · 12px / 400</dd></div>
+      </dl>
+    </section>
+
+    <section id="buttons" class="block" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">按钮变体</h2>
+      <div class="actions guide-controls"><a class="button primary" href="#deployments">查看部署记录</a><a class="button" href="#workflow">浏览发布流程</a><button class="button" type="button" disabled>暂不可用</button></div>
+    </section>
+
+    <section id="cards" class="block" aria-labelledby="cards-title">
+      <h2 id="cards-title">卡片示例</h2>
+      <div class="samples guide-cards">
+        <article><h3>部署预览</h3><p>核对潮位曲线在手机端的显示。</p><code class="component-token">template-card · rounded.md · 8px</code></article>
+        <article class="sample-soft"><h3>生产环境</h3><p>已部署到主分支，页面可对外访问。</p><code class="component-token">card-soft · canvas-soft</code></article>
+        <article class="sample-raised"><h3>域名管理</h3><p>为潮汐站点配置自定义域名。</p><code class="component-token">card-marketing-large · rounded.lg · 12px</code></article>
+      </div>
+    </section>
+
+    <section id="forms" class="block" aria-labelledby="forms-title">
+      <h2 id="forms-title">表单控件</h2>
+      <div class="guide-fields">
+        <div><label for="project-slug">项目标识</label><input id="project-slug" name="project-slug" value="coast-observatory"></div>
+        <div><label for="deploy-branch">默认分支</label><select id="deploy-branch"><option>main</option><option>feature/tide-observations</option></select></div>
+      </div>
+    </section>
+
+    <section id="spacing" class="block" aria-labelledby="spacing-title">
+      <h2 id="spacing-title">间距阶梯</h2>
+      <ul class="guide-scales spacing-scales">
+        <li><span class="spacing-sample" style="--size:4px" aria-hidden="true"></span><code>spacing.xxs</code><span>4px</span></li>
+        <li><span class="spacing-sample" style="--size:8px" aria-hidden="true"></span><code>spacing.xs</code><span>8px</span></li>
+        <li><span class="spacing-sample" style="--size:12px" aria-hidden="true"></span><code>spacing.sm</code><span>12px</span></li>
+        <li><span class="spacing-sample" style="--size:16px" aria-hidden="true"></span><code>spacing.md</code><span>16px</span></li>
+        <li><span class="spacing-sample" style="--size:24px" aria-hidden="true"></span><code>spacing.lg</code><span>24px</span></li>
+        <li><span class="spacing-sample" style="--size:32px" aria-hidden="true"></span><code>spacing.xl</code><span>32px</span></li>
+        <li><span class="spacing-sample" style="--size:40px" aria-hidden="true"></span><code>spacing.2xl</code><span>40px</span></li>
+        <li><span class="spacing-sample" style="--size:48px" aria-hidden="true"></span><code>spacing.3xl</code><span>48px</span></li>
+        <li><span class="spacing-sample" style="--size:64px" aria-hidden="true"></span><code>spacing.4xl</code><span>64px</span></li>
+        <li><span class="spacing-sample" style="--size:96px" aria-hidden="true"></span><code>spacing.5xl</code><span>96px</span></li>
+        <li><span class="spacing-sample" style="--size:128px" aria-hidden="true"></span><code>spacing.6xl</code><span>128px</span></li>
+        <li><span class="spacing-sample" style="--size:192px" aria-hidden="true"></span><code>spacing.section</code><span>192px</span></li>
+      </ul>
+    </section>
+
+    <section id="radius" class="block" aria-labelledby="radius-title">
+      <h2 id="radius-title">圆角阶梯</h2>
+      <ul class="guide-scales">
+        <li><span class="radius-sample" style="--size:0px" aria-hidden="true"></span><code>rounded.none</code><span>0px</span><small>通栏</small></li>
+        <li><span class="radius-sample" style="--size:4px" aria-hidden="true"></span><code>rounded.xs</code><span>4px</span><small>内联标记</small></li>
+        <li><span class="radius-sample" style="--size:6px" aria-hidden="true"></span><code>rounded.sm</code><span>6px</span><small>表单控件</small></li>
+        <li><span class="radius-sample" style="--size:8px" aria-hidden="true"></span><code>rounded.md</code><span>8px</span><small>模板卡片</small></li>
+        <li><span class="radius-sample" style="--size:12px" aria-hidden="true"></span><code>rounded.lg</code><span>12px</span><small>营销面板</small></li>
+        <li><span class="radius-sample" style="--size:16px" aria-hidden="true"></span><code>rounded.xl</code><span>16px</span><small>大型容器</small></li>
+        <li><span class="radius-sample radius-search" style="--size:64px" aria-hidden="true"></span><code>rounded.pill-sm</code><span>64px</span><small>小胶囊</small></li>
+        <li><span class="radius-sample radius-button" style="--size:100px" aria-hidden="true"></span><code>rounded.pill</code><span>100px</span><small>主按钮</small></li>
+        <li><span class="radius-sample radius-status" style="--size:9999px" aria-hidden="true"></span><code>rounded.full</code><span>9999px</span><small>状态图形</small></li>
+      </ul>
+    </section>
+
+    <section id="elevation" class="block" aria-labelledby="elevation-title">
+      <h2 id="elevation-title">层级与阴影</h2>
+      <ul class="guide-layers">
+        <li><span class="layer-sample" style="--shadow:none" aria-hidden="true"></span><strong>0 · 平面</strong><small>全宽版块</small></li>
+        <li><span class="layer-sample" style="--shadow:inset 0 0 0 1px var(--line)" aria-hidden="true"></span><strong>1 · 内描边</strong><small>默认卡片</small></li>
+        <li><span class="layer-sample" style="--shadow:inset 0 0 0 1px var(--line), 0 1px 1px #00000005, 0 2px 2px #0000000a" aria-hidden="true"></span><strong>2 · 轻微浮起</strong><small>模板卡片</small></li>
+        <li><span class="layer-sample" style="--shadow:inset 0 0 0 1px var(--line), 0 2px 2px #0000000a, 0 8px 8px -8px #0000000a" aria-hidden="true"></span><strong>3 · 柔和叠影</strong><small>功能卡片</small></li>
+        <li><span class="layer-sample" style="--shadow:inset 0 0 0 1px var(--line), 0 2px 2px #0000000a, 0 8px 16px -4px #0000000a" aria-hidden="true"></span><strong>4 · 浮层</strong><small>价格卡片</small></li>
+        <li><span class="layer-sample" style="--shadow:inset 0 0 0 1px var(--line), 0 1px 1px #00000005, 0 8px 16px -4px #0000000a, 0 24px 32px -8px #0000000f" aria-hidden="true"></span><strong>5 · 弹窗</strong><small>对话框与菜单</small></li>
+      </ul>
+    </section>
+
+    <section id="responsive" class="block" aria-labelledby="responsive-title">
+      <h2 id="responsive-title">响应式规则</h2>
+      <p class="intro">功能卡片在 600px 和 960px 依次增加至两列和三列。部署记录保留提交标识、环境和耗时。</p>
+      <ul class="guide-breakpoints">
+        <li><span class="grid-sample" style="--columns:1" aria-hidden="true"><i></i></span><strong>窄屏</strong><small>&lt; 600px · 1 列</small></li>
+        <li><span class="grid-sample" style="--columns:2" aria-hidden="true"><i></i><i></i></span><strong>平板</strong><small>600–959px · 2 列</small></li>
+        <li><span class="grid-sample" style="--columns:3" aria-hidden="true"><i></i><i></i><i></i></span><strong>桌面</strong><small>≥ 960px · 3 列</small></li>
+      </ul>
+    </section>
+
+    <section id="product" class="block product-guide" aria-labelledby="product-title">
+      <h2 id="product-title">产品界面示例</h2>
+      <div id="workflow" class="block" aria-labelledby="workflow-title">
+        <h3 id="workflow-title">发布流程</h3>
+        <ol class="workflow">
+          <li class="develop"><h3>开发</h3><p>在功能分支提交页面变更，触发项目构建。</p><code>feature/tide-observations</code></li>
+          <li class="preview"><h3>预览</h3><p>在独立部署中检查响应式布局与访问规则。</p><code>preview</code></li>
+          <li class="ship"><h3>发布</h3><p>将通过检查的变更合并到主分支并部署。</p><code>main</code></li>
+        </ol>
+      </div>
+
+      <div id="deployments" class="block" aria-labelledby="deployments-title">
+        <h3 id="deployments-title">部署记录</h3>
+        <p class="intro">部署运行状态以标签和色点共同传达，提交标识与耗时使用等宽字体。</p>
+        <div class="table-frame">
+          <table>
+            <thead><tr><th scope="col">提交</th><th scope="col">环境</th><th scope="col">状态</th><th scope="col">耗时</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><code>b86c4a2</code></th><td>生产</td><td><span class="state ready"><i aria-hidden="true"></i>已完成</span></td><td><code>24 秒</code></td></tr>
+              <tr><th scope="row"><code>13ab208</code></th><td>预览</td><td><span class="state pending"><i aria-hidden="true"></i>构建中</span></td><td><code>18 秒</code></td></tr>
+              <tr><th scope="row"><code>6da5ef0</code></th><td>预览</td><td><span class="state failed"><i aria-hidden="true"></i>已失败</span></td><td><code>12 秒</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="logs">
+          <summary>查看完成部署的构建日志</summary>
+          <ul class="log-list">
+            <li><time datetime="09:41:36">09:41:36</time><span>开始构建</span></li>
+            <li><time datetime="09:41:56">09:41:56</time><span>生成静态页面</span></li>
+            <li><time datetime="09:42:00">09:42:00</time><span>部署已就绪</span></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>设计参考与原文署名 <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a></span>
+    <a href="https://getdesign.md/vercel/design-md" target="_blank" rel="noopener noreferrer">查看原始设计规范</a>
+    <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">查看许可</a>
+  </footer>
+</body>
+</html>

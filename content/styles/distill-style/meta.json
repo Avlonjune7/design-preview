@@ -1,0 +1,22 @@
+{
+  "id": "distill-style",
+  "name": "学术科普风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "学术",
+    "科普",
+    "边注",
+    "引用",
+    "图表",
+    "衬线正文",
+    "研究者主页",
+    "Distill"
+  ],
+  "icon": "assets/icons/distill-style.svg",
+  "previewLight": "assets/showcase/styles/distill-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/distill-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

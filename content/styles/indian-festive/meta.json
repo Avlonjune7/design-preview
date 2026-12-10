@@ -1,0 +1,21 @@
+{
+  "id": "indian-festive",
+  "name": "印度节庆",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "印度",
+    "排灯节",
+    "色彩节",
+    "曼荼罗",
+    "金色",
+    "宝石色",
+    "节庆"
+  ],
+  "icon": "assets/icons/indian-festive.svg",
+  "previewLight": "assets/showcase/styles/indian-festive/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/indian-festive",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "f-pattern-layout",
+  "name": "F型布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "F型",
+    "眼动",
+    "内容优先",
+    "扫描",
+    "阅读",
+    "博客",
+    "新闻"
+  ],
+  "icon": "assets/icons/f-pattern-layout.svg",
+  "previewLight": "assets/showcase/styles/f-pattern-layout/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/f-pattern-layout",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "material-design",
+  "name": "材料设计",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "Material",
+    "Google",
+    "层次",
+    "动效",
+    "海拔",
+    "涟漪",
+    "卡片"
+  ],
+  "icon": "assets/icons/material-design.svg",
+  "previewLight": "assets/showcase/styles/material-design/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/material-design",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "neo-brutalist-soft",
+  "name": "柔和野兽派",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "柔和野兽派",
+    "温和对比",
+    "浅色阴影",
+    "细边框",
+    "淡彩"
+  ],
+  "icon": "assets/icons/neo-brutalist-soft.svg",
+  "previewLight": "assets/showcase/styles/neo-brutalist-soft/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neo-brutalist-soft",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

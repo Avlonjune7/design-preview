@@ -1,0 +1,18 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "产品",
+    "展示",
+    "留白",
+    "消费电子"
+  ],
+  "icon": "assets/icons/apple.svg",
+  "previewLight": "assets/showcase/apple/index.html",
+  "previewDark": "assets/showcase/apple/dark.html",
+  "sourceUrl": "https://getdesign.md/apple/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

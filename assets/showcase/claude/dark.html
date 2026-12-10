@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude 设计系统预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="../../icons/claude.svg" alt="" width="28" height="28">Claude</a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <header class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">一起写给<br>刚搬来的邻居</h1>
+        <p>从一句欢迎开始，写一封自然、体贴的短信。</p>
+        <a class="action" href="#prompts">查看提示词</a>
+      </div>
+      <figure class="paper" id="draft">
+        <figcaption>草稿 · 欢迎短信</figcaption>
+        <blockquote>
+          <p>你好，欢迎搬来这里！我是住在你隔壁的小林。</p>
+          <p>楼下有家很不错的面包店，周末开得很早。有空的话，我可以带你去看看。</p>
+          <p>刚搬家总有很多事要忙。如果需要借工具或想问问附近有什么，随时来敲门。</p>
+          <p class="signature">小林</p>
+        </blockquote>
+      </figure>
+    </header>
+    <section id="prompts" class="prompts" aria-labelledby="prompts-title">
+      <header>
+        <h2 id="prompts-title">产品界面示例</h2><p>从第一版开始</p>
+        <p>展开示例，查看怎样交代场景和调整语气。</p>
+      </header>
+      <div class="prompt-list">
+        <details>
+          <summary>写一封欢迎短信</summary>
+          <div class="prompt-content">
+            <p class="request">我想欢迎刚搬来的邻居。请写一封简短的短信，提到楼下的面包店，也说一声如果有需要可以来敲门。</p>
+            <p>「你好，欢迎搬来我们这栋楼！楼下有家面包店，我常在周末去。要是想了解附近，或者临时缺工具，可以来敲我的门。」</p>
+          </div>
+        </details>
+        <details>
+          <summary>改成更随意的语气</summary>
+          <div class="prompt-content">
+            <p class="request">保留欢迎、面包店和敲门这三个信息。改得像见面聊天时会说的话。</p>
+            <p>「嘿，欢迎搬过来！楼下面包店挺不错的，周末可以去试试。搬家要是缺什么工具，来敲我的门就好。」</p>
+          </div>
+        </details>
+        <details>
+          <summary>缩短成一条手机消息</summary>
+          <div class="prompt-content">
+            <p class="request">把语气和关键信息保留下来，缩到两句。</p>
+            <p>「欢迎搬来！楼下的面包店值得一试，搬家缺工具的话随时来敲门。」</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <div id="design" class="design" aria-labelledby="design-title">
+      <h2 id="design-title">Claude 设计规范</h2>
+      <p>暖纸底色承载阅读内容，珊瑚色提示主要操作。衬线标题与无衬线正文形成对比。</p>
+      <section class="guide-topic" id="palette">
+        <h2>色彩系统</h2>
+        <div class="palette">
+          <div><span class="swatch primary"></span><code>primary</code><small>#cc785c</small></div>
+          <div><span class="swatch cream"></span><code>canvas</code><small>#faf9f5</small></div>
+          <div><span class="swatch dark"></span><code>surface-dark</code><small>#181715</small></div>
+          <div><span class="swatch hairline"></span><code>hairline</code><small>#e6dfd8</small></div>
+        </div>
+      </section>
+      <section class="guide-topic" id="typography">
+        <h2>排版阶梯</h2>
+        <dl class="type-list">
+          <div><dt class="display-lg">一封手写的信</dt><dd><code>display-lg</code> · 48px / 400</dd></div>
+          <div><dt class="display-sm">用熟悉的语气开头</dt><dd><code>display-sm</code> · 28px / 400</dd></div>
+          <div><dt>第一段写来意，第二段留下联系方式。</dt><dd><code>body-md</code> · 16px / 400</dd></div>
+        </dl>
+        <p>原规范使用 Copernicus 和 StyreneB。预览使用系统衬线和无衬线字体表达对应角色。</p>
+      </section>
+      <section class="guide-topic" id="buttons">
+        <h2>按钮变体</h2>
+        <p>陶土色用于主要操作。查看已有草稿使用低强调的描边样式。</p>
+        <div class="guide-buttons">
+          <a class="action" href="#prompts">查看提示词</a>
+          <a class="guide-secondary" href="#draft">阅读草稿</a>
+          <button type="button" disabled>暂不可发送</button>
+        </div>
+      </section>
+      <section class="guide-topic" id="cards">
+        <h2>卡片示例</h2>
+        <p>纸面卡片用 <code>surface-card</code> 承载草稿，细边框和 <code>rounded.lg</code> 区分卡片与画布。</p>
+        <figure class="paper guide-card">
+          <figcaption>草稿 · 邀约</figcaption>
+          <blockquote><p>周六早上我会去面包店。如果你有空，欢迎一起去。</p></blockquote>
+        </figure>
+      </section>
+      <section class="guide-topic" id="forms">
+        <h2>表单控件</h2>
+        <div class="guide-fields">
+          <label for="guide-prompt">想写什么<textarea id="guide-prompt" rows="3" placeholder="写一封给邻居的欢迎短信"></textarea></label>
+          <label for="guide-tone">写作语气<select id="guide-tone"><option>自然友好</option><option>简短直接</option><option>正式礼貌</option></select></label>
+        </div>
+      </section>
+      <section class="guide-topic" id="spacing">
+        <h2>间距阶梯</h2>
+        <dl class="guide-scale">
+          <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--sample: 4px" aria-hidden="true"></span>4px</dd></div>
+          <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+          <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--sample: 12px" aria-hidden="true"></span>12px</dd></div>
+          <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--sample: 16px" aria-hidden="true"></span>16px</dd></div>
+          <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--sample: 24px" aria-hidden="true"></span>24px</dd></div>
+          <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--sample: 32px" aria-hidden="true"></span>32px</dd></div>
+          <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--sample: 48px" aria-hidden="true"></span>48px</dd></div>
+          <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--sample: 96px" aria-hidden="true"></span>96px</dd></div>
+        </dl>
+      </section>
+      <section class="guide-topic" id="radius">
+        <h2>圆角阶梯</h2>
+        <dl class="guide-scale">
+          <div><dt><code>rounded.xs</code></dt><dd><span class="guide-radius" style="--sample: 4px" aria-hidden="true"></span>4px</dd></div>
+          <div><dt><code>rounded.sm</code></dt><dd><span class="guide-radius" style="--sample: 6px" aria-hidden="true"></span>6px</dd></div>
+          <div><dt><code>rounded.md</code></dt><dd><span class="guide-radius" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+          <div><dt><code>rounded.lg</code></dt><dd><span class="guide-radius" style="--sample: 12px" aria-hidden="true"></span>12px</dd></div>
+          <div><dt><code>rounded.xl</code></dt><dd><span class="guide-radius" style="--sample: 16px" aria-hidden="true"></span>16px</dd></div>
+          <div><dt><code>rounded.pill</code></dt><dd><span class="guide-radius" style="--sample: 9999px" aria-hidden="true"></span>9999px</dd></div>
+        </dl>
+      </section>
+      <section class="guide-topic" id="elevation">
+        <h2>层级与阴影</h2>
+        <div class="guide-depth"><article><h3>纸面色块</h3><p>内容卡靠表面色差和描边区分。</p></article><article class="guide-shadow"><h3>轻微抬升</h3><p>需要提示悬停时才加轻阴影。</p></article></div>
+      </section>
+      <section class="guide-topic" id="responsive">
+        <h2>响应式规则</h2><p>本页的写作示例在 720px 及以下移到标题下方，超过 720px 与标题并排。下图展示原规范在不同屏宽下的布局。</p>
+        <dl class="guide-layout">
+          <div><dt>手机 <code>&lt; 768px</code></dt><dd><span class="guide-columns" style="--columns: 1" aria-hidden="true"><i></i></span>标题缩小，功能与草稿区上下堆叠。</dd></div>
+          <div><dt>平板 <code>768–1024px</code></dt><dd><span class="guide-columns" style="--columns: 2" aria-hidden="true"><i></i><i></i></span>功能卡分成两列，导航压紧留白。</dd></div>
+          <div><dt>桌面 <code>1024–1440px</code></dt><dd><span class="guide-columns" style="--columns: 3" aria-hidden="true"><i></i><i></i><i></i></span>功能卡可排三列，标题和示例并排。</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    规范来源 <a href="https://getdesign.md/claude/design-md" target="_blank" rel="noopener noreferrer">getdesign.md</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">许可证</a>
+  </footer>
+</body>
+</html>

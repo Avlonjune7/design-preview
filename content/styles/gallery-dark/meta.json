@@ -1,0 +1,22 @@
+{
+  "id": "gallery-dark",
+  "name": "暗色画廊风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "摄影",
+    "画廊",
+    "暗色",
+    "作品集",
+    "全出血",
+    "大图",
+    "极简",
+    "视觉艺术家"
+  ],
+  "icon": "assets/icons/gallery-dark.svg",
+  "previewLight": "assets/showcase/styles/gallery-dark/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/gallery-dark",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

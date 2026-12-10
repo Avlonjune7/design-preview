@@ -1,0 +1,19 @@
+{
+  "id": "clay",
+  "name": "Clay",
+  "group": "协作与效率",
+  "featured": false,
+  "keywords": [
+    "协作与效率",
+    "工作概览",
+    "最近更新",
+    "操作指南",
+    "插画"
+  ],
+  "icon": "assets/icons/clay.svg",
+  "previewLight": "assets/showcase/clay/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/clay/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

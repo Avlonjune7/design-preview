@@ -1,0 +1,21 @@
+{
+  "id": "vodafone",
+  "name": "Vodafone",
+  "group": "消费与企业服务",
+  "featured": false,
+  "keywords": [
+    "消费与企业服务",
+    "服务分类",
+    "热门内容",
+    "支持入口",
+    "大幅图像",
+    "大写标题",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/vodafone.svg",
+  "previewLight": "assets/showcase/vodafone/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/vodafone/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify 设计系统解析</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body id="top">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><img src="../../icons/shopify.svg" alt="" width="24" height="24">Shopify</a>
+    </div>
+  </header>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <h1>从开店到交付</h1>
+        <p>同一套胶囊按钮语汇穿过两类界面。浅色交易页突出订单信息，深色叙事页用低字重的大字建立层级。</p>
+        <a class="button" href="#example">查看订单构成</a>
+      </div>
+      
+      <figure class="panel order-sheet">
+        <figcaption><strong>订单 #1047</strong><span class="status">已付款</span></figcaption>
+        <dl>
+          <div><dt>亚麻餐巾 · 2 件</dt><dd>¥128.00</dd></div>
+          <div><dt>陶瓷餐盘 · 1 件</dt><dd>¥96.00</dd></div>
+          <div><dt>配送</dt><dd>¥12.00</dd></div>
+          <div class="total"><dt>订单总计</dt><dd>¥236.00</dd></div>
+        </dl>
+      </figure>
+
+    </div>
+  </header>
+  <main>
+    <section id="tokens">
+      <div class="wrap">
+        <h2>色彩系统</h2>
+        <p class="section-lead">以下色样摘自品牌规范，可对照上方的界面示例查看配色用法。</p>
+        <ul class="swatches">
+          <li class="panel swatch"><span style="--swatch:#fbfbf5" aria-hidden="true"></span><div><code>canvas-cream</code><small>#fbfbf5</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#ffffff" aria-hidden="true"></span><div><code>canvas-light</code><small>#ffffff</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#d4f9e0" aria-hidden="true"></span><div><code>pistachio-10</code><small>#d4f9e0</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#c1fbd4" aria-hidden="true"></span><div><code>aloe-10</code><small>#c1fbd4</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#000000" aria-hidden="true"></span><div><code>primary</code><small>#000000</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#e4e4e7" aria-hidden="true"></span><div><code>hairline-light</code><small>#e4e4e7</small></div></li>
+        </ul>
+      </div>
+    </section>
+    <section id="typography">
+      <div class="wrap">
+        <h2>排版阶梯</h2>
+        <p class="section-lead">标题采用 Neue Haas Grotesk Display 的低字重节奏，正文沿用 Inter Variable 的角色。预览使用本机字体回退。</p>
+        <dl class="samples">
+          <div><dt><code>display-xl</code><span>70px / 330</span></dt><dd class="headline" style="margin:0">从开店到交付</dd></div>
+          <div><dt><code>heading-xl</code><span>28px / 500</span></dt><dd class="subhead" style="margin:0">订单明细</dd></div>
+          <div><dt><code>body-lg</code><span>18px / 550</span></dt><dd class="body-sample" style="margin:0">商品、配送与付款状态</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="buttons">
+      <div class="wrap">
+        <h2>按钮变体</h2>
+        <p class="section-lead">主操作、次操作和不可用状态。</p>
+        <div class="guide-actions">
+          <a class="button" href="#patterns">查看订单</a>
+          <a class="button secondary" href="#example">返回明细</a>
+          <button class="button" type="button" disabled>暂不可用</button>
+        </div>
+      </div>
+    </section>
+    <section id="example">
+      <div class="wrap">
+        <h2>卡片示例</h2>
+        <p class="section-lead">一笔订单的后续工作。 商家把商品、付款和履约信息串到同一条订单记录里，顾客能收到进度更新。</p>
+        <div class="grid">
+          <article class="panel"><h3>核对商品</h3><p>商品名称、规格和数量组成主要信息列。价格使用等宽数字，方便逐行阅读。</p></article>
+          <article class="panel"><h3>确认支付</h3><p>状态标签和订单编号并排，绿色表面对应已付款且保留文字说明。</p></article>
+          <article class="panel"><h3>安排履约</h3><p>确认数量与地址后再安排配送，把物流状态写回对应的订单记录。</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <div class="wrap">
+        <h2>表单控件</h2>
+        <p class="section-lead">订单筛选示例，可输入、切换选项和勾选条件。</p>
+        <form class="panel guide-form" aria-label="订单筛选示例">
+          <div class="guide-grid">
+            <label>订单编号<input type="text" value="#1047"></label>
+            <label>收件人<input type="text" value="林溪"></label>
+            <label>履约状态<select><option>待发货</option><option>已发货</option></select></label>
+          </div>
+          <label class="guide-check"><input type="checkbox"> 仅显示已付款订单</label>
+        </form>
+      </div>
+    </section>
+    <section id="spacing">
+      <div class="wrap">
+        <h2>间距阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-space" style="--measure:2px" aria-hidden="true"></span><code>spacing.xxs</code><span>2px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:4px" aria-hidden="true"></span><code>spacing.xs</code><span>4px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:8px" aria-hidden="true"></span><code>spacing.sm</code><span>8px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:12px" aria-hidden="true"></span><code>spacing.md</code><span>12px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:16px" aria-hidden="true"></span><code>spacing.lg</code><span>16px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:24px" aria-hidden="true"></span><code>spacing.xl</code><span>24px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:32px" aria-hidden="true"></span><code>spacing.xxl</code><span>32px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:64px" aria-hidden="true"></span><code>spacing.huge</code><span>64px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="radius">
+      <div class="wrap">
+        <h2>圆角阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-corner" style="--measure:4px" aria-hidden="true"></span><code>rounded.xs</code><span>4px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:5px" aria-hidden="true"></span><code>rounded.sm</code><span>5px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:8px" aria-hidden="true"></span><code>rounded.md</code><span>8px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:12px" aria-hidden="true"></span><code>rounded.lg</code><span>12px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:20px" aria-hidden="true"></span><code>rounded.xl</code><span>20px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:62px" aria-hidden="true"></span><code>rounded.pill</code><span>9999px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="elevation">
+      <div class="wrap">
+        <h2>层级与阴影</h2>
+        <p class="section-lead">暗色表面用轻微内高光和短阴影。浅色卡片由多层柔和阴影提供深度。</p>
+        <div class="guide-grid">
+          <div class="guide-layer flat"><strong>平面画布</strong><code>Level 0 · 无阴影</code></div>
+          <div class="guide-layer panel"><strong>暗色顶缘高光</strong><code>Level 1 · inset</code></div>
+          <div class="guide-layer divider"><strong>暗色浮层</strong><code>Level 2 · 叠加</code></div>
+          <div class="guide-layer highlight"><strong>浅色柔边卡片</strong><code>Level 3 · 叠加</code></div>
+        </div>
+      </div>
+    </section>
+    <section id="responsive">
+      <div class="wrap">
+        <h2>响应式规则</h2>
+        <p class="section-lead">调整视口，观察下方卡片如何换行。</p>
+        <div class="guide-responsive" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <table class="guide-table">
+          <thead><tr><th scope="col">视口</th><th scope="col">原规范布局</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">宽屏 · 1440px</th><td>定价卡片四列，横向展开。</td></tr>
+            <tr><th scope="row">桌面 · 1024px</th><td>维持四列并收紧容器。</td></tr>
+            <tr><th scope="row">平板 · 768px</th><td>卡片改为 2 列。</td></tr>
+            <tr><th scope="row">手机 · 低于 768px</th><td>卡片单列堆叠，操作控件至少 44px 高。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="patterns">
+      <div class="wrap">
+        <h2>产品界面示例</h2>
+        <p class="section-lead">已付款订单 #1047。</p>
+        <div class="panel">
+          <table class="guide-table">
+            <thead><tr><th scope="col">项目</th><th scope="col">金额</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">亚麻餐巾 · 2 件</th><td>¥128.00</td></tr>
+            <tr><th scope="row">陶瓷餐盘 · 1 件</th><td>¥96.00</td></tr>
+            <tr><th scope="row">配送</th><td>¥12.00</td></tr>
+            <tr><th scope="row">订单总计</th><td>¥236.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details><summary>两种页面画布</summary><p>交易页用 <code>canvas-cream</code> 承载日常表单和订单数据。营销画布以 <code>canvas-night</code> 强调大字标题，错落的深色表面承接详情。</p></details>
+        <details><summary>按钮与状态标签</summary><p>黑底胶囊按钮保持高辨识度。深色展示加白描边，订单状态可以用 <code>aloe-10</code> 表示付款完成。</p></details>
+        <details><summary>窄屏的订单顺序</summary><p>标题、主操作、订单清单按阅读顺序堆叠。价格与数量保留本地格式，操作区域使用 44px 高度。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>奶油浅色交易画布</p>
+      <p>设计规范来源 <a href="https://getdesign.md/shopify/design-md" target="_blank" rel="noopener noreferrer">Shopify Design System Analysis</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent / awesome-design-md</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+    </div>
+  </footer>
+</body>
+</html>

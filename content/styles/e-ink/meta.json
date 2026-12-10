@@ -1,0 +1,21 @@
+{
+  "id": "e-ink",
+  "name": "电子纸",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "电子纸",
+    "灰阶界面",
+    "阅读清单",
+    "点阵纹理",
+    "纸张背景",
+    "设备状态",
+    "墨色排版"
+  ],
+  "icon": "assets/icons/e-ink.svg",
+  "previewLight": "assets/showcase/styles/e-ink/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/e-ink",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

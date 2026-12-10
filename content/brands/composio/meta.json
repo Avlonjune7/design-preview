@@ -1,0 +1,19 @@
+{
+  "id": "composio",
+  "name": "Composio",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "等宽排版"
+  ],
+  "icon": "assets/icons/composio.svg",
+  "previewLight": "assets/showcase/composio/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/composio/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

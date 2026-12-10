@@ -1,0 +1,20 @@
+{
+  "id": "sanity",
+  "name": "Sanity",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "等宽排版",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/sanity.svg",
+  "previewLight": "assets/showcase/sanity/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/sanity/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "spotify",
+  "name": "Spotify",
+  "group": "数字娱乐",
+  "featured": false,
+  "keywords": [
+    "数字娱乐",
+    "内容推荐",
+    "分类浏览",
+    "使用说明",
+    "大写标题"
+  ],
+  "icon": "assets/icons/spotify.svg",
+  "previewLight": "assets/showcase/spotify/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/spotify/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

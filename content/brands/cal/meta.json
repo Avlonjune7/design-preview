@@ -1,0 +1,19 @@
+{
+  "id": "cal",
+  "name": "Cal",
+  "group": "协作与效率",
+  "featured": false,
+  "keywords": [
+    "协作与效率",
+    "工作概览",
+    "最近更新",
+    "操作指南",
+    "留白"
+  ],
+  "icon": "assets/icons/cal.svg",
+  "previewLight": "assets/showcase/cal/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/cal/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

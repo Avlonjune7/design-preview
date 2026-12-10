@@ -1,0 +1,20 @@
+{
+  "id": "cinematic-video-hero",
+  "name": "电影视频首屏",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "电影感",
+    "视频背景",
+    "首屏",
+    "循环",
+    "海报帧",
+    "预告片"
+  ],
+  "icon": "assets/icons/cinematic-video-hero.svg",
+  "previewLight": "assets/showcase/styles/cinematic-video-hero/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/cinematic-video-hero",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

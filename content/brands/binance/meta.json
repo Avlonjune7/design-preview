@@ -1,0 +1,19 @@
+{
+  "id": "binance",
+  "name": "Binance",
+  "group": "金融服务",
+  "featured": false,
+  "keywords": [
+    "金融服务",
+    "账户概览",
+    "交易记录",
+    "操作说明",
+    "细分隔线"
+  ],
+  "icon": "assets/icons/binance.svg",
+  "previewLight": "assets/showcase/binance/index.html",
+  "previewDark": "assets/showcase/binance/dark.html",
+  "sourceUrl": "https://getdesign.md/binance/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

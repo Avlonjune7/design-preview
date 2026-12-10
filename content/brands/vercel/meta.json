@@ -1,0 +1,18 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "部署",
+    "云平台",
+    "日志",
+    "黑白"
+  ],
+  "icon": "assets/icons/vercel.svg",
+  "previewLight": "assets/showcase/vercel/index.html",
+  "previewDark": "assets/showcase/vercel/dark.html",
+  "sourceUrl": "https://getdesign.md/vercel/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

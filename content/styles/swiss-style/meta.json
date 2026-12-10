@@ -1,0 +1,21 @@
+{
+  "id": "swiss-style",
+  "name": "瑞士国际风格",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "瑞士",
+    "国际主义",
+    "网格",
+    "Helvetica",
+    "理性",
+    "排版",
+    "极简"
+  ],
+  "icon": "assets/icons/swiss-style.svg",
+  "previewLight": "assets/showcase/styles/swiss-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/swiss-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "together-ai",
+  "name": "Together",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "渐变",
+    "大写标题"
+  ],
+  "icon": "assets/icons/together-ai.svg",
+  "previewLight": "assets/showcase/together-ai/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/together.ai/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

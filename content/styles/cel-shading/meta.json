@@ -1,0 +1,22 @@
+{
+  "id": "cel-shading",
+  "name": "赛璐璐动画风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "赛璐璐",
+    "卡通",
+    "轮廓线",
+    "平面阴影",
+    "动画",
+    "游戏",
+    "toon",
+    "bold"
+  ],
+  "icon": "assets/icons/cel-shading.svg",
+  "previewLight": "assets/showcase/styles/cel-shading/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/cel-shading",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

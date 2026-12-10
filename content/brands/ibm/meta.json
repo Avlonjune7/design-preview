@@ -1,0 +1,18 @@
+{
+  "id": "ibm",
+  "name": "Ibm",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档"
+  ],
+  "icon": "assets/icons/ibm.svg",
+  "previewLight": "assets/showcase/ibm/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/ibm/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

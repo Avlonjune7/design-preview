@@ -1,0 +1,22 @@
+{
+  "id": "ink-wash",
+  "name": "水墨画风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "水墨",
+    "国画",
+    "留白",
+    "意境",
+    "东方",
+    "书法",
+    "文化",
+    "气韵"
+  ],
+  "icon": "assets/icons/ink-wash.svg",
+  "previewLight": "assets/showcase/styles/ink-wash/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/ink-wash",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

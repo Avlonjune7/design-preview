@@ -1,0 +1,21 @@
+{
+  "id": "macos-vibrancy",
+  "name": "macOS 毛玻璃",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "macOS",
+    "原生",
+    "暗色",
+    "毛玻璃",
+    "桌面",
+    "vibrancy",
+    "侧边栏"
+  ],
+  "icon": "assets/icons/macos-vibrancy.svg",
+  "previewLight": "assets/showcase/styles/macos-vibrancy/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/macos-vibrancy",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

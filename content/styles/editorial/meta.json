@@ -1,0 +1,19 @@
+{
+  "id": "editorial",
+  "name": "编辑杂志风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "杂志排版",
+    "衬线字体",
+    "优雅留白",
+    "网格系统",
+    "极简主义"
+  ],
+  "icon": "assets/icons/editorial.svg",
+  "previewLight": "assets/showcase/styles/editorial/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/editorial",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

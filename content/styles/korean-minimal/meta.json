@@ -1,0 +1,21 @@
+{
+  "id": "korean-minimal",
+  "name": "韩式极简",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "韩式",
+    "极简",
+    "K-beauty",
+    "留白",
+    "粉彩",
+    "克制",
+    "精致"
+  ],
+  "icon": "assets/icons/korean-minimal.svg",
+  "previewLight": "assets/showcase/styles/korean-minimal/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/korean-minimal",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "studio-bold",
+  "name": "创意工作室风",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "工作室",
+    "创意",
+    "作品集",
+    "代理",
+    "品牌",
+    "项目展示",
+    "大胆",
+    "现代"
+  ],
+  "icon": "assets/icons/studio-bold.svg",
+  "previewLight": "assets/showcase/styles/studio-bold/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/studio-bold",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

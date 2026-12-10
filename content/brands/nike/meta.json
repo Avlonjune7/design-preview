@@ -1,0 +1,21 @@
+{
+  "id": "nike",
+  "name": "Nike",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像",
+    "胶囊按钮",
+    "大写标题"
+  ],
+  "icon": "assets/icons/nike.svg",
+  "previewLight": "assets/showcase/nike/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/nike/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

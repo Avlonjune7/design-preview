@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airbnb 设计系统预览</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="../../icons/airbnb.svg" alt="" width="30" height="30">Airbnb</a>
+    </div>
+  </header>
+  <main id="top" class="wrap">
+    <header class="hero" aria-labelledby="hero-title">
+      <p class="intro">周末住宿精选</p>
+      <h1 id="hero-title">离开城市两晚</h1>
+      <p>在林间、湖畔或海边，找一间适合慢下来的小屋。</p>
+      <div class="search" aria-label="示例行程">
+        <div><strong>目的地</strong><span>山野与海岸</span></div>
+        <div><strong>入住和退房</strong><span>5 月 16 日至 18 日</span></div>
+        <div><strong>房客</strong><span>2 位成人</span></div>
+        <a class="action" href="#stays">浏览住宿</a>
+      </div>
+    </header>
+    <section id="stays" aria-labelledby="stays-title">
+      <div class="section-heading">
+        <h2 id="stays-title">卡片示例</h2><p>三种周末去处</p>
+        <p>样例房源 · 价格按晚显示</p>
+      </div>
+      <div class="stay-grid">
+        <article class="stay">
+          <img src="forest.jpg" alt="林中带木露台的尖顶小屋" fetchpriority="high">
+          <div class="stay-heading"><h3>杉林里的尖顶小屋</h3><span aria-label="评分 4.96">★ 4.96</span></div>
+          <p>整套小屋 · 2 位房客</p><p>带露台，步行可达森林步道</p>
+          <p class="price"><strong>¥680</strong> / 晚</p>
+        </article>
+        <article class="stay">
+          <img src="lake.jpg" alt="山间湖泊边的木屋" fetchpriority="high">
+          <div class="stay-heading"><h3>湖畔的木屋</h3><span aria-label="评分 4.92">★ 4.92</span></div>
+          <p>整套小屋 · 4 位房客</p><p>临水平台，可看清晨的湖雾</p>
+          <p class="price"><strong>¥920</strong> / 晚</p>
+        </article>
+        <article class="stay">
+          <img src="coast.jpg" alt="白色地中海风格海岸住宅" fetchpriority="high">
+          <div class="stay-heading"><h3>海崖上的白房子</h3><span aria-label="评分 4.89">★ 4.89</span></div>
+          <p>整套住宅 · 2 位房客</p><p>面向海湾，靠近沿海步道</p>
+          <p class="price"><strong>¥760</strong> / 晚</p>
+        </article>
+      </div>
+    </section>
+    <section id="booking" class="booking" aria-labelledby="booking-title">
+      <div>
+        <h2 id="booking-title">产品界面示例</h2><p>周末住进杉林</p>
+        <p>两晚入住费用预览</p>
+        <details>
+          <summary>查看房源设施</summary>
+          <p>露台、小厨房、独立浴室及可供两人使用的床具。</p>
+        </details>
+      </div>
+      <div class="receipt">
+        <h3>费用明细</h3>
+        <dl>
+          <div><dt>每晚 ¥680 × 2 晚</dt><dd>¥1,360</dd></div>
+          <div><dt>清洁费</dt><dd>¥90</dd></div>
+          <div><dt>总计</dt><dd>¥1,450</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div id="design" class="design" aria-labelledby="design-title">
+      <h2 id="design-title">Airbnb 设计规范</h2>
+      <p class="theme-note">深色为本预览的延伸方案。下方色板保留原规范色值。</p>
+      <section class="guide-topic" id="palette">
+        <h2>色彩系统</h2>
+        <div class="swatch-grid">
+          <div><span class="swatch primary"></span><code>primary</code><small>#ff385c</small></div>
+          <div><span class="swatch canvas"></span><code>canvas</code><small>#ffffff</small></div>
+          <div><span class="swatch ink"></span><code>ink</code><small>#222222</small></div>
+          <div><span class="swatch surface"></span><code>surface-soft</code><small>#f7f7f7</small></div>
+        </div>
+      </section>
+      <section class="guide-topic" id="typography">
+        <h2>排版阶梯</h2>
+        <dl class="type-list">
+          <div><dt><strong class="display-xl">目的地精选</strong></dt><dd><code>display-xl</code> · 28px / 700</dd></div>
+          <div><dt><strong class="display-lg">想去哪里？</strong></dt><dd><code>display-lg</code> · 22px / 500</dd></div>
+          <div><dt class="body-md">寻找适合两位房客的整套小屋。</dt><dd><code>body-md</code> · 16px / 400</dd></div>
+        </dl>
+        <p>原规范采用 Airbnb Cereal VF。预览由系统字体、14px 图片圆角和胶囊形行程栏体现相同的层级。</p>
+      </section>
+      <section class="guide-topic" id="buttons">
+        <h2>按钮变体</h2>
+        <p>主操作与行程搜索使用 Rausch。次要操作保留描边，适用于费用和房源信息。</p>
+        <div class="guide-buttons">
+          <a class="action" href="#stays">浏览住宿</a>
+          <a class="guide-secondary" href="#booking">查看费用</a>
+          <button type="button" disabled>所选日期无空房</button>
+        </div>
+      </section>
+      <section class="guide-topic" id="forms">
+        <h2>表单控件</h2>
+        <div class="guide-fields">
+          <label for="guide-destination">目的地<input id="guide-destination" type="search" value="杉林小屋"></label>
+          <label for="guide-party">房客<select id="guide-party"><option>2 位成人</option><option>3 位成人</option><option>4 位成人</option></select></label>
+        </div>
+      </section>
+      <section class="guide-topic" id="spacing">
+        <h2>间距阶梯</h2>
+        <dl class="guide-scale">
+          <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--sample: 2px" aria-hidden="true"></span>2px</dd></div>
+          <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--sample: 4px" aria-hidden="true"></span>4px</dd></div>
+          <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+          <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--sample: 12px" aria-hidden="true"></span>12px</dd></div>
+          <div><dt><code>spacing.base</code></dt><dd><span class="guide-gap" style="--sample: 16px" aria-hidden="true"></span>16px</dd></div>
+          <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--sample: 24px" aria-hidden="true"></span>24px</dd></div>
+          <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--sample: 32px" aria-hidden="true"></span>32px</dd></div>
+          <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--sample: 48px" aria-hidden="true"></span>48px</dd></div>
+          <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--sample: 64px" aria-hidden="true"></span>64px</dd></div>
+        </dl>
+      </section>
+      <section class="guide-topic" id="radius">
+        <h2>圆角阶梯</h2>
+        <dl class="guide-scale">
+          <div><dt><code>rounded.none</code></dt><dd><span class="guide-radius" style="--sample: 0px" aria-hidden="true"></span>0px</dd></div>
+          <div><dt><code>rounded.xs</code></dt><dd><span class="guide-radius" style="--sample: 4px" aria-hidden="true"></span>4px</dd></div>
+          <div><dt><code>rounded.sm</code></dt><dd><span class="guide-radius" style="--sample: 8px" aria-hidden="true"></span>8px</dd></div>
+          <div><dt><code>rounded.md</code></dt><dd><span class="guide-radius" style="--sample: 14px" aria-hidden="true"></span>14px</dd></div>
+          <div><dt><code>rounded.lg</code></dt><dd><span class="guide-radius" style="--sample: 20px" aria-hidden="true"></span>20px</dd></div>
+          <div><dt><code>rounded.xl</code></dt><dd><span class="guide-radius" style="--sample: 32px" aria-hidden="true"></span>32px</dd></div>
+          <div><dt><code>rounded.full</code></dt><dd><span class="guide-radius" style="--sample: 9999px" aria-hidden="true"></span>9999px</dd></div>
+        </dl>
+      </section>
+      <section class="guide-topic" id="elevation">
+        <h2>层级与阴影</h2>
+        <div class="guide-depth"><article><h3>平面信息</h3><p>房源介绍沿用页面表面。</p></article><article class="guide-shadow"><h3>抬升的筛选面板</h3><p>搜索、筛选和悬停卡片共用一道阴影。</p></article></div>
+      </section>
+      <section class="guide-topic" id="responsive">
+        <h2>响应式规则</h2><p>本页房源卡片在 500px 及以下为单列，501–720px 为两列，超过 720px 为三列。下图展示原规范在不同屏宽下的布局。</p>
+        <dl class="guide-layout">
+          <div><dt>手机 <code>&lt; 744px</code></dt><dd><span class="guide-columns" style="--columns: 1" aria-hidden="true"><i></i></span>房源单列，日期与房客从搜索胶囊打开。</dd></div>
+          <div><dt>平板 <code>744–1128px</code></dt><dd><span class="guide-columns" style="--columns: 2" aria-hidden="true"><i></i><i></i></span>房源两列，保留较窄的预订侧栏。</dd></div>
+          <div><dt>桌面 <code>1128–1440px</code></dt><dd><span class="guide-columns" style="--columns: 4" aria-hidden="true"><i></i><i></i><i></i><i></i></span>搜索字段并排，房源列表可排四列。</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <p>规范来源 <a href="https://getdesign.md/airbnb/design-md" target="_blank" rel="noopener noreferrer">getdesign.md</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">许可证</a></p>
+    <p>摄影 <a href="https://www.pexels.com/photo/a-modern-cabin-in-the-woods-9209878/" target="_blank" rel="noopener noreferrer">Ron Lach</a>、<a href="https://www.pexels.com/photo/lakeside-wooden-house-with-view-of-mountains-9956964/" target="_blank" rel="noopener noreferrer">Alexey Avilov</a>、<a href="https://www.pexels.com/photo/mediterranean-coastal-white-houses-with-sea-view-40319252/" target="_blank" rel="noopener noreferrer">Léa Claisse</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a></p>
+  </footer>
+</body>
+</html>

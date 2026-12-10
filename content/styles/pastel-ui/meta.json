@@ -1,0 +1,21 @@
+{
+  "id": "pastel-ui",
+  "name": "粉彩应用风",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "粉彩",
+    "手机应用",
+    "社区",
+    "柔和",
+    "高可读性",
+    "圆角卡片",
+    "快捷反馈"
+  ],
+  "icon": "assets/icons/pastel-ui.svg",
+  "previewLight": "assets/showcase/styles/pastel-ui/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/pastel-ui",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

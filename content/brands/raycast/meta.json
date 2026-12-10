@@ -1,0 +1,18 @@
+{
+  "id": "raycast",
+  "name": "Raycast",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "命令",
+    "搜索",
+    "桌面",
+    "快捷键"
+  ],
+  "icon": "assets/icons/raycast.svg",
+  "previewLight": "assets/showcase/raycast/index.html",
+  "previewDark": "assets/showcase/raycast/dark.html",
+  "sourceUrl": "https://getdesign.md/raycast/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

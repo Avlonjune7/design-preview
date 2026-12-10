@@ -1,0 +1,19 @@
+{
+  "id": "sentry",
+  "name": "Sentry",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "插画"
+  ],
+  "icon": "assets/icons/sentry.svg",
+  "previewLight": "assets/showcase/sentry/index.html",
+  "previewDark": "assets/showcase/sentry/dark.html",
+  "sourceUrl": "https://getdesign.md/sentry/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

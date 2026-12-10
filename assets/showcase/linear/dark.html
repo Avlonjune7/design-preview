@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear 设计系统预览 · 深色</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body id="top">
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="#top"><img src="../../icons/linear.svg" alt="" width="24" height="24">Linear 设计预览</a>
+    </div>
+  </header>
+  <main>
+    <header class="wrap hero">
+      <h1>让发布计划保持清楚。</h1>
+      <p>把当前周期的任务、负责人和状态排在一条视线上。让每次评审都能马上找到需要处理的事项。</p>
+      <a class="button" href="#example">查看发布周期</a>
+    </header>
+    <section id="colors" class="wrap section">
+      <h2>色彩系统</h2>
+      <p class="section-lead">画布、分组与行项目使用相邻灰阶，靛蓝用于主操作和焦点。边线保持 1px。</p>
+      
+      <ul class="palette">
+        <li><span class="chip swatch-canvas" aria-hidden="true"></span>
+          <span class="swatch-label"><code>canvas</code><code>#010102</code></span></li>
+        <li><span class="chip swatch-surface-1" aria-hidden="true"></span>
+          <span class="swatch-label"><code>surface-1</code><code>#0f1011</code></span></li>
+        <li><span class="chip swatch-surface-2" aria-hidden="true"></span>
+          <span class="swatch-label"><code>surface-2</code><code>#141516</code></span></li>
+        <li><span class="chip swatch-hairline" aria-hidden="true"></span>
+          <span class="swatch-label"><code>hairline</code><code>#23252a</code></span></li>
+        <li><span class="chip swatch-ink-subtle" aria-hidden="true"></span>
+          <span class="swatch-label"><code>ink-subtle</code><code>#8a8f98</code></span></li>
+        <li><span class="chip swatch-primary" aria-hidden="true"></span>
+          <span class="swatch-label"><code>primary</code><code>#5e6ad2</code></span></li>
+        <li><span class="chip swatch-inverse-canvas" aria-hidden="true"></span>
+          <span class="swatch-label"><code>inverse-canvas</code><code>#ffffff</code></span></li>
+        <li><span class="chip swatch-inverse-surface-1" aria-hidden="true"></span>
+          <span class="swatch-label"><code>inverse-surface-1</code><code>#f5f6f6</code></span></li>
+      </ul>
+    </section>
+    <section id="type" class="wrap section compact">
+      <h2>排版阶梯</h2>
+      <p class="section-lead">原规范按用途使用 Linear Display、Linear Text 和等宽字。离线页使用系统字体呈现中文。</p>
+      <div class="type-row"><span class="sample-display">桌面端更新</span><code>display-lg · 56px / 600</code></div>
+      <div class="type-row"><span class="sample-headline">准备下一轮发布</span><code>headline · 28px / 600</code></div>
+      <div class="type-row"><span class="sample-body">评审通过后，把任务移到发布队列。</span><code>body · 16px / 400</code></div>
+    </section>
+    <section id="guide-buttons" class="wrap section guide-section">
+      <h2>按钮变体</h2>
+      <p class="section-lead">实心按钮引导主要操作。次要操作使用边线，禁用状态用于尚不可执行的操作。</p>
+      <div class="guide-actions">
+        <a class="guide-button guide-button-primary" href="#example">打开发布周期</a>
+        <a class="guide-button guide-button-secondary" href="#guide-cards">查看任务卡片</a>
+        <a class="guide-button guide-button-text" href="#guide-forms">编辑表单示例</a>
+        <button class="guide-button guide-button-primary" type="button" disabled>等待排期</button>
+      </div>
+    </section>
+    <section id="guide-cards" class="wrap section guide-section">
+      <h2>卡片示例</h2>
+      <div class="guide-grid">
+        <article class="guide-sample guide-surface">
+          <p class="guide-kicker">APP-61</p><h3>启动性能</h3><p>进行中 · 林琪</p>
+        </article>
+        <article class="guide-sample guide-strong">
+          <p class="guide-kicker">APP-64</p><h3>空状态提示</h3><p>进行中 · 周安</p>
+        </article>
+        <article class="guide-sample guide-canvas">
+          <p class="guide-kicker">APP-48</p><h3>发布公告</h3><p>待评审 · 陈霖</p>
+        </article>
+      </div>
+    </section>
+    <section id="guide-forms" class="wrap section guide-section">
+      <h2>表单控件</h2>
+      <p class="section-lead">可编辑名称、切换选项和填写备注。用键盘在控件之间移动，查看焦点状态。</p>
+      <fieldset class="guide-form">
+        <legend>编辑示例</legend>
+        <div><label for="guide-title">任务标题</label><input id="guide-title" type="text" value="缩短首次启动等待时间"></div>
+        <div><label for="guide-status">任务状态</label><select id="guide-status"><option>待排期</option><option>进行中</option><option>待评审</option></select></div>
+        <div class="guide-notes"><label for="guide-notes">验收说明</label><textarea id="guide-notes" rows="3" placeholder="例如：测量从点击图标到工作区可用的时间。"></textarea></div>
+      </fieldset>
+    </section>
+    <section id="guide-spacing" class="wrap section guide-section">
+      <h2>间距阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>spacing.xxs</code></dt><dd><span class="guide-gap" style="--measure: 4px" aria-hidden="true"></span><code>4px</code></dd></div>
+        <div><dt><code>spacing.xs</code></dt><dd><span class="guide-gap" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>spacing.sm</code></dt><dd><span class="guide-gap" style="--measure: 12px" aria-hidden="true"></span><code>12px</code></dd></div>
+        <div><dt><code>spacing.md</code></dt><dd><span class="guide-gap" style="--measure: 16px" aria-hidden="true"></span><code>16px</code></dd></div>
+        <div><dt><code>spacing.lg</code></dt><dd><span class="guide-gap" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>spacing.xl</code></dt><dd><span class="guide-gap" style="--measure: 32px" aria-hidden="true"></span><code>32px</code></dd></div>
+        <div><dt><code>spacing.xxl</code></dt><dd><span class="guide-gap" style="--measure: 48px" aria-hidden="true"></span><code>48px</code></dd></div>
+        <div><dt><code>spacing.section</code></dt><dd><span class="guide-gap" style="--measure: 96px" aria-hidden="true"></span><code>96px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-radius" class="wrap section guide-section">
+      <h2>圆角阶梯</h2>
+      <dl class="guide-scale">
+        <div><dt><code>rounded.xs</code></dt><dd><span class="guide-shape" style="--measure: 4px" aria-hidden="true"></span><code>4px</code></dd></div>
+        <div><dt><code>rounded.sm</code></dt><dd><span class="guide-shape" style="--measure: 6px" aria-hidden="true"></span><code>6px</code></dd></div>
+        <div><dt><code>rounded.md</code></dt><dd><span class="guide-shape" style="--measure: 8px" aria-hidden="true"></span><code>8px</code></dd></div>
+        <div><dt><code>rounded.lg</code></dt><dd><span class="guide-shape" style="--measure: 12px" aria-hidden="true"></span><code>12px</code></dd></div>
+        <div><dt><code>rounded.xl</code></dt><dd><span class="guide-shape" style="--measure: 16px" aria-hidden="true"></span><code>16px</code></dd></div>
+        <div><dt><code>rounded.xxl</code></dt><dd><span class="guide-shape" style="--measure: 24px" aria-hidden="true"></span><code>24px</code></dd></div>
+        <div><dt><code>rounded.pill</code></dt><dd><span class="guide-shape" style="--measure: 9999px" aria-hidden="true"></span><code>9999px</code></dd></div>
+      </dl>
+    </section>
+    <section id="guide-elevation" class="wrap section guide-section">
+      <h2>层级与阴影</h2>
+      <div class="guide-grid guide-depth">
+        <article class="guide-sample guide-depth-0">
+          <h3>画布</h3><p>标题与正文直接放在画布上。</p><code>0 · canvas</code>
+        </article>
+        <article class="guide-sample guide-depth-1">
+          <h3>工作面板</h3><p>项目卡片以细边线分隔。</p><code>1 · surface-1 + hairline</code>
+        </article>
+        <article class="guide-sample guide-depth-2">
+          <h3>活动行</h3><p>用相邻背景色提升当前任务的层级。</p><code>2 · surface-2 + hairline-strong</code>
+        </article>
+      </div>
+    </section>
+    <section id="guide-responsive" class="wrap section guide-section">
+      <h2>响应式规则</h2>
+      <dl class="guide-breakpoints" aria-label="原规范断点示例">
+        <div><dt>1280px</dt><dd>卡片维持三列。</dd></div>
+        <div><dt>1024px</dt><dd>三列卡片收为两列。</dd></div>
+        <div><dt>768px</dt><dd>价格对比改用折叠区，主导航收起。</dd></div>
+        <div><dt>480px</dt><dd>采用单列，超大标题缩至约 36px。</dd></div>
+      </dl>
+      <p class="section-lead">本页在 650px 及以下把项目导航和任务列表纵向排列，保留任务编号与标题。</p>
+      <figure class="guide-layout">
+        <figcaption>响应式排布示意</figcaption>
+        <div><span>项目</span><span>任务</span><span>负责人</span></div>
+      </figure>
+    </section>
+    <section id="example" class="wrap section example">
+      <h2>产品界面示例</h2>
+      <div class="worklist">
+        <aside aria-label="项目分组">
+          <strong>北岸工作室</strong>
+          <ul><li>本周期</li><li>待排期</li><li>发布记录</li></ul>
+        </aside>
+        <div class="board">
+          <div class="board-title"><h3>桌面端更新</h3><span>4 个任务</span></div>
+          <div class="board-group">进行中 <span>2</span></div>
+          <ul class="issues">
+            <li><span class="issue-key">APP-61</span><strong>缩短首次启动等待时间</strong><span class="owner">林琪</span></li>
+            <li><span class="issue-key">APP-64</span><strong>补齐空状态提示</strong><span class="owner">周安</span></li>
+          </ul>
+          <div class="board-group">待评审 <span>2</span></div>
+          <ul class="issues pending">
+            <li><span class="issue-key">APP-48</span><strong>校对发布公告</strong><span class="owner">陈霖</span></li>
+            <li><span class="issue-key">APP-52</span><strong>核查键盘导航路径</strong><span class="owner">周安</span></li>
+          </ul>
+        </div>
+      </div>
+      <div id="components" class="guide-product-notes">
+        <h3>状态与键盘焦点</h3>
+        <p class="section-lead">状态名与数量一起显示，任务编号使用等宽字体。通过 Tab 可定位主操作与可展开的发布检查。</p>
+        <div class="checks">
+          <details><summary>发布检查 · 进行中</summary><p>校对变更记录，确认升级后仍能打开上一版的项目。</p></details>
+          <details><summary>键盘导航 · 待评审</summary><p>按 <kbd>Tab</kbd> 逐项前进，按 <kbd>Shift</kbd> + <kbd>Tab</kbd> 返回上一项。</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a href="https://getdesign.md/linear.app/design-md" target="_blank" rel="noopener noreferrer">原始设计规范</a>
+      <span>原始规范由 <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent</a> 维护</span>
+      <a href="./LICENSE.txt" target="_blank" rel="noopener">查看许可</a>
+      <a href="#top">返回顶部</a>
+    </div>
+  </footer>
+</body>
+</html>

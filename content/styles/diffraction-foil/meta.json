@@ -1,0 +1,23 @@
+{
+  "id": "diffraction-foil",
+  "name": "镭射箔",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "镭射",
+    "烫印",
+    "衍射光栅",
+    "全息箔",
+    "收藏卡",
+    "防伪",
+    "WebGL",
+    "光谱",
+    "指针光源"
+  ],
+  "icon": "assets/icons/diffraction-foil.svg",
+  "previewLight": "assets/showcase/styles/diffraction-foil/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/diffraction-foil",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

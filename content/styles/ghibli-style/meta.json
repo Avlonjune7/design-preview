@@ -1,0 +1,21 @@
+{
+  "id": "ghibli-style",
+  "name": "吉卜力风格",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "吉卜力",
+    "宫崎骏",
+    "手绘",
+    "治愈",
+    "自然",
+    "梦幻",
+    "动画"
+  ],
+  "icon": "assets/icons/ghibli-style.svg",
+  "previewLight": "assets/showcase/styles/ghibli-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/ghibli-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

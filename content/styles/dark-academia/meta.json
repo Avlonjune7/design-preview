@@ -1,0 +1,20 @@
+{
+  "id": "dark-academia",
+  "name": "暗黑学院风",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "暗黑学院",
+    "古典",
+    "文学",
+    "旧书",
+    "学术",
+    "复古"
+  ],
+  "icon": "assets/icons/dark-academia.svg",
+  "previewLight": "assets/showcase/styles/dark-academia/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/dark-academia",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "opencode-ai",
+  "name": "Opencode",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "渐变",
+    "等宽排版",
+    "细分隔线"
+  ],
+  "icon": "assets/icons/opencode-ai.svg",
+  "previewLight": "assets/showcase/opencode-ai/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/opencode.ai/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

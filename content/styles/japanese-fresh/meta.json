@@ -1,0 +1,21 @@
+{
+  "id": "japanese-fresh",
+  "name": "日系清新风",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "日系",
+    "清新",
+    "淡雅",
+    "轻量",
+    "简约",
+    "治愈",
+    "生活"
+  ],
+  "icon": "assets/icons/japanese-fresh.svg",
+  "previewLight": "assets/showcase/styles/japanese-fresh/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/japanese-fresh",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

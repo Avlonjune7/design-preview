@@ -1,0 +1,18 @@
+{
+  "id": "airbnb",
+  "name": "Airbnb",
+  "group": "精选",
+  "featured": true,
+  "keywords": [
+    "住宿",
+    "旅行",
+    "预订",
+    "柔和圆角"
+  ],
+  "icon": "assets/icons/airbnb.svg",
+  "previewLight": "assets/showcase/airbnb/index.html",
+  "previewDark": "assets/showcase/airbnb/dark.html",
+  "sourceUrl": "https://getdesign.md/airbnb/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

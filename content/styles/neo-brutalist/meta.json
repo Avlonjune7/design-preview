@@ -1,0 +1,13 @@
+{
+  "id": "neo-brutalist",
+  "name": "新野兽派",
+  "group": "表现",
+  "featured": true,
+  "keywords": ["粗边框", "硬阴影", "无圆角", "高对比", "neo-brutalist"],
+  "icon": "assets/icons/neo-brutalist.svg",
+  "previewLight": "assets/showcase/styles/neo-brutalist/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/neo-brutalist",
+  "attribution": "me-style",
+  "localized": "zh-CN"
+}

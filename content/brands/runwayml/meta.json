@@ -1,0 +1,21 @@
+{
+  "id": "runwayml",
+  "name": "Runwayml",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "大幅图像",
+    "大写标题",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/runwayml.svg",
+  "previewLight": "assets/showcase/runwayml/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/runwayml/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

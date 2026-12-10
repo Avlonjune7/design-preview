@@ -1,0 +1,21 @@
+{
+  "id": "playstation",
+  "name": "Playstation",
+  "group": "数字娱乐",
+  "featured": false,
+  "keywords": [
+    "数字娱乐",
+    "内容推荐",
+    "分类浏览",
+    "使用说明",
+    "大幅图像",
+    "渐变",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/playstation.svg",
+  "previewLight": "assets/showcase/playstation/index.html",
+  "previewDark": "assets/showcase/playstation/dark.html",
+  "sourceUrl": "https://getdesign.md/playstation/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

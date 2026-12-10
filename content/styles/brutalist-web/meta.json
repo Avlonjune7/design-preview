@@ -1,0 +1,21 @@
+{
+  "id": "brutalist-web",
+  "name": "网页粗野主义",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "粗野主义",
+    "原始",
+    "低保真",
+    "系统字体",
+    "90年代",
+    "反设计",
+    "内容优先"
+  ],
+  "icon": "assets/icons/brutalist-web.svg",
+  "previewLight": "assets/showcase/styles/brutalist-web/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/brutalist-web",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

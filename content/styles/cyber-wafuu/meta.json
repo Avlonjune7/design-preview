@@ -1,0 +1,20 @@
+{
+  "id": "cyber-wafuu",
+  "name": "赛博和风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "赛博和风",
+    "数字和风",
+    "折纸",
+    "日式科技",
+    "传统纹样",
+    "未来"
+  ],
+  "icon": "assets/icons/cyber-wafuu.svg",
+  "previewLight": "assets/showcase/styles/cyber-wafuu/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/cyber-wafuu",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "nerdwallet",
+  "name": "Nerdwallet",
+  "group": "金融服务",
+  "featured": false,
+  "keywords": [
+    "金融服务",
+    "账户概览",
+    "交易记录",
+    "操作说明",
+    "渐变",
+    "编辑式排版",
+    "细分隔线"
+  ],
+  "icon": "assets/icons/nerdwallet.svg",
+  "previewLight": "assets/showcase/nerdwallet/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/nerdwallet/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

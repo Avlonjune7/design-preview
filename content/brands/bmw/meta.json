@@ -1,0 +1,19 @@
+{
+  "id": "bmw",
+  "name": "Bmw",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像"
+  ],
+  "icon": "assets/icons/bmw.svg",
+  "previewLight": "assets/showcase/bmw/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/bmw/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

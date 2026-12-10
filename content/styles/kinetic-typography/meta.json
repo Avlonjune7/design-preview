@@ -1,0 +1,19 @@
+{
+  "id": "kinetic-typography",
+  "name": "动力学排印",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "动态排印",
+    "可变字体",
+    "文字动画",
+    "跑马灯",
+    "动效"
+  ],
+  "icon": "assets/icons/kinetic-typography.svg",
+  "previewLight": "assets/showcase/styles/kinetic-typography/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/kinetic-typography",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

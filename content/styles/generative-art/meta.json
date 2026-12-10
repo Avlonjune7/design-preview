@@ -1,0 +1,27 @@
+{
+  "id": "generative-art",
+  "name": "生成艺术",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "generative",
+    "algorithmic",
+    "procedural",
+    "noise",
+    "particles",
+    "fractal",
+    "code",
+    "art",
+    "creative",
+    "coding",
+    "生成艺术",
+    "算法",
+    "程序化"
+  ],
+  "icon": "assets/icons/generative-art.svg",
+  "previewLight": "assets/showcase/styles/generative-art/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/generative-art",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

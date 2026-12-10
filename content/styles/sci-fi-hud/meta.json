@@ -1,0 +1,22 @@
+{
+  "id": "sci-fi-hud",
+  "name": "科幻HUD",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "科幻",
+    "HUD",
+    "全息",
+    "雷达",
+    "指挥中心",
+    "太空",
+    "发光边框",
+    "数据流"
+  ],
+  "icon": "assets/icons/sci-fi-hud.svg",
+  "previewLight": "assets/showcase/styles/sci-fi-hud/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/sci-fi-hud",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

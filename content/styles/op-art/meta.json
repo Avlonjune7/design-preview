@@ -1,0 +1,21 @@
+{
+  "id": "op-art",
+  "name": "欧普艺术",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "光学",
+    "幻觉",
+    "视觉",
+    "运动感",
+    "几何",
+    "黑白",
+    "振动"
+  ],
+  "icon": "assets/icons/op-art.svg",
+  "previewLight": "assets/showcase/styles/op-art/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/op-art",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "y2k",
+  "name": "千禧风格",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "Y2K",
+    "千禧",
+    "未来主义",
+    "金属",
+    "透明",
+    "气泡",
+    "2000年代"
+  ],
+  "icon": "assets/icons/y2k.svg",
+  "previewLight": "assets/showcase/styles/y2k/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/y2k",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "shoujo-manga",
+  "name": "少女漫画风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "少女漫画",
+    "樱花",
+    "闪光",
+    "花瓣",
+    "爱心",
+    "浪漫",
+    "柔美"
+  ],
+  "icon": "assets/icons/shoujo-manga.svg",
+  "previewLight": "assets/showcase/styles/shoujo-manga/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/shoujo-manga",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

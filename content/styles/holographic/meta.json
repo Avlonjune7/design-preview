@@ -1,0 +1,24 @@
+{
+  "id": "holographic",
+  "name": "全息渐变",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "holographic",
+    "iridescent",
+    "rainbow",
+    "prismatic",
+    "gradient",
+    "spectrum",
+    "foil",
+    "全息",
+    "虹彩",
+    "棱镜"
+  ],
+  "icon": "assets/icons/holographic.svg",
+  "previewLight": "assets/showcase/styles/holographic/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/holographic",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

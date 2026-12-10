@@ -1,0 +1,19 @@
+{
+  "id": "mongodb",
+  "name": "Mongodb",
+  "group": "开发平台",
+  "featured": false,
+  "keywords": [
+    "开发平台",
+    "项目状态",
+    "配置入口",
+    "参考文档",
+    "胶囊按钮"
+  ],
+  "icon": "assets/icons/mongodb.svg",
+  "previewLight": "assets/showcase/mongodb/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/mongodb/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "1win",
+  "name": "1win",
+  "group": "数字娱乐",
+  "featured": false,
+  "keywords": [
+    "数字娱乐",
+    "内容推荐",
+    "分类浏览",
+    "使用说明",
+    "游戏卡片与赛事入口"
+  ],
+  "icon": "assets/icons/1win.svg",
+  "previewLight": "assets/showcase/1win/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/1win/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

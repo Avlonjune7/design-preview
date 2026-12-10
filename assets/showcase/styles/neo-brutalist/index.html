@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>新野兽派设计系统 · Neo-Brutalist</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #000000;
+      --accent-pink: #ff006e;
+      --accent-yellow: #ffff00;
+      --accent-cyan: #00f5d4;
+      --font-display: "Arial Black", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-sm: 4px 4px 0px 0px #000000;
+      --shadow-md: 6px 6px 0px 0px #000000;
+      --shadow-lg: 8px 8px 0px 0px #000000;
+      --shadow-hover: 10px 10px 0px 0px #000000;
+      --shadow-card-hover: 12px 12px 0px 0px #ff006e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg);
+      border-bottom: 4px solid var(--ink);
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: var(--accent-yellow);
+      border: 3px solid var(--ink);
+      padding: 4px 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    html {
+      scroll-padding-top: 96px;
+    }
+
+    .btn-brutal {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 12px 22px;
+      border: 3px solid var(--ink);
+      background: var(--accent-pink);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .btn-brutal.yellow {
+      background: var(--accent-yellow);
+      color: var(--ink);
+    }
+
+    .btn-brutal.white {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .btn-brutal:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-brutal:active {
+      transform: translate(6px, 6px);
+      box-shadow: none;
+    }
+
+    .btn-brutal:focus-visible,
+    .input-brutal:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent-pink);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      padding: 64px 32px;
+      border-bottom: 4px solid var(--ink);
+      background: var(--accent-yellow);
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 4px 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 60px);
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 0 0 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      max-width: 720px;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    section {
+      padding: 56px 32px;
+      max-width: 1184px;
+      margin: 0 auto;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+    }
+
+    .section-sub {
+      margin: 0 0 28px;
+      font-weight: 700;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 24px;
+    }
+
+    .swatch {
+      border: 4px solid var(--ink);
+      background: var(--bg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .swatch-chip {
+      height: 88px;
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .swatch-meta {
+      padding: 14px;
+    }
+
+    .swatch-meta strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 3px solid var(--ink);
+      align-items: baseline;
+    }
+
+    .card-brutal {
+      background: var(--bg);
+      border: 4px solid var(--ink);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 150ms ease-out, box-shadow 150ms ease-out, background-color 150ms ease-out;
+    }
+
+    .card-brutal:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: var(--shadow-card-hover);
+      background: var(--accent-yellow);
+    }
+
+    .card-brutal h3 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 22px;
+      margin: 0 0 8px;
+    }
+
+    .price {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 40px;
+      margin: 8px 0 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .input-brutal {
+      width: 100%;
+      padding: 12px 14px;
+      border: 3px solid var(--ink);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .scale,
+    .layout-samples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .scale li,
+    .layout-samples li {
+      border: 3px solid var(--ink);
+      padding: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .scale code,
+    .layout-samples code {
+      display: block;
+      margin-top: 10px;
+    }
+
+    .space-mark,
+    .corner-mark {
+      display: block;
+      height: 24px;
+      background: var(--accent-cyan);
+      border: 3px solid var(--ink);
+    }
+
+    .space-mark {
+      width: calc(var(--space) + 6px);
+    }
+
+    .corner-mark {
+      width: 48px;
+      height: 42px;
+      background: var(--accent-yellow);
+    }
+
+    .surface-mark {
+      display: block;
+      width: 64px;
+      height: 36px;
+      margin-bottom: 18px;
+      border: 3px solid var(--ink);
+      background: var(--accent-yellow);
+      box-shadow: var(--depth);
+    }
+
+    .layout-mark {
+      display: grid;
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      align-items: start;
+      gap: 4px;
+      min-height: 44px;
+      padding: 4px;
+      border: 3px solid var(--ink);
+    }
+
+    .layout-mark span {
+      height: 12px;
+      background: var(--accent-cyan);
+      border: 2px solid var(--ink);
+    }
+
+    .product-board {
+      max-width: 720px;
+      border: 4px solid var(--ink);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-board h3,
+    .product-entry {
+      margin: 0;
+      padding: 12px 16px;
+    }
+
+    .product-board h3 {
+      font-family: var(--font-display);
+      background: var(--accent-yellow);
+      border-bottom: 4px solid var(--ink);
+    }
+
+    .product-entry {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      justify-content: space-between;
+    }
+
+    .product-entry + .product-entry {
+      border-top: 2px solid var(--ink);
+    }
+
+    .design-rules {
+      margin-top: 28px;
+    }
+
+    .design-rules summary {
+      width: fit-content;
+      margin-bottom: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .rule-box {
+      border: 4px solid var(--ink);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .rule-box.ban {
+      background: #ffe5ef;
+    }
+
+    .rule-box.must {
+      background: #e6fffb;
+    }
+
+    .rule-box ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    .footer {
+      padding: 28px 32px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        padding: 12px 16px;
+      }
+      .nav-brand {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      .nav .btn-brutal {
+        flex: 0 0 auto;
+        padding-inline: 12px;
+      }
+      .hero, section {
+        padding: 40px 16px;
+      }
+      .type-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-brutal,
+      .card-brutal {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <span class="nav-brand">NEO-BRUTALIST</span>
+    <a class="btn-brutal" href="#buttons">体验按钮</a>
+  </header>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">EXPRESSIVE · HIGH-CONTRAST · ZERO RADIUS</span>
+      <h1>新野兽派设计系统</h1>
+      <p>原始、诚实、不加掩饰的功能主义美学：纯黑粗边框、零模糊硬边缘阴影、全直角几何与高对比撞色，拒绝一切柔和渐变与过度修饰。</p>
+      <div class="hero-actions">
+        <a class="btn-brutal" href="#cards">查看组件示例</a>
+        <a class="btn-brutal white" href="#product">查看产品界面</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="palette">
+    <span class="eyebrow">01 — 色彩系统</span>
+    <h2 class="section-title">色彩系统</h2>
+    <p class="section-sub">以纯黑纯白为骨架，搭配高饱和品红、亮黄与电光青作为功能强调。</p>
+    <div class="grid-4">
+      <div class="swatch"><div class="swatch-chip" style="background:#000000"></div><div class="swatch-meta"><strong>纯黑 Ink</strong>#000000 · 边框/文字/硬阴影</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ffffff"></div><div class="swatch-meta"><strong>纯白 Canvas</strong>#ffffff · 默认高反差画布</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ff006e"></div><div class="swatch-meta"><strong>品红 Accent</strong>#ff006e · 主按钮与悬停阴影</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ffff00"></div><div class="swatch-meta"><strong>亮黄 Signal</strong>#ffff00 · 首屏与 Brutal Snap</div></div>
+    </div>
+  </section>
+
+  <section id="typography">
+    <span class="eyebrow">02 — 排版系统</span>
+    <h2 class="section-title">排版阶梯</h2>
+    <p class="section-sub">标题采用 900 极粗字重建立冲击力，正文与标签统一使用等宽字体。</p>
+    <div class="type-row"><strong>DISPLAY · 900</strong><span style="font-family:var(--font-display);font-size:36px;font-weight:900;">粗犷直白的标题层级</span></div>
+    <div class="type-row"><strong>BODY · MONO</strong><span>等宽正文保持机械感与结构诚实，不做多余修饰。</span></div>
+    <div class="type-row"><strong>LABEL · UPPERCASE</strong><span style="font-size:12px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;">RAW · BOLD · UNAPOLOGETIC</span></div>
+  </section>
+
+  <section id="buttons">
+    <span class="eyebrow">03 — 交互物理</span>
+    <h2 class="section-title">按钮变体</h2>
+    <p class="section-sub">悬停时向左上角抬升并放大硬阴影；按下时位移量精确等于阴影像素值，彻底压平。</p>
+    <div class="hero-actions">
+      <button class="btn-brutal" type="button">主按钮 · 品红</button>
+      <button class="btn-brutal yellow" type="button">强调按钮 · 亮黄</button>
+      <button class="btn-brutal white" type="button">次级按钮 · 纯白</button>
+    </div>
+  </section>
+
+  <section id="cards">
+    <span class="eyebrow">04 — 卡片组件</span>
+    <h2 class="section-title">卡片示例</h2>
+    <p class="section-sub">悬停卡片时瞬间切换亮黄底色与品红硬阴影，保持 150ms 利落碰撞感。</p>
+    <div class="grid-3">
+      <div class="card-brutal">
+        <h3>基础版</h3>
+        <div class="price">¥0</div>
+        <p>适合个人实验项目与静态原型。</p>
+        <button class="btn-brutal white" type="button">选择基础版</button>
+      </div>
+      <div class="card-brutal" style="background:var(--accent-cyan);">
+        <h3>工作室版</h3>
+        <div class="price">¥199</div>
+        <p>完整组件库与多端交互规范。</p>
+        <button class="btn-brutal" type="button">立即订阅</button>
+      </div>
+      <div class="card-brutal">
+        <h3>企业版</h3>
+        <div class="price">¥699</div>
+        <p>定制品牌 Token 与团队协作支持。</p>
+        <button class="btn-brutal yellow" type="button">联系我们</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="forms">
+    <span class="eyebrow">05 — 表单控件</span>
+    <h2 class="section-title">表单控件</h2>
+    <p class="section-sub">3px 纯黑边框配 4px 硬阴影，聚焦时显示高对比品红轮廓。</p>
+    <div class="grid-2">
+      <div class="field"><label for="project-name">项目名称</label><input id="project-name" class="input-brutal" placeholder="例如：Design Preview" /></div>
+      <div class="field"><label for="contact-email">联系邮箱</label><input id="contact-email" class="input-brutal" type="email" placeholder="team@example.com" /></div>
+    </div>
+  </section>
+
+  <section id="spacing">
+    <span class="eyebrow">06 — 间距阶梯</span>
+    <h2 class="section-title">间距阶梯</h2>
+    <p class="section-sub">色条宽度对应规范的三档桌面间距。卡片和容器可复用相同单位。</p>
+    <ul class="scale">
+      <li><span class="space-mark" style="--space:16px" aria-hidden="true"></span><code>gap.sm · 16px</code>紧邻控件</li>
+      <li><span class="space-mark" style="--space:24px" aria-hidden="true"></span><code>gap.md · 24px</code>常规卡片间距</li>
+      <li><span class="space-mark" style="--space:32px" aria-hidden="true"></span><code>gap.lg · 32px</code>独立内容组</li>
+    </ul>
+  </section>
+
+  <section id="radius">
+    <span class="eyebrow">07 — 圆角阶梯</span>
+    <h2 class="section-title">圆角阶梯</h2>
+    <p class="section-sub">按钮、卡片和字段共用 <code>rounded-none</code>。用尺寸、边框与色块区分组件。</p>
+    <ul class="scale">
+      <li><span class="corner-mark" aria-hidden="true"></span><code>0px</code>按钮</li>
+      <li><span class="corner-mark" style="width:72px;height:56px" aria-hidden="true"></span><code>0px</code>卡片</li>
+      <li><span class="corner-mark" style="width:96px;height:32px" aria-hidden="true"></span><code>0px</code>输入框</li>
+    </ul>
+  </section>
+
+  <section id="elevation">
+    <span class="eyebrow">08 — 层级与阴影</span>
+    <h2 class="section-title">层级与阴影</h2>
+    <p class="section-sub">横向与纵向偏移相同，模糊和扩散均为 0。偏移越大，组件与画布的层次越明显。</p>
+    <ul class="scale">
+      <li><span class="surface-mark" style="--depth:var(--shadow-sm)" aria-hidden="true"></span><code>4px · 输入框</code></li>
+      <li><span class="surface-mark" style="--depth:var(--shadow-md)" aria-hidden="true"></span><code>6px · 按钮默认</code></li>
+      <li><span class="surface-mark" style="--depth:var(--shadow-lg)" aria-hidden="true"></span><code>8px · 卡片默认</code></li>
+      <li><span class="surface-mark" style="--depth:var(--shadow-hover)" aria-hidden="true"></span><code>10px · 按钮悬停</code></li>
+    </ul>
+  </section>
+
+  <section id="responsive">
+    <span class="eyebrow">09 — 响应式布局</span>
+    <h2 class="section-title">响应式规则</h2>
+    <p class="section-sub">本页在 720px 及以下将横向留白从 32px 缩到 16px，排版样本也改成上下排列。卡片以 260px 为分列基准，空间不足时回到单列。</p>
+    <ul class="layout-samples">
+      <li><div class="layout-mark" style="--columns:1" aria-hidden="true"><span></span><span></span></div><code>窄屏 · 单列</code></li>
+      <li><div class="layout-mark" style="--columns:2" aria-hidden="true"><span></span><span></span></div><code>中等宽度 · 两列</code></li>
+      <li><div class="layout-mark" style="--columns:3" aria-hidden="true"><span></span><span></span><span></span></div><code>宽屏 · 三列</code></li>
+    </ul>
+  </section>
+
+  <section id="product">
+    <span class="eyebrow">10 — 产品界面示例</span>
+    <h2 class="section-title">产品界面示例</h2>
+    <p class="section-sub">条目通过细黑线分隔，长标签可换行，状态由文字直接表达。</p>
+    <article class="product-board">
+      <h3>工作室组件库</h3>
+      <div class="product-entry"><strong>色彩与排版</strong><span>已检查</span></div>
+      <div class="product-entry"><strong>按钮与键盘焦点</strong><span>待复核</span></div>
+      <div class="product-entry"><strong>交接项目信息</strong><a class="btn-brutal yellow" href="#project-name">填写项目名称</a></div>
+    </article>
+    <details class="design-rules" id="rules">
+      <summary>查看设计红线</summary>
+      <div class="grid-2">
+        <div class="rule-box ban">
+          <strong>绝对禁止</strong>
+          <ul>
+            <li>禁止使用任何圆角（rounded-none 除外）</li>
+            <li>禁止使用渐变与半透明毛玻璃效果</li>
+            <li>禁止使用模糊阴影（shadow-sm/md/lg）</li>
+            <li>禁止使用灰色边框替代纯黑边框</li>
+          </ul>
+        </div>
+        <div class="rule-box must">
+          <strong>必须遵守</strong>
+          <ul>
+            <li>纯黑粗边框（border-black 2px~4px）</li>
+            <li>硬边缘零模糊阴影（Xpx Xpx 0px #000）</li>
+            <li>按钮按下位移量等于阴影偏移量</li>
+            <li>标题 font-black 与正文 font-mono 混排</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <footer class="footer">
+    me-style · neo-brutalist（新野兽派中文 Demo）
+  </footer>
+</body>
+</html>

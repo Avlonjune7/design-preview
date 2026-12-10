@@ -1,0 +1,20 @@
+{
+  "id": "cohere",
+  "name": "Cohere",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "等宽排版",
+    "编辑式排版"
+  ],
+  "icon": "assets/icons/cohere.svg",
+  "previewLight": "assets/showcase/cohere/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/cohere/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

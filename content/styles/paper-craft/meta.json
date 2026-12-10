@@ -1,0 +1,21 @@
+{
+  "id": "paper-craft",
+  "name": "纸艺手作",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "纸艺",
+    "剪纸",
+    "手作",
+    "层叠",
+    "阴影",
+    "创意",
+    "质感"
+  ],
+  "icon": "assets/icons/paper-craft.svg",
+  "previewLight": "assets/showcase/styles/paper-craft/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/paper-craft",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

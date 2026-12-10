@@ -1,0 +1,21 @@
+{
+  "id": "bugatti",
+  "name": "Bugatti",
+  "group": "产品展示",
+  "featured": false,
+  "keywords": [
+    "产品展示",
+    "产品概览",
+    "规格对比",
+    "订购须知",
+    "大幅图像",
+    "大写标题",
+    "等宽排版"
+  ],
+  "icon": "assets/icons/bugatti.svg",
+  "previewLight": "assets/showcase/bugatti/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/bugatti/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

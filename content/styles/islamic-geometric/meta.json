@@ -1,0 +1,20 @@
+{
+  "id": "islamic-geometric",
+  "name": "伊斯兰几何",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "伊斯兰",
+    "几何",
+    "镶嵌",
+    "阿拉伯",
+    "花纹",
+    "纹理"
+  ],
+  "icon": "assets/icons/islamic-geometric.svg",
+  "previewLight": "assets/showcase/styles/islamic-geometric/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/islamic-geometric",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

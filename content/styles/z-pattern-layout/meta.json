@@ -1,0 +1,20 @@
+{
+  "id": "z-pattern-layout",
+  "name": "Z型布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "Z型",
+    "着陆页",
+    "营销",
+    "视觉引导",
+    "CTA",
+    "扫描路径"
+  ],
+  "icon": "assets/icons/z-pattern-layout.svg",
+  "previewLight": "assets/showcase/styles/z-pattern-layout/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/z-pattern-layout",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

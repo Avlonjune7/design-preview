@@ -1,0 +1,21 @@
+{
+  "id": "maximalism",
+  "name": "极繁主义",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "极繁",
+    "华丽",
+    "层叠",
+    "混搭",
+    "饱和",
+    "装饰",
+    "丰富"
+  ],
+  "icon": "assets/icons/maximalism.svg",
+  "previewLight": "assets/showcase/styles/maximalism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/maximalism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

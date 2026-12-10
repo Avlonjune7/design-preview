@@ -1,0 +1,21 @@
+{
+  "id": "modern-gradient",
+  "name": "现代渐变风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "渐变",
+    "现代",
+    "活力",
+    "创业",
+    "数字",
+    "动态",
+    "科技感"
+  ],
+  "icon": "assets/icons/modern-gradient.svg",
+  "previewLight": "assets/showcase/styles/modern-gradient/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/modern-gradient",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

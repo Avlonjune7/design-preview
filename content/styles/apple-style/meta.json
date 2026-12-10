@@ -1,0 +1,21 @@
+{
+  "id": "apple-style",
+  "name": "Apple 风格",
+  "group": "极简",
+  "featured": false,
+  "keywords": [
+    "Apple",
+    "极简",
+    "高端",
+    "科技",
+    "产品",
+    "留白",
+    "精致"
+  ],
+  "icon": "assets/icons/apple-style.svg",
+  "previewLight": "assets/showcase/styles/apple-style/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/apple-style",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

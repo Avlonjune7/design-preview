@@ -1,0 +1,21 @@
+{
+  "id": "watercolor-art",
+  "name": "水彩艺术风",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "水彩",
+    "晕染",
+    "透明",
+    "纸张",
+    "艺术",
+    "笔触",
+    "留白"
+  ],
+  "icon": "assets/icons/watercolor-art.svg",
+  "previewLight": "assets/showcase/styles/watercolor-art/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/watercolor-art",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "marble-luxury",
+  "name": "大理石奢华",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "大理石",
+    "奢华",
+    "金色",
+    "高端",
+    "纹理",
+    "精致",
+    "品牌"
+  ],
+  "icon": "assets/icons/marble-luxury.svg",
+  "previewLight": "assets/showcase/styles/marble-luxury/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/marble-luxury",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

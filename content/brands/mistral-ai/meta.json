@@ -1,0 +1,20 @@
+{
+  "id": "mistral-ai",
+  "name": "Mistral",
+  "group": "人工智能",
+  "featured": false,
+  "keywords": [
+    "人工智能",
+    "能力概览",
+    "使用示例",
+    "开发文档",
+    "大幅图像",
+    "渐变"
+  ],
+  "icon": "assets/icons/mistral-ai.svg",
+  "previewLight": "assets/showcase/mistral-ai/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/mistral.ai/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PostHog 设计系统解析</title>
+  <link rel="stylesheet" href="preview.css">
+</head>
+<body id="top">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="wordmark" href="#top"><img src="../../icons/posthog.svg" alt="" width="24" height="24">PostHog</a>
+    </div>
+  </header>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <h1>看清用户如何走到下一步</h1>
+        <p>用暖灰画布承载数据密集的分析面板，让黄色操作和冷色数据系列各有明确角色。</p>
+        <a class="button" href="#example">查看转化分析</a>
+      </div>
+      
+      <figure class="panel dashboard">
+        <figcaption><strong>注册到首次使用</strong><p>过去 7 天 · 测试工作区</p></figcaption>
+        <dl class="metrics">
+          <div><dt>访问</dt><dd>1,842</dd></div>
+          <div><dt>注册</dt><dd>412</dd></div>
+          <div><dt>首次使用</dt><dd>268</dd></div>
+        </dl>
+        <div class="plot" role="img" aria-label="周一到周日的注册人数由 38 增至 80，周五至周日用青色显示">
+          <span style="--ratio:47.5%"></span><span style="--ratio:60%"></span>
+          <span style="--ratio:55%"></span><span style="--ratio:74%"></span>
+          <span style="--ratio:81%"></span><span style="--ratio:97.5%"></span><span style="--ratio:100%"></span>
+        </div>
+        <div class="plot-labels" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      </figure>
+
+    </div>
+  </header>
+  <main>
+    <section id="tokens">
+      <div class="wrap">
+        <h2>色彩系统</h2>
+        <p class="section-lead">以下色样摘自品牌规范，可对照上方的界面示例查看配色用法。</p>
+        <ul class="swatches">
+          <li class="panel swatch"><span style="--swatch:#23251d" aria-hidden="true"></span><div><code>surface-dark</code><small>#23251d</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#33342d" aria-hidden="true"></span><div><code>charcoal</code><small>#33342d</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#fcfcfa" aria-hidden="true"></span><div><code>surface-doc</code><small>#fcfcfa</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#f7a501" aria-hidden="true"></span><div><code>primary</code><small>#f7a501</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#2c84e0" aria-hidden="true"></span><div><code>accent-blue</code><small>#2c84e0</small></div></li>
+          <li class="panel swatch"><span style="--swatch:#dcdfd2" aria-hidden="true"></span><div><code>hairline-soft</code><small>#dcdfd2</small></div></li>
+        </ul>
+      </div>
+    </section>
+    <section id="typography">
+      <div class="wrap">
+        <h2>排版阶梯</h2>
+        <p class="section-lead">原规范使用 IBM Plex Sans Variable。示例使用系统无衬线字体回退，保留字重与字号层级。</p>
+        <dl class="samples">
+          <div><dt><code>display-xl</code><span>36px / 700</span></dt><dd class="headline" style="margin:0">注册到首次使用</dd></div>
+          <div><dt><code>heading-md</code><span>20px / 700</span></dt><dd class="subhead" style="margin:0">测试工作区</dd></div>
+          <div><dt><code>body-md</code><span>16px / 400</span></dt><dd class="body-sample" style="margin:0">按触发事件查看用户转化</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section id="buttons">
+      <div class="wrap">
+        <h2>按钮变体</h2>
+        <p class="section-lead">主操作、次操作和不可用状态。</p>
+        <div class="guide-actions">
+          <a class="button" href="#patterns">创建分析</a>
+          <a class="button secondary" href="#example">查看报表</a>
+          <button class="button" type="button" disabled>暂不可用</button>
+        </div>
+      </div>
+    </section>
+    <section id="example">
+      <div class="wrap">
+        <h2>卡片示例</h2>
+        <p class="section-lead">从事件流定位流失。 在同一工作区从量化趋势切到具体会话，再按用户分组缩小问题范围。</p>
+        <div class="grid">
+          <article class="panel"><h3>事件分析</h3><p>按 <code>signup_completed</code> 统计注册量，查看每次发布前后的转化率变化。</p></article>
+          <article class="panel"><h3>会话回放</h3><p>核对注册后的首屏操作，在报错或退出位置定位交互中断。</p></article>
+          <article class="panel"><h3>功能开关</h3><p>把修订后的流程发给测试分组，确认结果后再扩大覆盖面。</p></article>
+        </div>
+      </div>
+    </section>
+    <section id="forms">
+      <div class="wrap">
+        <h2>表单控件</h2>
+        <p class="section-lead">事件名称示例，可输入、切换选项和勾选条件。</p>
+        <form class="panel guide-form" aria-label="事件名称示例">
+          <div class="guide-grid">
+            <label>报表名称<input type="text" value="注册转化"></label>
+            <label>事件名称<input type="text" value="signup_completed"></label>
+            <label>时间范围<select><option>过去 7 天</option><option>过去 30 天</option></select></label>
+          </div>
+          <label class="guide-check"><input type="checkbox"> 包含测试工作区</label>
+        </form>
+      </div>
+    </section>
+    <section id="spacing">
+      <div class="wrap">
+        <h2>间距阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-space" style="--measure:2px" aria-hidden="true"></span><code>spacing.xxs</code><span>2px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:4px" aria-hidden="true"></span><code>spacing.xs</code><span>4px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:8px" aria-hidden="true"></span><code>spacing.sm</code><span>8px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:12px" aria-hidden="true"></span><code>spacing.md</code><span>12px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:16px" aria-hidden="true"></span><code>spacing.lg</code><span>16px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:24px" aria-hidden="true"></span><code>spacing.xl</code><span>24px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:32px" aria-hidden="true"></span><code>spacing.xxl</code><span>32px</span></li>
+          <li class="panel"><span class="guide-space" style="--measure:80px" aria-hidden="true"></span><code>spacing.section</code><span>80px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="radius">
+      <div class="wrap">
+        <h2>圆角阶梯</h2>
+        <ul class="guide-scale guide-grid">
+          <li class="panel"><span class="guide-corner" style="--measure:0px" aria-hidden="true"></span><code>rounded.none</code><span>0px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:2px" aria-hidden="true"></span><code>rounded.xs</code><span>2px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:4px" aria-hidden="true"></span><code>rounded.sm</code><span>4px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:6px" aria-hidden="true"></span><code>rounded.md</code><span>6px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:8px" aria-hidden="true"></span><code>rounded.lg</code><span>8px</span></li>
+          <li class="panel"><span class="guide-corner" style="--measure:62px" aria-hidden="true"></span><code>rounded.full</code><span>9999px</span></li>
+        </ul>
+      </div>
+    </section>
+    <section id="elevation">
+      <div class="wrap">
+        <h2>层级与阴影</h2>
+        <p class="section-lead">卡片用细描边分出边界，行与行之间采用更淡的线。反色代码面是最显眼的层级。</p>
+        <div class="guide-grid">
+          <div class="guide-layer flat"><strong>画布</strong><code>canvas</code></div>
+          <div class="guide-layer panel"><strong>卡片描边</strong><code>hairline · 1px</code></div>
+          <div class="guide-layer divider"><strong>内部行分隔</strong><code>hairline-soft · 1px</code></div>
+          <div class="guide-layer highlight"><strong>反色代码区</strong><code>surface-dark</code></div>
+        </div>
+      </div>
+    </section>
+    <section id="responsive">
+      <div class="wrap">
+        <h2>响应式规则</h2>
+        <p class="section-lead">调整视口，观察下方卡片如何换行。</p>
+        <div class="guide-responsive" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <table class="guide-table">
+          <thead><tr><th scope="col">视口</th><th scope="col">原规范布局</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">宽屏 · 1440px</th><td>4 列功能卡片，文档侧栏可常驻。</td></tr>
+            <tr><th scope="row">小桌面 · 1024px</th><td>功能卡片改为 3 列。</td></tr>
+            <tr><th scope="row">平板 · 768px</th><td>改为 2 列，文档目录移到顶部。</td></tr>
+            <tr><th scope="row">手机 · 480px</th><td>卡片单列，标题字号约 28px。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section id="patterns">
+      <div class="wrap">
+        <h2>产品界面示例</h2>
+        <p class="section-lead">注册到首次使用。</p>
+        <div class="panel">
+          <table class="guide-table">
+            <thead><tr><th scope="col">漏斗步骤</th><th scope="col">人数</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">访问页面</th><td>1,842</td></tr>
+            <tr><th scope="row">完成注册</th><td>412</td></tr>
+            <tr><th scope="row">首次使用</th><td>268</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details><summary>主按钮与筛选标签</summary><p>黄色圆角主按钮用于创建报表等关键操作。筛选项采用灰绿描边，避免和主操作争夺注意力。</p></details>
+        <details><summary>系列颜色与状态</summary><p>图表使用 <code>accent-blue</code> 和 <code>link-teal</code> 区分日期范围。错误提示才使用 <code>accent-red</code>，并配上错误说明。</p></details>
+        <details><summary>尺寸与窄屏</summary><p><code>rounded.md</code> 为 6px，数据面板保持清晰的硬边。窄屏把分析面板放在主操作下方，连续阅读无需横向滚动。</p></details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>基于 surface-dark 的深色适配</p>
+      <p>设计规范来源 <a href="https://getdesign.md/posthog/design-md" target="_blank" rel="noopener noreferrer">PostHog Design System Analysis</a> · <a href="https://github.com/VoltAgent/awesome-design-md" target="_blank" rel="noopener noreferrer">VoltAgent / awesome-design-md</a> · <a href="LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT License</a></p>
+    </div>
+  </footer>
+</body>
+</html>

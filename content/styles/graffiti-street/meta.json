@@ -1,0 +1,21 @@
+{
+  "id": "graffiti-street",
+  "name": "涂鸦街头",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "涂鸦",
+    "街头",
+    "喷漆",
+    "撞色",
+    "都市",
+    "反叛",
+    "标签"
+  ],
+  "icon": "assets/icons/graffiti-street.svg",
+  "previewLight": "assets/showcase/styles/graffiti-street/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/graffiti-street",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

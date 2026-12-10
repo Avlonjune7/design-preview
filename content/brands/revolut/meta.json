@@ -1,0 +1,21 @@
+{
+  "id": "revolut",
+  "name": "Revolut",
+  "group": "金融服务",
+  "featured": false,
+  "keywords": [
+    "金融服务",
+    "账户概览",
+    "交易记录",
+    "操作说明",
+    "大幅图像",
+    "胶囊按钮",
+    "等宽排版"
+  ],
+  "icon": "assets/icons/revolut.svg",
+  "previewLight": "assets/showcase/revolut/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://getdesign.md/revolut/design-md",
+  "attribution": "VoltAgent",
+  "localized": "zh-CN"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "arcade-crt",
+  "name": "街机CRT",
+  "group": "复古",
+  "featured": false,
+  "keywords": [
+    "CRT",
+    "扫描线",
+    "复古游戏",
+    "街机",
+    "像素",
+    "霓虹",
+    "色差"
+  ],
+  "icon": "assets/icons/arcade-crt.svg",
+  "previewLight": "assets/showcase/styles/arcade-crt/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/arcade-crt",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

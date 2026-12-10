@@ -1,0 +1,20 @@
+{
+  "id": "split-screen",
+  "name": "分屏布局",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "分屏",
+    "对比",
+    "左右布局",
+    "对称",
+    "品牌",
+    "展示"
+  ],
+  "icon": "assets/icons/split-screen.svg",
+  "previewLight": "assets/showcase/styles/split-screen/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/split-screen",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

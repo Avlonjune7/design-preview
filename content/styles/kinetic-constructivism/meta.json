@@ -1,0 +1,19 @@
+{
+  "id": "kinetic-constructivism",
+  "name": "动力学构成主义",
+  "group": "表现",
+  "featured": false,
+  "keywords": [
+    "构成主义",
+    "会动的构成主义",
+    "动态几何",
+    "机械运动",
+    "MG动画"
+  ],
+  "icon": "assets/icons/kinetic-constructivism.svg",
+  "previewLight": "assets/showcase/styles/kinetic-constructivism/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/kinetic-constructivism",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}

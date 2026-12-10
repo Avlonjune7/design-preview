@@ -1,0 +1,21 @@
+{
+  "id": "soft-ui",
+  "name": "柔和界面风",
+  "group": "现代",
+  "featured": false,
+  "keywords": [
+    "柔和",
+    "圆润",
+    "友好",
+    "消费类",
+    "App",
+    "社交",
+    "生活服务"
+  ],
+  "icon": "assets/icons/soft-ui.svg",
+  "previewLight": "assets/showcase/styles/soft-ui/index.html",
+  "previewDark": "",
+  "sourceUrl": "https://www.stylekit.top/zh/styles/soft-ui",
+  "attribution": "me-style / StyleKit",
+  "localized": "zh-CN"
+}
