@@ -1,3 +1,4 @@
+import { buildVisuals } from './visuals.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -168,3 +169,5 @@ const outFile = path.join(outDir, 'workbench-data.js');
 fs.writeFileSync(outFile, output, 'utf8');
 
 console.log(`Generated ${path.relative(rootDir, outFile)} (${data.brands.length} brands, ${data.styles.length} styles, ${Buffer.byteLength(output, 'utf8')} bytes)`);
+
+await buildVisuals(data, rootDir);

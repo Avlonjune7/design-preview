@@ -1,7 +1,7 @@
 export type CatalogType = 'brands' | 'styles';
 export type ViewMode = 'preview' | 'doc';
 export type ThemeMode = 'light' | 'dark';
-export type FilterMode = 'all' | 'brand' | 'style' | 'favorites';
+export type FilterMode = 'all' | 'brand' | 'style' | 'layout' | 'favorites' | 'recent';
 export type ViewportMode = 'desktop' | 'tablet' | 'mobile';
 
 export interface SectionHeading {
@@ -9,7 +9,24 @@ export interface SectionHeading {
   title: string;
 }
 
+export interface Visual {
+  colors: string[];
+  background: string;
+  foreground: string;
+  accent: string;
+  surface: string;
+  radius: string;
+  buttonRadius: string;
+  font: string;
+  weight: string;
+  shadow: string;
+  border: string;
+  thumb?: string;
+}
+
 export interface WorkbenchItem {
+  visual?: Visual;
+  darkVisual?: Visual;
   id: string;
   name: string;
   group?: string;

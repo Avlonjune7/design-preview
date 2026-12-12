@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ListTree, X } from 'lucide-react';
+import { ArrowUpToLine, ListTree, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { SectionHeading } from '@/types';
 
@@ -12,18 +12,15 @@ interface TocRailProps {
   onSelectSection: (id: string) => void;
 }
 
-export function TocRail({
-  sections,
-  activeSectionId,
-  open,
-  onToggle,
-  onClose,
-  onSelectSection,
-}: TocRailProps) {
+export function TocRail({ sections, activeSectionId, open, onToggle, onClose, onSelectSection }: TocRailProps) {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (
+        event.key === 'Escape' &&
+        !document.querySelector('dialog[open]') &&
+        !(event.target instanceof HTMLInputElement)
+      ) {
         onClose();
       }
     };
@@ -36,7 +33,7 @@ export function TocRail({
   const activeSection = sections.find((s) => s.id === activeSectionId);
 
   return (
-    <div className="pointer-events-none absolute right-5 bottom-5 z-20 flex flex-col items-end gap-2 max-md:right-3 max-md:bottom-3">
+    <div className="toc-position pointer-events-none absolute right-5 bottom-5 z-20 flex flex-col items-end gap-2 max-md:right-3 max-md:bottom-3">
       {open ? (
         <div
           id="tocRail"
@@ -46,6 +43,15 @@ export function TocRail({
         >
           <div className="flex shrink-0 items-center justify-between border-b border-border px-3 py-2">
             <span className="text-[11px] font-medium tracking-wide text-muted-foreground">页面目录</span>
+            <button
+              type="button"
+              title="返回页首"
+              aria-label="返回页首"
+              className="ml-auto mr-2 cursor-pointer text-muted-foreground hover:text-foreground"
+              onClick={() => onSelectSection('')}
+            >
+              <ArrowUpToLine size={14} />
+            </button>
             <button
               type="button"
               aria-label="关闭目录"
@@ -61,6 +67,7 @@ export function TocRail({
               const num = String(index + 1).padStart(2, '0');
               return (
                 <button
+                  title={section.title}
                   key={section.id}
                   type="button"
                   data-section-id={section.id}
@@ -72,11 +79,14 @@ export function TocRail({
                     'relative flex items-center gap-2 rounded-md py-1.5 pr-2 pl-2.5 text-left text-xs transition-colors cursor-pointer',
                     isActive
                       ? 'bg-accent font-medium text-foreground shadow-[inset_0_1px_0_var(--surface-highlight)]'
-                      : 'text-card-foreground hover:bg-muted/70 hover:text-foreground'
+                      : 'text-card-foreground hover:bg-muted/70 hover:text-foreground',
                   )}
                 >
                   {isActive ? (
-                    <span aria-hidden="true" className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-primary" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-primary"
+                    />
                   ) : null}
                   <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{num}</span>
                   <span className="min-w-0 truncate">{section.title}</span>

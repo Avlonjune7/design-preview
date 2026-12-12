@@ -1,9 +1,11 @@
-import { Check, ListTree, Monitor, PanelLeftOpen, Smartphone, Sparkles, Star, Tablet } from 'lucide-react';
+import { LayoutGrid, ListTree, Monitor, PanelLeftOpen, Smartphone, Sparkles, Star, Tablet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import type { CatalogType, ThemeMode, ViewMode, ViewportMode } from '@/types';
 
 interface TopbarProps {
+  onGallery: () => void;
+  layout: boolean;
   title: string;
   icon?: string;
   catalog: CatalogType;
@@ -15,7 +17,6 @@ interface TopbarProps {
   hasToc: boolean;
   tocOpen: boolean;
   isFavorite: boolean;
-  promptCopied: boolean;
   drawerOpen: boolean;
   sidebarCollapsed: boolean;
   onToggleDrawer: () => void;
@@ -29,7 +30,7 @@ interface TopbarProps {
 }
 
 export function Topbar({
-  title,
+  title, onGallery, layout,
   icon,
   catalog,
   view,
@@ -40,7 +41,6 @@ export function Topbar({
   hasToc,
   tocOpen,
   isFavorite,
-  promptCopied,
   drawerOpen,
   sidebarCollapsed,
   onToggleDrawer,
@@ -55,7 +55,7 @@ export function Topbar({
   const isPreview = view === 'preview';
 
   return (
-    <header className="flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 max-md:gap-2 max-md:px-3">
+    <header className="detail-header flex h-[52px] shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 max-md:gap-2 max-md:px-3">
       <div className="flex min-w-0 items-center gap-2.5">
         <Button
           id="btnMenu"
@@ -81,9 +81,10 @@ export function Topbar({
             <PanelLeftOpen className="h-4 w-4" aria-hidden="true" />
           </Button>
         ) : null}
+        <button className="tool shrink-0" title="返回画廊" aria-label="返回画廊" id="backGallery" onClick={onGallery}><LayoutGrid/></button>
         <div className="flex min-w-0 items-center gap-2">
           <span className="hidden shrink-0 text-xs text-muted-foreground md:inline">
-            {catalog === 'styles' ? '流派' : '品牌'} /
+            {layout ? '布局' : catalog === 'styles' ? '风格' : '品牌'} /
           </span>
           {icon ? (
             <span className="hidden h-[18px] w-[18px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] bg-foreground/[0.06] md:flex">
@@ -101,20 +102,16 @@ export function Topbar({
           <button
             id="btnCopyPrompt"
             type="button"
-            title="复制选型指令（用于 0-plan / 0-build）"
+            title="配置与复制选型指令"
             aria-label="复制选型指令"
             onClick={onCopyPrompt}
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-md border border-border bg-background px-2.5 text-xs font-medium transition-colors cursor-pointer hover:bg-muted max-sm:w-8 max-sm:justify-center max-sm:px-0',
-              promptCopied ? 'border-primary text-foreground' : 'text-card-foreground hover:text-foreground'
+              'text-card-foreground hover:text-foreground'
             )}
           >
-            {promptCopied ? (
-              <Check className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-            ) : (
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
-            )}
-            <span className="max-sm:hidden">{promptCopied ? '已复制' : '选型指令'}</span>
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
+            <span className="max-sm:hidden">选型指令</span>
           </button>
 
           <button
@@ -209,7 +206,7 @@ export function Topbar({
             </div>
           ) : null}
 
-          <div className="inline-flex items-center rounded-lg bg-background p-0.5" role="group" aria-label="视图切换">
+          <div className="view-switch inline-flex items-center rounded-lg bg-background p-0.5" role="group" aria-label="视图切换">
             <button
               id="btnViewPreview"
               type="button"
@@ -236,7 +233,7 @@ export function Topbar({
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              规范文档
+              <span className="hidden sm:inline">规范</span>文档
             </button>
           </div>
 

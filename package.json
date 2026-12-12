@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/build-inline-data.mjs",
     "dev": "vite",
+    "selection:refresh": "node scripts/selection.mjs --refresh",
     "build:data": "node scripts/build-inline-data.mjs",
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs"

@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import vm from 'node:vm';
+import { chromePath, waitFor, withBrowser } from './browser.mjs';
+import { verifyWorkspace } from './verify-workspace.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
-const chromePath = process.env.CHROME_PATH || 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const screenshotDir = path.join(rootDir, '.tmp', 'verify-screenshots');
 
 function sha256File(filePath) {
@@ -35,6 +36,7 @@ function copyDirRecursive(src, dst) {
 }
 
 function runFormalBuild() {
+  execFileSync(process.execPath,[path.join(rootDir,'node_modules','typescript','bin','tsc'),'--noEmit'],{cwd:rootDir,stdio:'inherit'});
   execFileSync(process.execPath, [path.join(__dirname, 'build.mjs')], {
     cwd: rootDir,
     stdio: 'inherit',
@@ -69,11 +71,17 @@ function verifyStaticAndManifest() {
   const dataJs = fs.readFileSync(path.join(distDir, 'data', 'workbench-data.js'), 'utf8');
   const sandbox = { window: {} };
   vm.runInNewContext(dataJs, sandbox);
+  vm.runInNewContext(fs.readFileSync(path.join(distDir,'data','visuals.js'),'utf8'), sandbox);
   const data = sandbox.window.__WORKBENCH_DATA__;
   assert.ok(data && Array.isArray(data.brands) && data.brands.length >= 1, 'brands should have at least 1 entry');
   assert.ok(Array.isArray(data.styles) && data.styles.length >= 1, 'styles should have at least 1 entry');
 
   for (const item of [...data.brands, ...data.styles]) {
+    if (item.previewLight) {
+      assert.ok(item.visual?.thumb && fs.existsSync(path.join(distDir,item.visual.thumb)), 'No thumbnail for ' + item.id);
+      assert.ok(item.visual.colors.length >= 4, 'Missing palette for ' + item.id);
+    }
+    if (item.previewDark) assert.ok(item.darkVisual, 'Missing dark tokens for ' + item.id);
     const docFile = path.join(distDir, item.docPath);
     assert.ok(fs.existsSync(docFile), `Missing docPath: ${item.docPath}`);
     const docText = fs.readFileSync(docFile, 'utf8');
@@ -120,127 +128,39 @@ function verifyStaticAndManifest() {
   return stripeDoc;
 }
 
-class CdpClient {
-  constructor(wsUrl) {
-    this.ws = new WebSocket(wsUrl);
-    this.nextId = 1;
-    this.pending = new Map();
-    this.eventHandlers = new Map();
-    this.ready = new Promise((resolve, reject) => {
-      this.ws.addEventListener('open', resolve, { once: true });
-      this.ws.addEventListener('error', reject, { once: true });
-    });
-    this.ws.addEventListener('message', (event) => {
-      const msg = JSON.parse(event.data);
-      if (msg.id) {
-        const entry = this.pending.get(msg.id);
-        if (entry) {
-          this.pending.delete(msg.id);
-          if (msg.error) entry.reject(new Error(msg.error.message));
-          else entry.resolve(msg.result);
-        }
-      } else if (msg.method) {
-        const handlers = this.eventHandlers.get(msg.method) || [];
-        for (const h of handlers) h(msg.params);
-      }
-    });
-  }
+async function verifyRepeatedSectionJump(client) {
+  const frame = await waitFor(async () => {
+    const { frameTree } = await client.send('Page.getFrameTree');
+    return frameTree.childFrames?.find(({ frame }) => frame.url.endsWith('/stripe/stripe.html'))?.frame;
+  });
+  const { executionContextId } = await client.send('Page.createIsolatedWorld', { frameId: frame.id });
+  const inPreview = (expression) => client.eval(expression, executionContextId);
+  await waitFor(() => inPreview("document.readyState === 'complete' && !!document.querySelector('#radius h2')"));
+  assert.equal(await client.eval("document.querySelector('#previewFrame').contentDocument === null"), true);
 
-  on(method, handler) {
-    const list = this.eventHandlers.get(method) || [];
-    list.push(handler);
-    this.eventHandlers.set(method, list);
-  }
-
-  async send(method, params = {}) {
-    await this.ready;
-    const id = this.nextId++;
-    return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      this.ws.send(JSON.stringify({ id, method, params }));
-    });
-  }
-
-  async eval(expression) {
-    const res = await this.send('Runtime.evaluate', {
-      expression,
-      awaitPromise: true,
-      returnByValue: true,
-    });
-    if (res.exceptionDetails) {
-      throw new Error(`Eval error: ${JSON.stringify(res.exceptionDetails)}`);
-    }
-    return res.result ? res.result.value : undefined;
-  }
-
-  close() {
-    this.ws.close();
-  }
+  const headingVisible = `(() => {
+    const { top, bottom } = document.querySelector('#radius h2').getBoundingClientRect();
+    return top >= 0 && bottom <= innerHeight;
+  })()`;
+  const clickRadius = () => client.eval("document.querySelector('#tocRail button[data-section-id=radius]').click()");
+  await clickRadius();
+  await waitFor(() => inPreview(headingVisible));
+  await inPreview("window.scrollTo({top: 0, behavior: 'instant'})");
+  assert.equal(await inPreview(headingVisible), false);
+  await clickRadius();
+  await waitFor(() => inPreview(headingVisible));
+  console.log('[PASS] Repeated offline section jump with default Chrome file permissions');
 }
 
-async function waitFor(fn, timeoutMs = 8000, intervalMs = 100) {
-  const start = Date.now();
-  while (Date.now() - start < timeoutMs) {
-    const val = await fn();
-    if (val) return val;
-    await new Promise((r) => setTimeout(r, intervalMs));
-  }
-  throw new Error('Timed out waiting for condition');
-}
-
-async function runBrowserVerification(expectedDoc) {
+async function runBrowserVerification(expectedDoc, { defaultFilePermissions = false } = {}) {
   assert.ok(fs.existsSync(chromePath), `Chrome not found at ${chromePath}`);
   fs.mkdirSync(screenshotDir, { recursive: true });
 
   const offlineRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'design preview dist '));
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'dp-chrome-profile-'));
   copyDirRecursive(distDir, offlineRoot);
 
-  const chrome = spawn(
-    chromePath,
-    [
-      '--headless=new',
-      '--disable-gpu',
-      '--no-first-run',
-      '--no-default-browser-check',
-      '--remote-debugging-port=0',
-      '--allow-file-access-from-files',
-      `--user-data-dir=${userDataDir}`,
-      'about:blank',
-    ],
-    { stdio: ['ignore', 'pipe', 'pipe'] }
-  );
-
-  let client;
   try {
-    const wsPort = await new Promise((resolve, reject) => {
-      let stderr = '';
-      const timer = setTimeout(() => reject(new Error(`Chrome startup timeout: ${stderr}`)), 10000);
-      chrome.stderr.on('data', (chunk) => {
-        stderr += chunk.toString();
-        const match = stderr.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)\//);
-        if (match) {
-          clearTimeout(timer);
-          resolve(match[1]);
-        }
-      });
-    });
-
-    const targets = await fetch(`http://127.0.0.1:${wsPort}/json/list`).then((r) => r.json());
-    const pageTarget = targets.find((t) => t.type === 'page') || targets[0];
-    client = new CdpClient(pageTarget.webSocketDebuggerUrl);
-
-    await client.send('Page.enable');
-    await client.send('Runtime.enable');
-    await client.send('Fetch.enable', {
-      patterns: [{ urlPattern: 'http://*' }, { urlPattern: 'https://*' }],
-    });
-    client.on('Fetch.requestPaused', async ({ requestId }) => {
-      try {
-        await client.send('Fetch.failRequest', { requestId, errorReason: 'InternetDisconnected' });
-      } catch (_e) {}
-    });
-
+    await withBrowser(async (client) => {
     const entryUrl = pathToFileURL(path.join(offlineRoot, 'index.html')).href;
     await client.send('Emulation.setDeviceMetricsOverride', {
       width: 1440,
@@ -250,6 +170,13 @@ async function runBrowserVerification(expectedDoc) {
     });
     await client.send('Page.navigate', { url: entryUrl });
 
+    await waitFor(() => client.eval("document.querySelector('.cover img')?.naturalWidth > 0"));
+    if (defaultFilePermissions) {
+      await client.eval("Promise.all([...document.querySelectorAll('.cover img')].slice(0,9).map(img=>img.decode()))");
+      const gallery = await client.send('Page.captureScreenshot', {format:'png'});
+      fs.writeFileSync(path.join(screenshotDir,'gallery.png'), Buffer.from(gallery.data,'base64'));
+    }
+
     // This scenario exercises Stripe even when other featured brands sort first.
     await waitFor(() => client.eval(`(() => {
       const stripe = Array.from(document.querySelectorAll('#navList button'))
@@ -258,6 +185,12 @@ async function runBrowserVerification(expectedDoc) {
       stripe.click();
       return true;
     })()`));
+
+    if (defaultFilePermissions) {
+      await verifyRepeatedSectionJump(client);
+      await verifyWorkspace(client, screenshotDir);
+      return;
+    }
 
     await waitFor(() =>
       client.eval(`(() => {
@@ -308,15 +241,17 @@ async function runBrowserVerification(expectedDoc) {
         value: { writeText: async (t) => { captured = t; } },
       });
       document.getElementById('btnCopyPrompt').click();
-      await new Promise((r) => setTimeout(r, 50));
+      await new Promise(r=>setTimeout(r,50));
+      document.getElementById('composer-copy').click();
+      await new Promise(r=>setTimeout(r,50));
+      document.querySelector('[aria-label="关闭组合选型"]').click();
       return captured;
     })()`);
-    assert.ok(copiedPrompt.includes('/0-plan'), 'Selection prompt should include /0-plan');
+    assert.ok(copiedPrompt.includes('$me-ui') && !copiedPrompt.includes('$0-plan'));
     assert.ok(copiedPrompt.includes('Stripe'), 'Selection prompt should include Stripe');
-    assert.ok(copiedPrompt.includes('设计参考·品牌蓝本'), 'Selection prompt should include 设计参考·品牌蓝本');
+    assert.ok(copiedPrompt.includes('品牌蓝本'), 'Selection prompt should include 品牌蓝本');
     assert.ok(copiedPrompt.includes('me-ui: brands/stripe/DESIGN.md'), 'Selection prompt should include skillDocPath');
-    assert.ok(copiedPrompt.includes('唯一主参考'), 'Selection prompt should include 唯一主参考');
-    assert.ok(copiedPrompt.includes('黄金骨架 HTML'), 'Selection prompt should include 黄金骨架 HTML');
+    assert.ok(copiedPrompt.includes('不改项目') && copiedPrompt.includes('浅色'));
 
     const shotLight = await client.send('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(screenshotDir, 'desktop-1440-light.png'), Buffer.from(shotLight.data, 'base64'));
@@ -453,7 +388,7 @@ async function runBrowserVerification(expectedDoc) {
       client.eval(`(() => {
         const f = document.getElementById('previewFrame');
         const icon = document.querySelector('#navList .nav-icon');
-        return f?.contentDocument?.URL.endsWith('/styles/neo-brutalist/index.html') && f.contentDocument.readyState === 'complete' && icon && icon.complete && icon.naturalWidth > 0;
+        return f?.contentDocument?.URL.split('#')[0].endsWith('/styles/neo-brutalist/index.html') && f.contentDocument.readyState === 'complete' && icon && icon.complete && icon.naturalWidth > 0;
       })()`)
     );
     const styleCheck = await client.eval(`(() => ({
@@ -475,11 +410,14 @@ async function runBrowserVerification(expectedDoc) {
         value: { writeText: async (t) => { captured = t; } },
       });
       document.getElementById('btnCopyPrompt').click();
-      await new Promise((r) => setTimeout(r, 50));
+      await new Promise(r=>setTimeout(r,50));
+      document.getElementById('composer-copy').click();
+      await new Promise(r=>setTimeout(r,50));
+      document.querySelector('[aria-label="关闭组合选型"]').click();
       return captured;
     })()`);
-    assert.ok(copiedStylePrompt.includes('设计参考·风格蓝本'), 'Style selection prompt should include 设计参考·风格蓝本');
-    assert.ok(copiedStylePrompt.includes('唯一主参考'), 'Style selection prompt should include 唯一主参考');
+    assert.ok(copiedStylePrompt.includes('风格蓝本'), 'Style selection prompt should include 风格蓝本');
+    assert.ok(copiedStylePrompt.includes('$me-ui') && copiedStylePrompt.includes('不改项目'));
     assert.ok(copiedStylePrompt.includes('me-ui: styles/neo-brutalist.md'), 'Style selection prompt should include me-ui: styles/neo-brutalist.md');
     assert.ok(!copiedStylePrompt.includes('me-style'), 'Style selection prompt must not reference retired me-style');
 
@@ -498,12 +436,15 @@ async function runBrowserVerification(expectedDoc) {
         value: { writeText: async (t) => { captured = t; } },
       });
       document.getElementById('btnCopyPrompt').click();
-      await new Promise((r) => setTimeout(r, 50));
+      await new Promise(r=>setTimeout(r,50));
+      document.getElementById('composer-copy').click();
+      await new Promise(r=>setTimeout(r,50));
+      document.querySelector('[aria-label="关闭组合选型"]').click();
       return captured;
     })()`);
-    assert.ok(copiedLayoutPrompt.includes('可选布局参考'), 'Layout prompt should include 可选布局参考');
+    assert.ok(copiedLayoutPrompt.includes('布局参考'), 'Layout prompt should include 布局参考');
     assert.ok(copiedLayoutPrompt.includes('me-ui: styles/bento-grid.md'), 'Layout prompt should include me-ui: styles/bento-grid.md');
-    assert.ok(copiedLayoutPrompt.includes('【请填写页面或区域】'), 'Layout prompt should prompt for target page/region');
+    assert.ok(copiedLayoutPrompt.includes('不改项目') && !copiedLayoutPrompt.includes('请填写'));
     assert.ok(!copiedLayoutPrompt.includes('唯一主参考'), 'Layout prompt must not claim 唯一主参考');
 
     await client.eval(`document.querySelector('button[aria-label="清空搜索"]')?.click()`);
@@ -565,15 +506,14 @@ async function runBrowserVerification(expectedDoc) {
     await waitFor(() => client.eval(`Boolean(document.getElementById('docView'))`));
 
     console.log('[PASS] Offline & dual-viewport browser verification (AC-1 ~ AC-5)');
+    }, defaultFilePermissions);
   } finally {
-    if (client) client.close();
-    chrome.kill('SIGKILL');
-    await new Promise((r) => setTimeout(r, 300));
     try { fs.rmSync(offlineRoot, { recursive: true, force: true }); } catch (_e) {}
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_e) {}
   }
 }
 
 runFormalBuild();
+execFileSync(process.execPath,[path.join(__dirname,'selection.mjs')],{cwd:rootDir,stdio:'inherit'});
 const expectedDoc = verifyStaticAndManifest();
+await runBrowserVerification(expectedDoc, { defaultFilePermissions: true });
 await runBrowserVerification(expectedDoc);

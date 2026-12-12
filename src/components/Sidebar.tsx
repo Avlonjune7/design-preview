@@ -1,11 +1,17 @@
 import * as React from 'react';
-import { PanelLeftClose, Search, Star, X } from 'lucide-react';
+import { PanelLeftClose, Search, Star, X, LayoutGrid, List, SlidersHorizontal, Layers } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import type { FilterMode, UnifiedItem } from '@/types';
 
 interface SidebarProps {
+  gallery: boolean;
+  onGallery: (open: boolean) => void;
+  children: React.ReactNode;
+  count: number;
+  criteria: boolean;
+  reset: () => void;
   items: UnifiedItem[];
   activeKey: string;
   search: string;
@@ -24,6 +30,12 @@ interface SidebarProps {
 }
 
 export function Sidebar({
+  gallery,
+  onGallery,
+  children,
+  count,
+  criteria,
+  reset,
   items,
   activeKey,
   search,
@@ -40,8 +52,15 @@ export function Sidebar({
   onCollapse,
   onStepItem,
 }: SidebarProps) {
+  const [expanded, setExpanded] = React.useState(false);
+  React.useEffect(() => {
+    document.querySelector('#navList [aria-current]')?.scrollIntoView({ block: 'nearest' });
+  }, [activeKey, filter, search]);
   const handleSearchKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === 'ArrowDown') {
+    if (event.nativeEvent.isComposing) return;
+    if (event.key === 'Enter' && items.length) {
+      onSelectItem(items.find((item) => item.key === activeKey)?.key || items[0].key);
+    } else if (event.key === 'ArrowDown') {
       event.preventDefault();
       onStepItem(1);
     } else if (event.key === 'ArrowUp') {
@@ -64,11 +83,17 @@ export function Sidebar({
           'max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:w-[264px] max-md:transition-transform max-md:duration-200 max-md:ease-out',
           drawerOpen
             ? 'max-md:translate-x-0 max-md:visible max-md:pointer-events-auto'
-            : 'max-md:-translate-x-full max-md:invisible max-md:pointer-events-none'
+            : 'max-md:-translate-x-full max-md:invisible max-md:pointer-events-none',
         )}
       >
         <div className="flex h-[52px] shrink-0 items-center justify-between border-b border-border px-3.5">
-          <span className="text-sm font-semibold tracking-tight text-foreground">Design Preview</span>
+          <button
+            className="flex cursor-pointer items-center gap-2 text-sm font-semibold tracking-tight text-foreground"
+            onClick={() => onGallery(true)}
+          >
+            <Layers className="size-5 text-primary-hover" />
+            Design Preview
+          </button>
           <div className="flex items-center gap-1">
             <Button
               id="btnCollapseSidebar"
@@ -95,8 +120,24 @@ export function Sidebar({
         </div>
 
         <div className="flex shrink-0 flex-col gap-2.5 border-b border-border px-2.5 pt-2.5 pb-2">
+          <div className="mode-switch">
+            <button id="showGallery" aria-pressed={gallery} onClick={() => onGallery(true)}>
+              <LayoutGrid />
+              画廊
+            </button>
+            <button id="showList" aria-pressed={!gallery} onClick={() => onGallery(false)}>
+              <List />
+              列表
+            </button>
+          </div>
           <div className="relative flex items-center">
-            <Search className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            {!search && (
+              <kbd className="pointer-events-none absolute right-3 z-10 text-xs text-muted-foreground">/</kbd>
+            )}
+            <Search
+              className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-muted-foreground"
+              aria-hidden="true"
+            />
             <Input
               id="sidebarSearch"
               value={search}
@@ -117,67 +158,58 @@ export function Sidebar({
             ) : null}
           </div>
 
-          <div className="flex items-center gap-3.5 px-1" role="group" aria-label="筛选条件">
+          <div className="library-tabs" role="group" aria-label="筛选条件">
+            {(
+              [
+                ['all', '全部'],
+                ['brand', '品牌'],
+                ['style', '风格'],
+                ['layout', '布局'],
+                ['favorites', '收藏'],
+                ['recent', '最近'],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                id={'btnFilter' + id[0].toUpperCase() + id.slice(1)}
+                aria-pressed={filter === id}
+                title={id === 'favorites' ? '收藏 (' + favoritesCount + ')' : label}
+                onClick={() => onFilterChange(id)}
+              >
+                {id === 'favorites' ? '收藏 (' + favoritesCount + ')' : label}
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
+            <span aria-live="polite">
+              {items.length} / {count} 项{filter === 'favorites' && ' · 已收藏 ' + favoritesCount}
+            </span>
             <button
-              id="btnFilterAll"
-              type="button"
-              aria-pressed={filter === 'all'}
-              onClick={() => onFilterChange('all')}
-              className={cn(
-                'relative pb-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
-                filter === 'all' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-              )}
+              className="flex items-center gap-1.5 cursor-pointer hover:text-foreground aria-expanded:text-foreground"
+              aria-expanded={expanded}
+              id="toggleFacets"
+              onClick={() => setExpanded((v) => !v)}
             >
-              全部
-              {filter === 'all' ? <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary" /> : null}
-            </button>
-            <button
-              id="btnFilterBrand"
-              type="button"
-              aria-pressed={filter === 'brand'}
-              onClick={() => onFilterChange('brand')}
-              className={cn(
-                'relative pb-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
-                filter === 'brand' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              品牌
-              {filter === 'brand' ? <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary" /> : null}
-            </button>
-            <button
-              id="btnFilterStyle"
-              type="button"
-              aria-pressed={filter === 'style'}
-              onClick={() => onFilterChange('style')}
-              className={cn(
-                'relative pb-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
-                filter === 'style' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              流派
-              {filter === 'style' ? <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary" /> : null}
-            </button>
-            <button
-              id="btnFilterFavorites"
-              type="button"
-              aria-pressed={filter === 'favorites'}
-              onClick={() => onFilterChange('favorites')}
-              className={cn(
-                'relative pb-1 text-xs font-medium whitespace-nowrap transition-colors cursor-pointer',
-                filter === 'favorites' ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
-              )}
-            >
-              收藏 ({favoritesCount})
-              {filter === 'favorites' ? <span className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary" /> : null}
+              <SlidersHorizontal size={13} />
+              筛选{criteria && ' · 已选'}
             </button>
           </div>
+          {(expanded || filter === 'favorites' || criteria) && (
+            <div className="facets" data-open={expanded}>
+              {children}
+            </div>
+          )}
         </div>
 
-        <nav id="navList" className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2.5 py-2" aria-label="条目列表">
+        <nav
+          id="navList"
+          className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-2.5 py-2"
+          aria-label="条目列表"
+        >
           {items.length === 0 ? (
             <div className="flex flex-col items-start gap-2 px-2 py-4 text-xs text-muted-foreground">
               <span>
-                {search
+                {search || criteria
                   ? '无匹配条目'
                   : filter === 'favorites'
                     ? '暂无收藏条目'
@@ -185,9 +217,9 @@ export function Sidebar({
                       ? '暂无已导入流派'
                       : '暂无条目'}
               </span>
-              {search ? (
-                <Button variant="outline" size="sm" onClick={() => onSearchChange('')}>
-                  清空搜索
+              {search || criteria ? (
+                <Button variant="outline" size="sm" onClick={reset}>
+                  清空筛选
                 </Button>
               ) : null}
             </div>
@@ -196,20 +228,24 @@ export function Sidebar({
               const isActive = item.key === activeKey;
               const starred = isFavorite(item.key);
               return (
-                <div key={item.key} className="group relative flex items-center">
+                <div key={item.key} className="group relative flex items-center" data-key={item.key}>
                   <button
                     type="button"
+                    title={item.name}
                     aria-current={isActive ? 'page' : undefined}
                     onClick={() => onSelectItem(item.key)}
                     className={cn(
                       'relative flex min-h-9 w-full items-center gap-2.5 rounded-md py-1.5 pl-2.5 pr-8 text-left text-[13px] font-medium transition-colors cursor-pointer',
                       isActive
                         ? 'bg-accent font-semibold text-foreground shadow-[inset_0_1px_0_var(--surface-highlight)]'
-                        : 'text-card-foreground hover:bg-muted/70 hover:text-foreground'
+                        : 'text-card-foreground hover:bg-muted/70 hover:text-foreground',
                     )}
                   >
                     {isActive ? (
-                      <span aria-hidden="true" className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-primary" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-r bg-primary"
+                      />
                     ) : null}
                     {item.icon ? (
                       <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center overflow-hidden rounded-[6px] bg-foreground/[0.06]">
@@ -235,7 +271,7 @@ export function Sidebar({
                       'absolute right-1.5 inline-flex h-6 w-6 items-center justify-center rounded transition-opacity cursor-pointer',
                       starred
                         ? 'text-primary opacity-100'
-                        : 'text-muted-foreground opacity-0 hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100'
+                        : 'text-muted-foreground opacity-0 hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100',
                     )}
                   >
                     <Star className={cn('h-3.5 w-3.5', starred && 'fill-primary')} aria-hidden="true" />
