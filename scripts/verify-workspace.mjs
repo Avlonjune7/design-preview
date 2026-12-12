@@ -235,6 +235,22 @@ export async function verifyWorkspace(client, dir) {
   await size(1440);
   await click('[data-recommend-example=shop]');
   await check("document.querySelector('[data-recommend-key]').dataset.recommendKey==='brands:stripe'");
+  await input('#recommend-brief', '双主题仪表盘布局');
+  await click('#recommend-submit');
+  await check(
+    "document.querySelector('.recommend-message').textContent.includes('补充') && !document.querySelector('[data-recommend-key],#recommend-copy-review')",
+  );
+  await input('#recommend-brief', '订阅商城，不能使用渐变且要深色');
+  await click('#recommend-submit');
+  await check("document.querySelectorAll('[data-recommend-key]').length > 0");
+  await check("!document.querySelector('[data-recommend-key=\"brands:stripe\"]')");
+  const constraints = await run("[...document.querySelectorAll('.recommend-constraints li')].map(el=>el.textContent)");
+  assert.ok(constraints.includes('排除渐变') && constraints.includes('深色') && !constraints.includes('排除深色'));
+  await input('#recommend-brief', '订阅商城，不要 Stripe 风格');
+  await click('#recommend-submit');
+  await check(
+    "document.querySelector('[data-recommend-key]') && !document.querySelector('[data-recommend-key=\"brands:stripe\"],[data-recommend-key=\"styles:stripe-style\"]')",
+  );
   await click('[data-recommend-example=orders]');
   await check("document.querySelector('[data-recommend-key]').dataset.recommendKey==='brands:shopify'");
   await click('[data-recommend-example=monitor]');

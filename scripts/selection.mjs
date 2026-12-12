@@ -68,6 +68,21 @@ if (process.argv.includes('--refresh')) {
   for (const query of ['监控后台，数据密集，双主题', '后台需要支持暗黑模式和浅色模式'])
     assert.ok(rank(index, query).candidates.length);
   assert.ok(rank(index, '订阅商城，禁用 Stripe').candidates.every((c) => c.row.name !== 'Stripe'));
+  for (const name of ['Apple', 'Linear', 'Notion', 'Stripe']) {
+    for (const label of [name, name + ' 风格']) {
+      const result = rank(index, '监控后台，禁止 ' + label);
+      assert.ok(result.candidates.length && !result.candidates.some(({ row }) =>
+        row.name === name || row.name === name + ' 风格'), label);
+      assert.ok(result.constraints.includes('排除' + name) && result.constraints.includes('排除' + name + ' 风格'));
+    }
+  }
+  for (const input of ['双主题', '紧凑', '浅色仪表盘布局', '深色固定侧边栏布局']) {
+    assert.equal(rank(index, input).candidates.length, 0, input);
+  }
+  const dark = rank(index, '订阅商城，不能用渐变且要深色也不要动效');
+  assert.equal(dark.theme, '深色');
+  assert.ok(dark.candidates.length && dark.candidates.every(({ row }) =>
+    row.themes.includes('深色') && !row.traits.some((t) => ['动效', '渐变'].includes(t))));
   assert.ok(rank(index, '订阅商城，不要大面积的渐变').candidates.every((c) => !c.row.traits.includes('渐变')));
   assert.ok(rank(index, '霓虹，禁止动效').candidates.every((c) => !c.row.strengths.includes('动效')));
   console.log('[PASS] Shared me-ui index, roles, hard constraints and natural-language fixtures');

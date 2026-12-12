@@ -15,6 +15,8 @@ const scenes = {
   SaaS: /saas|软件服务/i,
 };
 const tasks = {
+  项目: /项目管理|项目列表|项目部署|项目详情|项目切换/,
+  页面: /页面编辑|页面管理|页面搭建|页面设计器/,
   价格: /价格|比价/,
   服务: /服务入口|服务列表/,
   时间: /预约时间|时间选择|日程/,
@@ -54,14 +56,23 @@ const preferences = {
 function detect(text, words, aliases) {
   return [...new Set([...words, ...Object.keys(aliases)])].filter(
     (word) =>
-      (word !== '服务' && word !== '时间' && text.includes(word.toLowerCase())) || aliases[word]?.test(text),
+      (!['服务', '时间', '项目', '页面'].includes(word) && text.includes(word.toLowerCase())) || aliases[word]?.test(text),
   );
 }
 
 // Match complete names before reading preferences, e.g. Linear 风格 vs Linear.
-function extractNames(text, index) {
-  const found = [];
+function extractNames(text, index, exclude = false) {
+  const found = new Set();
   let rest = text;
+  // Explicit keys identify one entry, even when the brand and style share a name.
+  if (text.includes(':')) {
+    rest = rest.replace(/\b(?:brands|styles):[a-z0-9_-]+/g, (key) => {
+      const row = index.find((item) => item.key === key);
+      if (!row) return key;
+      found.add(row);
+      return ' ';
+    });
+  }
   const labels = index
     .flatMap((row) => {
       const id = row.key.split(':')[1];
@@ -85,11 +96,17 @@ function extractNames(text, index) {
       : label;
     const next = rest.replaceAll(re, ' ');
     if (next !== rest) {
-      if (!found.includes(row)) found.push(row);
+      found.add(row);
+      if (exclude && (row.key.startsWith('brands:') || row.name.endsWith(' 风格'))) {
+        const brand = row.name.replace(/ 风格$/, '');
+        const peerName = brand === row.name ? brand + ' 风格' : brand;
+        const peer = index.find((item) => item.name === peerName);
+        if (peer) found.add(peer);
+      }
       rest = next;
     }
   }
-  return { found, rest };
+  return { found: [...found], rest };
 }
 
 export function rank(index, brief) {
@@ -99,16 +116,19 @@ export function rank(index, brief) {
   if (!text) return empty('请描述业务、主要操作和偏好。');
   const negative = [];
   const positiveText = text
-    .replace(/(大面积|多余|过多|复杂|明显|过强|强烈|夸张|大块)的/g, '$1')
+    .replace(/(大面积|多余|过多|太多|复杂|明显|过强|强烈|夸张|大块)的/g, '$1')
+    // Separate positive clauses first so later exclusions are still parsed.
+    .replace(/(?:并且|而且|且|同时|并|也|又)\s*(?=需要|想要|要|希望|使用|采用|支持|保留|改用)/g, '，')
+    .replace(/(?<=\S)\s+(?=要|需要|想要|改用)/g, '，')
     .replace(
-      /(?:禁用|不允许|不要|不想要?|不使用|不需要|不希望|不能有|不要用|禁止|避免|拒绝|排除|无需|不用|无(?=渐变|动效|动画|玻璃|霓虹)|别用|去掉|远离)([^，。；,;！!？?\n但的]+)/g,
+      /(?:禁用|不允许|不要|不想要?|不使用|不需要|不希望|(?<!能)不能|不可以|禁止|严禁|避免|拒绝|排除|无需|不用|无(?=渐变|动效|动画|玻璃|霓虹)|别用|去掉|远离)([^，。；,;！!？?\n但的]+)/g,
       (_, part) => {
         negative.push(part);
         return ' ';
       },
     );
   const { found: explicit, rest: positive } = extractNames(positiveText, index);
-  const { found: omitted, rest: excluded } = extractNames(negative.join(' '), index);
+  const { found: omitted, rest: excluded } = extractNames(negative.join(' '), index, true);
   if (explicit.some((item) => omitted.includes(item))) return empty('同一个参考同时被指定和排除，请核对名称。');
   const words = (key) => [...new Set(index.flatMap((row) => row[key]))];
   const requestedScenes = detect(positive, words('scenes'), scenes);
@@ -137,14 +157,16 @@ export function rank(index, brief) {
       ...omitted.map((r) => '排除' + r.name),
     ]),
   );
-  if (!requestedScenes.length && !requestedTasks.length && !specified.length && !wanted.length) {
+  const preferred = wanted.filter((t) => !['适中', '宽松', '紧凑', '深色', '浅色', '双主题'].includes(t));
+  // 暗黑 is also a trait, but a request for dark mode alone does not identify a use case.
+  const hasStyle = preferred.some((t) => t !== '暗黑');
+  if (!requestedScenes.length && !requestedTasks.length && !specified.length && !hasStyle) {
     return empty(
       specifiedLayout
         ? '该布局仅可叠加。请补充页面用途，再选择主参考。'
-        : '没有识别到适用场景。试试具体的页面用途、操作或风格名称。',
+        : '请补充页面用途、主要操作或具体视觉风格，再选择主参考。',
     );
   }
-  const preferred = wanted.filter((t) => t !== density && !['深色', '浅色', '双主题'].includes(t));
   const fit = (matched, requested) => (requested.length ? matched.length / requested.length : 0);
   const ranked = [];
   for (const row of index) {
