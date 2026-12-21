@@ -48,7 +48,7 @@ export function Recommend({ items, brief, setBrief, onPreview, onCompare, onAdop
   const result = useMemo(() => (submitted ? recommend(items, submitted) : null), [items, submitted]);
   const isCurrent = submitted === brief.trim();
   const shown = isCurrent ? result : null;
-  const candidates = shown?.candidates.slice(0, 3) ?? [];
+  const candidates = shown?.candidates ?? [];
   const compared = candidates.filter(({ item }) => compareKeys.includes(item.key));
   const prompt = shown && candidates.length ? reviewPrompt(submitted, shown) : '';
 
@@ -178,7 +178,7 @@ export function Recommend({ items, brief, setBrief, onPreview, onCompare, onAdop
           </form>
           <section className="recommend-results" aria-labelledby="recommend-results-title">
             <div className="recommend-section-title">
-              <h3 id="recommend-results-title">候选参考</h3>
+              <h3 id="recommend-results-title">候选参考{candidates.length ? ' · ' + candidates.length : ''}</h3>
               {candidates.length > 1 && (
                 <Button
                   id="recommend-open-compare"

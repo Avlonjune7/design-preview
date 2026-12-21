@@ -48,7 +48,10 @@ if (process.argv.includes('--refresh')) {
         );
     }
   const monitor = rank(index, '服务器监控后台，节点列表和流量图表，紧凑，深浅双主题，不要渐变').candidates;
-  assert.equal(monitor.length, 3);
+  assert.deepEqual(
+    monitor.map(({ row }) => row.key),
+    ['brands:posthog', 'brands:linear', 'brands:supabase', 'brands:shopify', 'brands:vercel', 'brands:sentry', 'brands:mercury'],
+  );
   assert.ok(
     monitor.every(({ row }) => row.role === 'primary' && row.themes.length === 2 && !row.traits.includes('渐变')),
   );

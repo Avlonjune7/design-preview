@@ -208,7 +208,7 @@ export function rank(index, brief) {
       ({ 低: 10, 中: 5, 高: 0 }[row.effort] || 0);
     const reasons = [
       business.length && '适用场景 · ' + business.join('、'),
-      '适合' + (functions.length ? functions : row.strengths.slice(0, 2)).join('、'),
+      '适合' + (functions.length ? functions : row.strengths).join('、'),
       [theme, ...style, '密度' + row.density, '适配成本估计' + row.effort].filter(Boolean).join(' · '),
     ].filter(Boolean);
     const layout =
@@ -224,7 +224,7 @@ export function rank(index, brief) {
   return {
     theme: theme || (banned.includes('深色') ? '浅色' : banned.includes('浅色') ? '深色' : ''),
     constraints,
-    candidates: ranked.slice(0, 3),
+    candidates: ranked,
     message: specified.length ? '已限定指定蓝本。' : '按场景、任务和偏好排序，未识别的要求请交给 Codex 复核。',
   };
 }

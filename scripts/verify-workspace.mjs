@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { waitFor } from './browser.mjs';
+import { rank } from '../src/selection/rank.mjs';
 
 async function exerciseSample(client, mode) {
   const checks = {
@@ -211,16 +212,30 @@ export async function verifyWorkspace(client, dir) {
     if (width < 768) await check('previewFrame.clientWidth===innerWidth');
   }
   await size(390);
+  // The resize handler dismisses the temporary TOC. Wait for layout before opening it.
+  await run('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))');
   await click('#btnFloatingToc');
+  await wait("!!document.querySelector('[data-section-id=forms]')");
   await click('[data-section-id="forms"]');
   await check("!document.querySelector('#tocRail') && previewFrame.src.endsWith('#forms')");
   await click('#backGallery');
   await shot('gallery-mobile');
   await click('#openRecommend');
   await click('[data-recommend-example=monitor]');
-  await check(
-    "document.querySelectorAll('[data-recommend-key]').length===3 && document.querySelector('[data-recommend-key]').dataset.recommendKey==='brands:linear'",
-  );
+  const monitorKeys = await run("[...document.querySelectorAll('[data-recommend-key]')].map(el=>el.dataset.recommendKey)");
+  const catalog = JSON.parse(fs.readFileSync(new URL('../src/selection/selection.json', import.meta.url), 'utf8'));
+  const monitor = rank(catalog, await run("document.querySelector('#recommend-brief').value")).candidates;
+  assert.equal(monitorKeys[0], 'brands:linear');
+  assert.deepEqual(monitorKeys, monitor.map(({ row }) => row.key));
+  await run("document.querySelector('.recommend-candidate:last-child [data-recommend-compare]').focus()");
+  await check("document.activeElement.matches('.recommend-candidate:last-child [data-recommend-compare]')");
+  await check(`(() => {
+    const body = document.querySelector('.recommend-body').getBoundingClientRect();
+    const box = document.activeElement.getBoundingClientRect();
+    return box.top >= body.top && box.bottom <= body.bottom;
+  })()`);
+  await click('.recommend-candidate:last-child [data-recommend-compare]');
+  await check("document.querySelector('.recommend-candidate:last-child [data-recommend-compare]').checked");
   await check(
     "document.querySelector('#recommend-dialog').scrollWidth <= document.querySelector('#recommend-dialog').clientWidth+1",
   );
@@ -259,8 +274,10 @@ export async function verifyWorkspace(client, dir) {
   );
   await click('#recommend-copy-review');
   await check(
-    "['$me-ui','只读复选','不写文件','brands/linear.app/DESIGN.md','服务器监控'].every(t=>window.copied.includes(t))",
+    "['$me-ui','只读复选','不写文件','brands/linear.app/DESIGN.md','brands/mercury/DESIGN.md','服务器监控'].every(t=>window.copied.includes(t))",
   );
+  const copied = await run('window.copied');
+  for (const { row } of monitor) assert.ok(copied.includes(row.path), row.path);
   await shot('recommend');
   await click('[data-recommend-key="brands:linear"] [data-recommend-compare]');
   await click('[data-recommend-key="brands:posthog"] [data-recommend-compare]');
