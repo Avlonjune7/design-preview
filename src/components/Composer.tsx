@@ -6,7 +6,6 @@ import { indexItem, searchTerms } from '@/lib/catalog';
 import {
   buildPrompt,
   promptDensities,
-  promptFrameworks,
   promptModes,
   promptThemes,
   validatePrompt,
@@ -79,7 +78,6 @@ export function Composer({
   const [brief, setBrief] = useState(initialBrief);
   const [theme, setTheme] = useState<PromptTheme>(initialTheme);
   const [density, setDensity] = useState<PromptOptions['density']>('inherit');
-  const [framework, setFramework] = useState<PromptOptions['framework']>('inherit');
   const [reuseRepresentative, setReuseRepresentative] = useState(false);
   const [editing, setEditing] = useState<ReferenceRole | null>(null);
   const [query, setQuery] = useState('');
@@ -91,7 +89,7 @@ export function Composer({
   const local = items.find((item) => item.key === keys.local);
   const reference = items.find((item) => item.key === keys.reference);
   const options: PromptOptions = {
-    mode, primary, layout, local, reference, layoutScope, localScope, theme, framework, density, scene, brief, reuseRepresentative,
+    mode, primary, layout, local, reference, layoutScope, localScope, theme, density, scene, brief, reuseRepresentative,
   };
   const prompt = buildPrompt(options);
   const errors = validatePrompt(options);
@@ -405,7 +403,6 @@ export function Composer({
               {renderChoice('theme', '主题', theme, promptThemes, setTheme)}
               {renderChoice('density', '信息密度', density, promptDensities, setDensity)}
             </div>
-            {renderChoice('framework', '组件体系', framework, promptFrameworks, setFramework)}
             <div className="composer-field">
               <label className="composer-label" htmlFor="composer-brief">补充要求</label>
               <Input

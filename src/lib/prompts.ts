@@ -21,12 +21,6 @@ export const promptDensities = {
   spacious: '宽松',
 } as const;
 
-export const promptFrameworks = {
-  inherit: '跟随项目',
-  react: 'React · shadcn/ui',
-  vue: 'Vue · shadcn-vue',
-} as const;
-
 export type PromptMode = keyof typeof promptModes;
 export type PromptTheme = keyof typeof promptThemes;
 
@@ -42,7 +36,6 @@ export interface PromptOptions {
   brief?: string;
   theme: PromptTheme;
   density: keyof typeof promptDensities;
-  framework: keyof typeof promptFrameworks;
   reuseRepresentative?: boolean;
 }
 
@@ -85,9 +78,6 @@ function formatContext(options: PromptOptions, includeDefaults: boolean) {
     options.scene?.trim() ? `使用场景为「${options.scene.trim()}」` : '',
     includeDefaults || options.theme !== 'inherit' ? `主题${promptThemes[options.theme]}` : '',
     includeDefaults || options.density !== 'inherit' ? `信息密度${promptDensities[options.density]}` : '',
-    includeDefaults || options.framework !== 'inherit'
-      ? `组件体系${options.framework === 'inherit' ? '跟随项目' : `采用 ${promptFrameworks[options.framework]}`}`
-      : '',
   ].filter(Boolean);
   return parts.length ? `${parts.join('，')}。` : '';
 }
@@ -119,13 +109,13 @@ export function buildPrompt(options: PromptOptions): string {
       : '';
   const bounds =
     mode === 'local'
-      ? '仅借用所列页面或组件的指定设计。保持项目现有主参考、全局样式、根 DESIGN.md、共享 Token 和公共组件默认行为。主题、密度和组件体系偏好仅在指定区域内核对。'
+      ? '仅借用所列页面或组件的指定设计。保持项目现有主参考、全局样式、根 DESIGN.md、共享 Token 和公共组件默认行为。主题和密度偏好仅在指定区域内核对。'
       : '列出使用场景、页面和组件范围、主题及密度约束、验收条件与待确认项。涉及既有页面时说明影响范围与回退办法。';
   const reuse = options.reuseRepresentative
     ? '已有批准代表页时，先核验版本、场景和范围一致。同版可复用，无需重复确认。条件不符时按 $me-ui 提交新的代表页确认。'
-    : '按 $me-ui 需要确认代表页时，在后续实施阶段先产出代表页单文件 HTML 并提交确认。';
+    : '按 $me-ui 需要确认代表页时，在后续实施阶段先提供可操作的代表页 并提交确认。';
   return [
-    `$0-plan 请结合 $me-ui 制定「${promptModes[mode]}」方案。本次只写方案，方案落盘即停。保持代码、预览与根 DESIGN.md 原状。`,
+    `$0-plan 请结合 $me-ui 制定「${promptModes[mode]}」方案。组件体系遵循 $me-ui。本次只写方案，方案落盘即停。保持代码、预览与根 DESIGN.md 原状。`,
     existingProject,
     primary ? `将${describeReference(primary)}作为唯一主参考。` : '',
     layout
@@ -138,7 +128,7 @@ export function buildPrompt(options: PromptOptions): string {
     formatContext(options, true),
     brief,
     bounds,
-    `代表页 HTML、Token 落地及代码变更留待后续实施。新建或修改项目根 DESIGN.md 须另行取得明确授权。${reuse}`,
+    `代表页、Token 落地及代码变更留待后续实施。新建或修改项目根 DESIGN.md 须另行取得明确授权。${reuse}`,
   ]
     .filter(Boolean)
     .join('\n\n');

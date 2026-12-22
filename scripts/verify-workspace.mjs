@@ -165,24 +165,24 @@ export async function verifyWorkspace(client, dir) {
   await click('#composer-local');
   await click('[data-composer-item="brands:linear"]');
   await input('#composer-local-scope', '顶部导航的排版');
-  await input('#composer-framework', 'vue');
+  await check("!document.querySelector('#composer-framework')");
   await click('#composer-copy');
   await check(
-    "['商品页','顶部导航','shadcn-vue','brands/linear.app/DESIGN.md','styles/bento-grid.md','brands/stripe/DESIGN.md'].every(t=>window.copied.includes(t))",
+    "['商品页','顶部导航','组件体系遵循 $me-ui','brands/linear.app/DESIGN.md','styles/bento-grid.md','brands/stripe/DESIGN.md'].every(t=>window.copied.includes(t))",
   );
   await check(
-    "window.copied.includes('$0-plan') && window.copied.includes('另行') && window.copied.includes('落盘即停') && window.copied.includes('唯一主参考')",
+    "!/shadcn-vue|组件体系跟随项目/.test(window.copied) && window.copied.includes('$0-plan') && window.copied.includes('另行') && window.copied.includes('落盘即停') && window.copied.includes('唯一主参考')",
   );
   await shot('composer');
   await input('#composer-mode', 'reskin');
   await input('#composer-density', 'compact');
   await click('#composer-reuse-representative');
   await click('#composer-copy');
-  await check("['换肤','回退','紧凑','同版','另行','AGENTS.md'].every(x=>window.copied.includes(x))");
+  await check("['换肤','组件体系遵循 $me-ui','回退','紧凑','同版','另行','AGENTS.md'].every(x=>window.copied.includes(x))");
   await input('#composer-mode', 'local');
   await click('#composer-copy');
   await check(
-    "window.copied.includes('保持项目现有主参考') && !window.copied.includes('唯一主参考') && window.copied.includes('顶部导航')",
+    "window.copied.includes('组件体系遵循 $me-ui') && window.copied.includes('保持项目现有主参考') && !window.copied.includes('唯一主参考') && window.copied.includes('顶部导航')",
   );
   await click('[aria-label="关闭组合选型"]');
   await click('#btnThemeDark');
